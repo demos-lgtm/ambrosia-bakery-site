@@ -32,29 +32,29 @@ const items = lang === "fr" ? [
   ["Croissants", "Flaky, every morning."], ["Artisan bread", "Fresh every day."],
 ];
 const faq = lang === "fr" ? [
-  { q: "Peut-on commander des pâtisseries en ligne?", a: "Non : les pâtisseries sont faites chaque jour et vendues au comptoir. Passez nous voir au 4657, boul. Samson. Pour une grande quantité, appelez-nous à l'avance." },
-  { q: "Quelles sont vos heures?", a: "Du lundi au samedi de 8 h à 20 h, et le dimanche de 8 h à 19 h." },
+  { q: "Peut-on commander des pâtisseries en ligne?", a: "Non : les pâtisseries sont faites chaque jour et vendues au comptoir. Passez nous voir à Laval (4657, boul. Samson) ou à Dollard-des-Ormeaux (3706, boul. Saint-Jean). Pour une grande quantité, appelez-nous à l'avance." },
+  { q: "Quelles sont vos heures?", a: "À Laval : du lundi au samedi de 8 h à 20 h, et le dimanche de 8 h à 19 h. Pour Dollard-des-Ormeaux, voyez la page Nos boutiques." },
   { q: "Y a-t-il des noix?", a: "Beaucoup de pâtisseries grecques contiennent des noix, et notre cuisine est partagée. En cas d'allergie, demandez-nous au comptoir ou appelez-nous." },
   { q: "Faites-vous des plateaux pour les fêtes?", a: "Pour un événement, la table sucrée est faite pour ça. Sinon, appelez-nous pour une grosse commande au comptoir." },
 ] : [
-  { q: "Can I order pastries online?", a: "No: pastries are made every day and sold at the counter. Come see us at 4657 Samson Blvd. For a large quantity, call us ahead." },
-  { q: "What are your hours?", a: "Monday to Saturday 8 a.m. to 8 p.m., Sunday 8 a.m. to 7 p.m." },
+  { q: "Can I order pastries online?", a: "No: pastries are made every day and sold at the counter. Come see us in Laval (4657 Samson Blvd.) or Dollard-des-Ormeaux (3706 Saint-Jean Blvd.). For a large quantity, call us ahead." },
+  { q: "What are your hours?", a: "In Laval: Monday to Saturday 8 a.m. to 8 p.m., Sunday 8 a.m. to 7 p.m. For Dollard-des-Ormeaux, see Our shops." },
   { q: "Do they contain nuts?", a: "Many Greek pastries contain nuts, and our kitchen is shared. With an allergy, ask us at the counter or call us." },
   { q: "Do you make party platters?", a: "For an event, that's what the sweet table is for. Otherwise, call us for a large counter order." },
 ];
 const schema = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }];
 ---
-<Base lang={lang} route="pastries" title={L("Pâtisseries grecques et baklava à Laval | Ambrosia", "Greek Pastries & Baklava in Laval | Pâtisserie Ambrosia")}
-  description={L("Baklava, galaktoboureko, bougatsa, kataïfi, spanakopita et tsoureki faits chaque jour à Laval depuis 1995. Au comptoir, sans commande : passez nous voir.",
-    "Baklava, galaktoboureko, bougatsa, kataifi, spanakopita and tsoureki made daily in Laval since 1995. At the counter, no ordering needed: drop by.")}
+<Base lang={lang} route="pastries" title={L("Pâtisseries grecques et baklava, Laval et DDO | Ambrosia", "Greek Pastries & Baklava in Laval and DDO | Ambrosia")}
+  description={L("Baklava, galaktoboureko, bougatsa, kataïfi, spanakopita et tsoureki faits chaque jour depuis 1995. Au comptoir à Laval et à Dollard-des-Ormeaux, sans commande.",
+    "Baklava, galaktoboureko, bougatsa, kataifi, spanakopita and tsoureki made daily since 1995. At the counter in Laval and Dollard-des-Ormeaux, no ordering needed.")}
   crumbs={[{ name: L("Pâtisseries grecques", "Greek pastries") }]} schema={schema}>
   <PageHero lang={lang} photo={cover} eyebrow={L("Chaque jour au comptoir", "Every day at the counter")}
-    h1={L("Pâtisseries grecques à Laval,", "Greek pastries in Laval,")} h1em={L("faites ce matin", "made this morning")}
-    intro={L("Baklava, galaktoboureko, bougatsa, spanakopita : les recettes de la famille, faites chaque jour dans notre cuisine du boulevard Samson depuis 1995. Pas besoin de commander : passez, choisissez, repartez avec une boîte.",
-      "Baklava, galaktoboureko, bougatsa, spanakopita: family recipes, made every day in our kitchen on Samson Boulevard since 1995. No need to order: drop by, pick, leave with a box.")}
+    h1={L("Pâtisseries grecques à Laval et Dollard-des-Ormeaux,", "Greek pastries in Laval and Dollard-des-Ormeaux,")} h1em={L("faites ce matin", "made this morning")}
+    intro={L("Baklava, galaktoboureko, bougatsa, spanakopita : les recettes de la famille, faites chaque jour depuis 1995. Pas besoin de commander : passez à Laval ou à Dollard-des-Ormeaux, choisissez, repartez avec une boîte.",
+      "Baklava, galaktoboureko, bougatsa, spanakopita: family recipes, made every day since 1995. No need to order: drop by in Laval or Dollard-des-Ormeaux, pick, leave with a box.")}
     facts={lang === "fr" ? ["Ouvert 7 jours", "Sans commande", "Depuis 1995"] : ["Open 7 days", "No ordering", "Since 1995"]}>
-    <a class="btn" href={SITE.maps} rel="noopener">{L("Itinéraire", "Directions")}</a>
-    <a class="btn outline" href={ROUTES.visit[lang]}>{L("Voir les heures", "See hours")}</a>
+    <a class="btn" href={ROUTES.visit[lang]}>{L("Trouver une boutique", "Find a shop")}</a>
+    <a class="btn outline" href={ROUTES.menu[lang]}>{L("Voir le menu", "See the menu")}</a>
   </PageHero>
   <section class="band paper">
     <div class="wrap">

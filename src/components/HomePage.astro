@@ -5,7 +5,7 @@ import LocalBlock from "./LocalBlock.astro";
 import { getImage } from "astro:assets";
 import { photo } from "../lib/photos";
 import { REVIEWS } from "../data/reviews";
-import { SITE, ROUTES, T, COVERS, type Lang } from "../data/site";
+import { SITE, ROUTES, T, COVERS, type Lang, orderUrl } from "../data/site";
 import { OCCASIONS } from "../data/occasions";
 import sealUrl from "../assets/brand/ambrosia-seal.svg?url";
 import wheatCream from "../assets/brand/ambrosia-wheat-cream.svg?url";
@@ -67,9 +67,9 @@ const IG: { f: string; reel: boolean; href: string }[] = [
 const pastries = ["Baklava", "Galaktoboureko", "Bougatsa", "Kataïfi", "Karidopita", "Loukoumades", "Spanakopita", "Tiropita", "Tsoureki", lang === "fr" ? "Gâteau au fromage" : "Cheesecake", "Croissants", lang === "fr" ? "Pain frais" : "Fresh bread"];
 
 const schema = [{ "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, alternateName: SITE.altName, url: `${SITE.url}/`, inLanguage: ["fr-CA", "en-CA"] }];
-const title = L("Gâteaux sur mesure et pâtisserie grecque à Laval | Ambrosia", "Custom Cakes & Greek Bakery in Laval | Pâtisserie Ambrosia");
-const desc = L("Pâtisserie familiale à Laval depuis 1995 : gâteaux de mariage, gâteaux sur mesure et pâtisseries grecques. 1 700+ avis Google. Commandez en ligne.",
-  "Family bakery in Laval since 1995: wedding cakes, custom celebration cakes and Greek pastries. 1,700+ Google reviews, 4.5 stars. Order online.");
+const title = L("Gâteaux et pâtisserie grecque, Laval et Dollard-des-Ormeaux | Ambrosia", "Custom Cakes & Greek Bakery, Laval and Dollard-des-Ormeaux | Ambrosia");
+const desc = L("Pâtisserie grecque familiale depuis 1995, avec deux boutiques : Laval (Chomedey) et Dollard-des-Ormeaux. Gâteaux de mariage, gâteaux sur mesure, baklava.",
+  "Family Greek bakery since 1995, with two shops: Laval (Chomedey) and Dollard-des-Ormeaux. Wedding cakes, custom celebration cakes and baklava. Order online.");
 ---
 <Base lang={lang} route="home" title={title} description={desc} ogImage={og?.src} schema={schema} greek>
   <section class="mhero" aria-labelledby="mh1">
@@ -77,12 +77,12 @@ const desc = L("Pâtisserie familiale à Laval depuis 1995 : gâteaux de mariage
     <video muted loop playsinline autoplay preload="metadata" poster="/media/brand/wheat-poster.jpg" aria-hidden="true" data-hero><source src="/media/brand/wheat-loop.mp4" type="video/mp4"></video>
     <div class="mseal"><img src={sealUrl} alt={L("Pâtisserie Ambrosia, depuis 1995", "Pâtisserie Ambrosia, since 1995")} width="84" height="84"></div>
     <div class="mcopy">
-      <span class="label">{L("Chomedey, Laval · depuis 1995", "Chomedey, Laval · since 1995")}</span>
-      <p class="mh1" id="mh1">{L("Gâteaux", "Custom cakes")} <em>{L("sur mesure", "")}</em>{L(" et pâtisseries grecques à Laval", " and Greek pastries in Laval")}</p>
+      <span class="label">{L("Pâtisserie grecque · depuis 1995", "Greek bakery · since 1995")}</span>
+      <p class="mh1" id="mh1">{L("Gâteaux", "Custom cakes")} <em>{L("sur mesure", "")}</em>{L(" et pâtisseries grecques", " and Greek pastries")} <span class="h1-place">{L("à Laval et à Dollard-des-Ormeaux", "in Laval and Dollard-des-Ormeaux")}</span></p>
       <p class="mline">Ambrosia. {L("Toujours.", "Always.")} <span lang="el">Πάντα.</span></p>
       <div class="mctas">
-        <a class="btn light" href={ROUTES.custom[lang]}>{L("Gâteaux de célébration sur mesure", "Custom celebration cakes")}</a>
-        <a class="btn ghost" href={ROUTES.wedding[lang]}>{L("Gâteaux de mariage", "Wedding cakes")}</a>
+        <a class="btn light" href={ROUTES.order[lang]}>{L("Commander sur mesure", "Order a custom cake")}</a>
+        <a class="btn ghost" href={ROUTES.menu[lang]}>{L("Ce qu'on a en boutique", "What's in store")}</a>
       </div>
       <a class="mrate" href={ROUTES.reviews[lang]}><b>{lang === "fr" ? SITE.rating : SITE.ratingEn}</b><span>★★★★★</span>{t.reviewsLine(lang === "fr" ? "1 714" : "1,714")}</a>
     </div>
@@ -96,14 +96,14 @@ const desc = L("Pâtisserie familiale à Laval depuis 1995 : gâteaux de mariage
   <section class="hero-home has-mhero">
     <div class="wrap">
       <div>
-        <span class="label" style="color:var(--gold-text)">{L("Pâtisserie · Boulangerie · Chomedey, Laval", "Pâtisserie · Bakery · Chomedey, Laval")}</span>
-        <h1>{L("Gâteaux", "Custom cakes")} <em>{L("sur mesure", "")}</em>{L(" et pâtisseries grecques à Laval", " and Greek pastries in Laval")}</h1>
+        <span class="label" style="color:var(--gold-text)">{L("Pâtisserie · Boulangerie · Laval et Dollard-des-Ormeaux", "Pâtisserie · Bakery · Laval and Dollard-des-Ormeaux")}</span>
+        <h1>{L("Gâteaux", "Custom cakes")} <em>{L("sur mesure", "")}</em>{L(" et pâtisseries grecques", " and Greek pastries")} <span class="h1-place">{L("à Laval et à Dollard-des-Ormeaux", "in Laval and Dollard-des-Ormeaux")}</span></h1>
         <p class="brandline">Ambrosia. {L("Toujours.", "Always.")} <span lang="el">Πάντα.</span></p>
-        <p class="lead">{L("Mariages, anniversaires, baptêmes, finissants. Depuis trois décennies, les familles de Laval fêtent avec nos gâteaux, et repartent avec une boîte de baklava.",
-          "Weddings, birthdays, baptisms, graduations. For three decades, Laval families have celebrated with our cakes, and left with a box of baklava.")}</p>
+        <p class="lead">{L("Mariages, anniversaires, baptêmes, finissants. Depuis trois décennies, les familles fêtent avec nos gâteaux, et repartent avec une boîte de baklava. Deux boutiques : Laval et Dollard-des-Ormeaux.",
+          "Weddings, birthdays, baptisms, graduations. For three decades, families have celebrated with our cakes, and left with a box of baklava. Two shops: Laval and Dollard-des-Ormeaux.")}</p>
         <div class="ctas">
-          <a class="btn" href={ROUTES.custom[lang]}>{L("Gâteaux de célébration sur mesure", "Custom celebration cakes")} <img class="w" src={wheatGold} alt="" width="15" height="19"></a>
-          <a class="btn outline" href={ROUTES.wedding[lang]}>{L("Gâteaux de mariage", "Wedding cakes")}</a>
+          <a class="btn" href={ROUTES.order[lang]}>{L("Commander sur mesure", "Order a custom cake")} <img class="w" src={wheatGold} alt="" width="15" height="19"></a>
+          <a class="btn outline" href={ROUTES.menu[lang]}>{L("Ce qu'on a en boutique", "What's in store")}</a>
         </div>
         <a class="proof" href={ROUTES.reviews[lang]}>
           <span class="badge"><span><b>{lang === "fr" ? SITE.rating : SITE.ratingEn}</b><small>★★★★★</small></span></span>
@@ -153,7 +153,7 @@ const desc = L("Pâtisserie familiale à Laval depuis 1995 : gâteaux de mariage
           <div class="body"><span class="label">{L("Gâteaux de mariage", "Wedding cakes")}</span><h3>{L("Une vraie conversation", "A real conversation")}</h3>
             <p>{L("Une consultation gratuite avec le propriétaire, à la pâtisserie ou par téléphone.", "A free consultation with the owner, at the bakery or by phone.")}</p>
             <dl><dt>{L("Délai", "Notice")}</dt><dd>{L("4 semaines et plus", "4+ weeks")}</dd><dt>{L("Pour", "For")}</dt><dd>{L("10 invités et plus", "10+ guests")}</dd></dl>
-            <div class="way-ctas"><a class="btn" href={ROUTES.weddingForm[lang]}>{L("Réserver ma consultation", "Book my consultation")}</a>
+            <div class="way-ctas"><a class="btn" href={orderUrl(lang, "mariage")}>{L("Commander mon gâteau de mariage", "Order my wedding cake")}</a>
               <a class="btn outline" href={ROUTES.wedding[lang]}>{L("Voir les gâteaux de mariage", "See wedding cakes")}</a></div></div>
         </article>
         <article class="way rv">
@@ -161,14 +161,14 @@ const desc = L("Pâtisserie familiale à Laval depuis 1995 : gâteaux de mariage
           <div class="body"><span class="label">{L("Gâteaux de célébration sur mesure", "Custom celebration cakes")}</span><h3>{L("Votre idée, notre gâteau", "Your idea, our cake")}</h3>
             <p>{L("Anniversaire, baptême, finissants, baby shower. Notre assistant vous guide en deux minutes.", "Birthday, baptism, graduation, baby shower. Our assistant guides you in two minutes.")}</p>
             <dl><dt>{L("Délai", "Notice")}</dt><dd>{L("7 jours et plus", "7+ days")}</dd><dt>{L("Choix", "Choice")}</dt><dd>{L("4 finitions, 26 saveurs", "4 finishes, 26 flavours")}</dd></dl>
-            <div class="way-ctas"><button class="btn" type="button" data-chat>{t.orderLong}</button>
+            <div class="way-ctas"><a class="btn" href={orderUrl(lang, "celebration")}>{t.orderLong}</a>
               <a class="btn outline" href={ROUTES.custom[lang]}>{L("Voir les gâteaux de célébration", "See celebration cakes")}</a></div></div>
         </article>
         <article class="way cat rv">
-          <div class="ph cat-ph"><div><img src={wheat} alt="" width="40" height="52" style="width:40px;height:auto"><b>{L("Le catalogue", "The catalogue")}</b><small>{L("En boutique, 4657 boul. Samson", "In store, 4657 Samson Blvd.")}</small></div></div>
+          <div class="ph cat-ph"><div><img src={wheat} alt="" width="40" height="52" style="width:40px;height:auto"><b>{L("Le catalogue", "The catalogue")}</b><small>{L("En boutique, Laval et DDO", "In store, Laval and DDO")}</small></div></div>
           <div class="body"><span class="label">{L("Catalogue en boutique", "In-store catalogue")}</span><h3>{L("Joli, rapide, abordable", "Pretty, quick, affordable")}</h3>
-            <p>{L("Des gâteaux déjà dessinés, à choisir dans notre catalogue au comptoir. Parfait pour cette semaine.", "Ready-designed cakes, chosen from our catalogue at the counter. Perfect for this week.")}</p>
-            <dl><dt>{L("Délai", "Notice")}</dt><dd>{L("Passez nous voir", "Drop by")}</dd><dt>{L("Où", "Where")}</dt><dd>{lang === "fr" ? SITE.street : SITE.streetEn}</dd></dl>
+            <p>{L("Gâteaux signature et de saison prêts à emporter, ou un modèle du catalogue. En boutique, sans commande.", "Ready-to-go signature and seasonal cakes, or a catalogue design. In store, no ordering.")}</p>
+            <dl><dt>{L("Délai", "Notice")}</dt><dd>{L("Passez nous voir", "Drop by")}</dd><dt>{L("Où", "Where")}</dt><dd>{L("Laval et DDO", "Laval and DDO")}</dd></dl>
             <div class="way-ctas"><a class="btn outline" href={ROUTES.catalogue[lang]}>{L("Voir le catalogue", "See the catalogue")}</a></div></div>
         </article>
       </div>
@@ -192,7 +192,7 @@ const desc = L("Pâtisserie familiale à Laval depuis 1995 : gâteaux de mariage
 
   <section class="band white">
     <div class="wrap">
-      <div class="sec-head"><span class="label">{L("Gâteaux de mariage à Laval", "Wedding cakes in Laval")}</span><h2>{L("Votre gâteau,", "Your cake,")} <em>{L("étage par étage", "tier by tier")}</em></h2><p>{L("Un gâteau de mariage mérite une vraie conversation, pas un formulaire.", "A wedding cake deserves a real conversation, not a form.")}</p></div>
+      <div class="sec-head"><span class="label">{L("Gâteaux de mariage · Laval et DDO", "Wedding cakes · Laval and DDO")}</span><h2>{L("Votre gâteau,", "Your cake,")} <em>{L("étage par étage", "tier by tier")}</em></h2><p>{L("Un gâteau de mariage mérite une vraie conversation, pas un formulaire.", "A wedding cake deserves a real conversation, not a form.")}</p></div>
       <div class="seq">
         <div class="stage" aria-hidden="true">
           {wedSteps.map((s, i) => <Photo k={s[4]} lang={lang} class={i === 0 ? "on" : ""} sizes="45vw" />)}
@@ -203,7 +203,7 @@ const desc = L("Pâtisserie familiale à Laval depuis 1995 : gâteaux de mariage
             <article class="step" data-i={i}>
               <Photo k={s[4]} lang={lang} class="inline" sizes="100vw" />
               <span class="num">{s[0]}</span><h3>{s[1]} <em>{s[2]}</em></h3><p>{s[3]}</p>
-              {i === 3 && <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a class="btn" href={ROUTES.weddingForm[lang]}>{L("Réserver ma consultation", "Book my consultation")} <img class="w" src={wheatCream} alt="" width="15" height="19"></a><a class="btn outline" href={ROUTES.wedding[lang]}>{L("Voir les gâteaux de mariage", "See wedding cakes")}</a></div>}
+              {i === 3 && <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a class="btn" href={orderUrl(lang, "mariage")}>{L("Commander mon gâteau de mariage", "Order my wedding cake")} <img class="w" src={wheatCream} alt="" width="15" height="19"></a><a class="btn outline" href={ROUTES.wedding[lang]}>{L("Voir les gâteaux de mariage", "See wedding cakes")}</a></div>}
             </article>
           ))}
         </div>
@@ -242,12 +242,12 @@ const desc = L("Pâtisserie familiale à Laval depuis 1995 : gâteaux de mariage
   <section class="band numbers">
     <video class="bgimg" muted loop playsinline autoplay poster="/media/brand/flour-poster.jpg" aria-hidden="true"><source src="/media/brand/flour-loop.mp4" type="video/mp4"></video>
     <div class="wrap">
-      <div><span class="label">{L("Depuis 1995 à Chomedey", "Since 1995 in Chomedey")}</span><h2 style="margin-top:12px">{L("Trois décennies,", "Three decades,")} <em>{L("des milliers de fêtes", "thousands of parties")}</em></h2></div>
+      <div><span class="label">{L("Chomedey depuis 1995 · DDO depuis 2026", "Chomedey since 1995 · DDO since 2026")}</span><h2 style="margin-top:12px">{L("Trois décennies,", "Three decades,")} <em>{L("des milliers de fêtes", "thousands of parties")}</em></h2></div>
       <div class="stats">
         <div class="stat"><b>1995</b><span>{L("Ouverture, coin Samson et 100e Avenue", "Opened at Samson and 100th Avenue")}</span></div>
         <div class="stat"><b>{L("1 714", "1,714")}</b><span>{L("Avis Google, note de 4,5", "Google reviews, rated 4.5")}</span></div>
         <div class="stat"><b>26</b><span>{L("Saveurs de gâteau maison", "House cake flavours")}</span></div>
-        <div class="stat"><b>3</b><span>{L("Langues au comptoir : français, anglais, grec", "Languages at the counter: French, English, Greek")}</span></div>
+        <div class="stat"><b>2</b><span>{L("Boutiques : Laval et Dollard-des-Ormeaux", "Shops: Laval and Dollard-des-Ormeaux")}</span></div>
       </div>
       <div><a class="btn" style="background:var(--cream);color:var(--burgundy);border-color:var(--cream)" href={ROUTES.story[lang]}>{L("Notre histoire", "Our story")}</a></div>
     </div>

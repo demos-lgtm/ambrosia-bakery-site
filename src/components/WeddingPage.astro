@@ -10,7 +10,7 @@ import Related from "./Related.astro";
 import Photo from "./Photo.astro";
 import { getImage } from "astro:assets";
 import { ALL, photo } from "../lib/photos";
-import { SITE, ROUTES, COVERS, FLAVOURS, type Lang } from "../data/site";
+import { SITE, ROUTES, COVERS, FLAVOURS, type Lang, orderUrl, AREAS } from "../data/site";
 import wheatCream from "../assets/brand/ambrosia-wheat-cream.svg?url";
 import weddingHero from "../assets/brand/wedding-hero.jpg";
 
@@ -24,12 +24,12 @@ const filters = lang === "fr"
   ? [{ tag: "floral", label: "Fleurs" }, { tag: "seminaked", label: "Semi-nu" }, { tag: "grand", label: "4 étages et plus" }, { tag: "modern", label: "Moderne" }]
   : [{ tag: "floral", label: "Flowers" }, { tag: "seminaked", label: "Semi-naked" }, { tag: "grand", label: "4+ tiers" }, { tag: "modern", label: "Modern" }];
 const steps = lang === "fr" ? [
-  ["Réservez", "Remplissez le court formulaire : date, nombre d'invités, salle. Choisissez ensuite un moment pour la consultation."],
+  ["Votre demande", "En 2 minutes par clavardage : date, nombre d'invités, salle, photo d'inspiration. Le propriétaire vous rappelle ensuite."],
   ["Consultation", "30 à 60 minutes avec le propriétaire, à la pâtisserie ou par téléphone. Design, saveurs et prix. Gratuit et sans engagement."],
   ["Le design", "On confirme les étages, la finition, les fleurs et la table sucrée. Le dépôt est organisé après la consultation."],
   ["Le grand jour", "On livre et on monte le gâteau à votre salle, à Laval, à Montréal et dans les environs."],
 ] : [
-  ["Book", "Fill in the short form: date, guest count, venue. Then pick a time for your consultation."],
+  ["Your request", "In 2 minutes by chat: date, guest count, venue, inspiration photo. The owner then calls you back."],
   ["Consultation", "30 to 60 minutes with the owner, at the bakery or by phone. Design, flavours and pricing. Free, no obligation."],
   ["The design", "We confirm tiers, finish, flowers and sweet table. The deposit is arranged after the consultation."],
   ["The big day", "We deliver and set up the cake at your venue in Laval, Montréal and nearby."],
@@ -51,23 +51,23 @@ const faq = lang === "fr" ? [
 ];
 const url = new URL(ROUTES.wedding[lang], SITE.url).href;
 const schema = [
-  { "@context": "https://schema.org", "@type": "Service", name: L("Gâteaux de mariage", "Wedding cakes"), serviceType: L("Gâteau de mariage", "Wedding cake"), url, provider: { "@id": `${SITE.url}/#bakery` },
-    areaServed: [{ "@type": "City", name: "Laval" }, { "@type": "City", name: "Montréal" }], description: L("Gâteaux de mariage et tables sucrées conçus avec le propriétaire lors d'une consultation gratuite.", "Wedding cakes and sweet tables designed with the owner in a free consultation.") },
+  { "@context": "https://schema.org", "@type": "Service", name: L("Gâteaux de mariage", "Wedding cakes"), serviceType: L("Gâteau de mariage", "Wedding cake"), url, provider: { "@id": `${SITE.url}/#org` },
+    areaServed: AREAS, description: L("Gâteaux de mariage et tables sucrées conçus avec le propriétaire lors d'une consultation gratuite.", "Wedding cakes and sweet tables designed with the owner in a free consultation.") },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
 ];
 ---
-<Base lang={lang} route="wedding" title={L("Gâteau de mariage à Laval · Consultation gratuite | Ambrosia", "Wedding Cakes in Laval, Free Consultation | Ambrosia")}
-  description={L("Gâteaux de mariage et tables sucrées conçus avec le propriétaire en consultation gratuite. À Laval depuis 1995, livrés à Laval et Montréal.",
-    "Wedding cakes and sweet tables designed with the owner in a free consultation. In Laval since 1995, delivered across Laval and Montréal.")}
+<Base lang={lang} route="wedding" title={L("Gâteaux de mariage à Laval et DDO · Consultation gratuite | Ambrosia", "Wedding Cakes in Laval and DDO, Free Consultation | Ambrosia")}
+  description={L("Gâteaux de mariage et tables sucrées conçus avec le propriétaire en consultation gratuite. Depuis 1995, à Laval et Dollard-des-Ormeaux, livrés partout à Laval et Montréal.",
+    "Wedding cakes and sweet tables designed with the owner in a free consultation. Since 1995, in Laval and Dollard-des-Ormeaux, delivered across Laval and Montréal.")}
   ogImage={og?.src} crumbs={[{ name: L("Gâteaux de mariage", "Wedding cakes") }]} schema={schema}>
   <PageHero lang={lang} photo={COVERS.wedding} img={weddingHero} caption={false}
     imgAlt={L("Gâteau de mariage blanc à étages, fleurs en pâte à sucre et feuille d\u0027or, dans la fenêtre — Ambrosia, Laval", "White tiered wedding cake with sugar-paste florals and gold leaf, in the window — Ambrosia, Laval")}
-    eyebrow={L("Gâteaux de mariage · Laval", "Wedding cakes · Laval")}
-    h1={L("Gâteaux de mariage à Laval,", "Wedding cakes in Laval,")} h1em={L("pensés avec vous", "designed with you")}
-    intro={L("Votre gâteau de mariage commence par une conversation. Assoyez-vous avec le propriétaire à la pâtisserie du boulevard Samson, ou au téléphone, pour une consultation gratuite de 30 à 60 minutes : design, saveurs, nombre d'invités, et une table sucrée si le cœur vous en dit.",
-      "Your wedding cake starts with a conversation. Sit down with the owner at our bakery on Samson Boulevard, or by phone, for a free 30–60 minute consultation: design, flavours, guest count, and a sweet table if you'd like one.")}
+    eyebrow={L("Gâteaux de mariage · Laval et DDO", "Wedding cakes · Laval and DDO")}
+    h1={L("Gâteaux de mariage à Laval et Dollard-des-Ormeaux,", "Wedding cakes in Laval and Dollard-des-Ormeaux,")} h1em={L("pensés avec vous", "designed with you")}
+    intro={L("Votre gâteau de mariage commence par une conversation. Assoyez-vous avec le propriétaire dans l'une de nos boutiques, à Laval ou à Dollard-des-Ormeaux, ou au téléphone, pour une consultation gratuite de 30 à 60 minutes : design, saveurs, nombre d'invités, et une table sucrée si le cœur vous en dit.",
+      "Your wedding cake starts with a conversation. Sit down with the owner at one of our shops, in Laval or Dollard-des-Ormeaux, or by phone, for a free 30–60 minute consultation: design, flavours, guest count, and a sweet table if you'd like one.")}
     facts={lang === "fr" ? ["Consultation gratuite", "4 semaines d'avance", "10 invités et plus"] : ["Free consultation", "4 weeks' notice", "10+ guests"]}>
-    <a class="btn" href={ROUTES.weddingForm[lang]}>{L("Réserver ma consultation gratuite", "Book my free consultation")} <img class="w" src={wheatCream} alt="" width="15" height="19"></a>
+    <a class="btn" href={orderUrl(lang, "mariage")}>{L("Commander mon gâteau de mariage", "Order my wedding cake")} <img class="w" src={wheatCream} alt="" width="15" height="19"></a>
     <a class="btn outline" href="#portfolio">{L(`Voir ${photos.length} gâteaux`, `See ${photos.length} cakes`)}</a>
   </PageHero>
 

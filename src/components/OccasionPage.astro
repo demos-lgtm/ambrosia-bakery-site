@@ -6,7 +6,7 @@ import Gallery from "./Gallery.astro";
 import Faq from "./Faq.astro";
 import { occ, OCCASIONS } from "../data/occasions";
 import { photosFor, photo } from "../lib/photos";
-import { SITE, ROUTES, T, type Lang } from "../data/site";
+import { SITE, ROUTES, T, type Lang, orderUrl, AREAS } from "../data/site";
 import wheatCream from "../assets/brand/ambrosia-wheat-cream.svg?url";
 
 interface Props { lang: Lang; k: string; }
@@ -28,7 +28,7 @@ const gh = lang === "fr"
 const schema = [
   {
     "@context": "https://schema.org", "@type": "Service", name: c.crumb, serviceType: lang === "fr" ? "Gâteau personnalisé" : "Custom cake",
-    description: c.meta, url, provider: { "@id": `${SITE.url}/#bakery` }, areaServed: [{ "@type": "City", name: "Laval" }, { "@type": "City", name: "Montréal" }],
+    description: c.meta, url, provider: { "@id": `${SITE.url}/#org` }, areaServed: AREAS,
     image: photos.slice(0, 3).map((p) => new URL(`/_preview-img/${p.ref}.jpg`, SITE.url).href),
   },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
@@ -48,12 +48,12 @@ const imgs = process.env.PREVIEW === "1" ? [] : await Promise.all(photos.slice(0
         <p class="lead">{c.intro}</p>
         <div class="facts"><span>{lang === "fr" ? "7 jours d'avance" : "7 days' notice"}</span><span>{lang === "fr" ? "Dès 15 portions" : "From 15 servings"}</span><span>{lang === "fr" ? "4 finitions, 26 saveurs" : "4 finishes, 26 flavours"}</span></div>
         <div class="ctas">
-          <button class="btn" type="button" data-chat data-ref={c.crumb}>{t.orderLong} <img class="w" src={wheatCream} alt="" width="15" height="19"></button>
+          <a class="btn" href={orderUrl(lang, "celebration")}>{t.orderLong} <img class="w" src={wheatCream} alt="" width="15" height="19"></a>
           <a class="btn outline" href="#portfolio">{lang === "fr" ? `Voir les ${photos.length} gâteaux` : `See all ${photos.length} cakes`}</a>
         </div>
         <a class="proof" href={SITE.reviewsUrl} rel="noopener">
           <span class="badge"><span><b>{lang === "fr" ? SITE.rating : SITE.ratingEn}</b><small>★★★★★</small></span></span>
-          <p><strong>{t.reviewsLine(lang === "fr" ? "1 714" : "1,714")}.</strong> {lang === "fr" ? "Une pâtisserie familiale de Laval depuis 1995." : "A family bakery in Laval since 1995."}</p>
+          <p><strong>{t.reviewsLine(lang === "fr" ? "1 714" : "1,714")}.</strong> {lang === "fr" ? "Pâtisserie familiale depuis 1995, à Laval et à Dollard-des-Ormeaux." : "Family bakery since 1995, in Laval and Dollard-des-Ormeaux."}</p>
         </a>
       </div>
       <figure>
@@ -94,7 +94,7 @@ const imgs = process.env.PREVIEW === "1" ? [] : await Promise.all(photos.slice(0
     <div class="wrap">
       <div><h2>{lang === "fr" ? <>Votre gâteau, <em>en deux minutes</em></> : <>Your cake, <em>in two minutes</em></>}</h2>
         <p>{lang === "fr" ? "Notre assistant vous guide : l'occasion, la date, les portions, la saveur. L'équipe vous rappelle dans 1 à 2 jours ouvrables." : "Our assistant guides you: occasion, date, servings, flavour. The team calls you back within 1–2 business days."}</p></div>
-      <div class="btns"><button class="btn" type="button" data-chat data-ref={c.crumb}>{t.orderLong}</button><a class="btn ghost" href={`tel:${SITE.phoneIntl}`}>{t.call} {SITE.phone}</a></div>
+      <div class="btns"><a class="btn" href={orderUrl(lang, "celebration")}>{t.orderLong}</a><a class="btn ghost" href={`tel:${SITE.phoneIntl}`}>{t.call} {SITE.phone}</a></div>
     </div>
   </section>
 

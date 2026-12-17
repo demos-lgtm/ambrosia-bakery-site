@@ -1,0 +1,22 @@
+# Production security headers. Applied to every response on the site.
+# - X-Content-Type-Options: stops browsers from sniffing MIME types
+# - Referrer-Policy: prevents leaking full URLs to external sites
+# - Permissions-Policy: deny camera/geolocation/microphone
+# - Strict-Transport-Security: forces HTTPS for 1 year
+# - X-Frame-Options: prevents the site being framed by other domains (clickjacking)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Frame-Options = "SAMEORIGIN"
+
+# Safety net: internal files live in .private/ (dot-folders are skipped on
+# deploy, but block the path anyway in case anything ever slips through).
+[[redirects]]
+  from = "/.private/*"
+  to = "/index.html"
+  status = 404
+  force = true

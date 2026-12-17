@@ -5,7 +5,7 @@ import Base from "../layouts/Base.astro";
 import Faq from "./Faq.astro";
 import { HUB, OCCASIONS } from "../data/occasions";
 import { photo, photosFor } from "../lib/photos";
-import { SITE, ROUTES, T, FLAVOURS, type Lang } from "../data/site";
+import { SITE, ROUTES, T, FLAVOURS, type Lang, orderUrl, AREAS } from "../data/site";
 import wheatCream from "../assets/brand/ambrosia-wheat-cream.svg?url";
 import wheat from "../assets/brand/ambrosia-wheat.svg?url";
 
@@ -21,8 +21,8 @@ const cards = OCCASIONS.map((o) => ({ o, p: photo(o.cover), n: photosFor(o).leng
 const strip = ["anniversaire-enfant/005", "bapteme/006", "anniversaire-adulte/025", "baby-shower/002", "finissants/005", "fiancailles-anniversaire/005"].map(photo);
 const schema = [
   { "@context": "https://schema.org", "@type": "Service", name: lang === "fr" ? "Gâteaux personnalisés" : "Custom cakes", serviceType: lang === "fr" ? "Gâteau personnalisé" : "Custom cake",
-    description: h.meta, url: new URL(ROUTES.custom[lang], SITE.url).href, provider: { "@id": `${SITE.url}/#bakery` },
-    areaServed: [{ "@type": "City", name: "Laval" }, { "@type": "City", name: "Montréal" }],
+    description: h.meta, url: new URL(ROUTES.custom[lang], SITE.url).href, provider: { "@id": `${SITE.url}/#org` },
+    areaServed: AREAS,
     hasOfferCatalog: { "@type": "OfferCatalog", name: lang === "fr" ? "Occasions" : "Occasions", itemListElement: OCCASIONS.map((o) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: o[lang].crumb, url: new URL(ROUTES[o.key][lang], SITE.url).href } })) } },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: h.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
 ];
@@ -36,7 +36,7 @@ const schema = [
         <p class="lead">{h.intro}</p>
         <div class="facts"><span>{lang === "fr" ? "7 jours d'avance" : "7 days' notice"}</span><span>{lang === "fr" ? "Dès 15 portions" : "From 15 servings"}</span></div>
         <div class="ctas">
-          <button class="btn" type="button" data-chat>{t.orderLong} <img class="w" src={wheatCream} alt="" width="15" height="19"></button>
+          <a class="btn" href={orderUrl(lang, "celebration")}>{t.orderLong} <img class="w" src={wheatCream} alt="" width="15" height="19"></a>
           <a class="btn outline" href="#occasions">{lang === "fr" ? "Voir des idées" : "See ideas"}</a>
         </div>
         <a class="proof" href={SITE.reviewsUrl} rel="noopener">
@@ -112,8 +112,8 @@ const schema = [
   <section class="cta-band">
     <div class="wrap">
       <div><h2>{lang === "fr" ? <>On fête <em>quoi?</em></> : <>What are we <em>celebrating?</em></>}</h2>
-        <p>{lang === "fr" ? "Notre assistant prend votre commande en deux minutes. Pour un mariage, réservez plutôt une consultation gratuite." : "Our assistant takes your order in two minutes. For a wedding, book a free consultation instead."}</p></div>
-      <div class="btns"><button class="btn" type="button" data-chat>{t.orderLong}</button><a class="btn ghost" href={ROUTES.weddingForm[lang]}>{lang === "fr" ? "Gâteaux de mariage" : "Wedding cakes"}</a></div>
+        <p>{lang === "fr" ? "Notre assistant prend votre commande en deux minutes. Pour un mariage, choisissez « Gâteau de mariage » : le propriétaire vous rappelle pour une consultation gratuite." : "Our assistant takes your order in two minutes. For a wedding, choose \"Wedding cake\": the owner calls you back for a free consultation."}</p></div>
+      <div class="btns"><a class="btn" href={orderUrl(lang, "celebration")}>{t.orderLong}</a><a class="btn ghost" href={ROUTES.wedding[lang]}>{lang === "fr" ? "Gâteaux de mariage" : "Wedding cakes"}</a></div>
     </div>
   </section>
 </Base>

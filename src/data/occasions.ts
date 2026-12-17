@@ -27,20 +27,24 @@ const allergyFr: Faq = { q: "Faites-vous des gâteaux sans gluten ou sans noix?"
 const allergyEn: Faq = { q: "Do you make gluten-free or nut-free cakes?", a: "We don't make gluten-free or dairy-free cakes, and our kitchen is shared, so we can't guarantee a nut-free cake. For a severe allergy, call us at 450 686-2950 to talk it through with the team." };
 const servFr: Faq = { q: "Combien de portions me faut-il?", a: "Comptez une portion par invité. Le minimum est de 15 portions, par tranches de 5 (15, 20, 25…). Un gâteau à 2 ou 3 étages demande au moins 30 portions." };
 const servEn: Faq = { q: "How many servings do I need?", a: "Plan one serving per guest. The minimum is 15 servings, in steps of 5 (15, 20, 25…). A 2- or 3-tier cake needs at least 30 servings." };
+import { SHOPS } from "./site";
+// Pickup line follows SHOPS.ddo.cakePickup (Laval only until the owner confirms DDO pickup).
+const PICKUP_FR = SHOPS.ddo.cakePickup ? `Votre gâteau vous attend à Laval (4657, boul. Samson) ou à Dollard-des-Ormeaux (${SHOPS.ddo.street}), ou on le livre à Laval, Montréal et environs.` : "Votre gâteau vous attend à notre boutique de Laval (4657, boul. Samson), ou on le livre à Laval, Montréal, l'Ouest-de-l'Île et environs.";
+const PICKUP_EN = SHOPS.ddo.cakePickup ? `Your cake waits for you in Laval (4657 Samson Blvd.) or Dollard-des-Ormeaux (${SHOPS.ddo.streetEn}), or we deliver across Laval, Montréal and nearby.` : "Your cake waits for you at our Laval shop (4657 Samson Blvd.), or we deliver across Laval, Montréal, the West Island and nearby.";
 const payFr: Faq = { q: "Comment se passent le paiement et la livraison?", a: "Après votre demande, l'équipe vous appelle dans un délai de 1 à 2 jours ouvrables pour confirmer les détails et le prix. Le dépôt est réglé après cet appel, et le solde en boutique, comptant ou débit. Ramassage au 4657, boul. Samson, ou livraison à Laval, Montréal et environs; les frais dépendent de la distance." };
 const payEn: Faq = { q: "How do payment and delivery work?", a: "After your request, the team calls you within 1–2 business days to confirm the details and price. The deposit is arranged after that call, and the balance is paid in store, cash or debit. Pick up at 4657 Samson Blvd., or get delivery across Laval, Montréal and nearby; fees depend on distance." };
 
 export const HUB = {
   fr: {
-    title: "Gâteaux personnalisés à Laval | Pâtisserie Ambrosia",
-    meta: "Gâteaux sur mesure à Laval : anniversaires, thématiques, baptêmes, baby showers, finissants, fiançailles. 26 saveurs. Commandez 7 jours d'avance.",
-    eyebrow: "Gâteaux de célébration sur mesure · Laval",
-    h1: "Gâteaux personnalisés à Laval pour", h1em: "toutes vos fêtes",
-    intro: "Dites-nous ce que vous célébrez, montrez-nous une photo qui vous inspire, et on le fait. Depuis trois décennies, nos gâteaux sur mesure sont sur les tables des familles de Laval, de Chomedey à Montréal.",
+    title: "Gâteaux personnalisés à Laval et DDO | Ambrosia",
+    meta: "Gâteaux sur mesure à Laval et Dollard-des-Ormeaux : anniversaires, thématiques, baptêmes, baby showers, finissants, fiançailles. Commandez 7 jours d'avance.",
+    eyebrow: "Gâteaux de célébration sur mesure · Laval et DDO",
+    h1: "Gâteaux personnalisés à Laval et Dollard-des-Ormeaux pour", h1em: "toutes vos fêtes",
+    intro: "Dites-nous ce que vous célébrez, montrez-nous une photo qui vous inspire, et on le fait. Depuis trois décennies, nos gâteaux sur mesure sont sur les tables des familles, de Chomedey à l'Ouest-de-l'Île.",
     stepsTitle: "Commander en trois étapes", steps: [
       ["Racontez-nous", "Notre assistant en ligne vous pose quelques questions : l'occasion, la date, les portions, la finition et la saveur. Ajoutez jusqu'à 5 photos d'inspiration."],
       ["On vous appelle", "Dans un délai de 1 à 2 jours ouvrables, l'équipe confirme le design, les décorations et le prix final avec vous."],
-      ["Ramassage ou livraison", "Votre gâteau vous attend au 4657, boul. Samson, ou on le livre à Laval, Montréal et environs."],
+      ["Ramassage ou livraison", PICKUP_FR],
     ],
     finishTitle: "Quatre finitions", finishes: [
       ["Fondant", "Pâte à sucre lisse : arêtes nettes, couleurs franches."],
@@ -58,15 +62,15 @@ export const HUB = {
     ],
   },
   en: {
-    title: "Custom Cakes in Laval | Pâtisserie Ambrosia",
-    meta: "Custom cakes in Laval: birthdays, themed cakes, baptisms, baby showers, graduations, engagements. 26 flavours, since 1995. Order 7 days ahead.",
-    eyebrow: "Custom celebration cakes · Laval",
-    h1: "Custom cakes in Laval for", h1em: "every celebration",
-    intro: "Tell us what you're celebrating, show us a photo you love, and we'll make it. For three decades our custom cakes have been on Laval family tables, from Chomedey to Montréal.",
+    title: "Custom Cakes in Laval and DDO | Ambrosia",
+    meta: "Custom cakes in Laval and Dollard-des-Ormeaux: birthdays, themed cakes, baptisms, baby showers, graduations, engagements. Order 7 days ahead.",
+    eyebrow: "Custom celebration cakes · Laval and DDO",
+    h1: "Custom cakes in Laval and Dollard-des-Ormeaux for", h1em: "every celebration",
+    intro: "Tell us what you're celebrating, show us a photo you love, and we'll make it. For three decades our custom cakes have been on family tables, from Chomedey to the West Island.",
     stepsTitle: "Order in three steps", steps: [
       ["Tell us", "Our online assistant asks a few questions: the occasion, date, servings, finish and flavour. Add up to 5 inspiration photos."],
       ["We call you", "Within 1–2 business days the team confirms the design, decorations and final price with you."],
-      ["Pick up or delivery", "Your cake waits for you at 4657 Samson Blvd., or we deliver across Laval, Montréal and nearby."],
+      ["Pick up or delivery", PICKUP_EN],
     ],
     finishTitle: "Four finishes", finishes: [
       ["Fondant", "Smooth rolled sugar paste: crisp edges, bold colours."],
@@ -92,10 +96,10 @@ export const OCCASIONS: Occasion[] = [
     quote: { q: "Nermin, starting with your counselling to choose the cake, you did a superb job. Care to details, quality of the work decorating, working with real roses.", n: "Andrei M.", o: "Avis Google" },
     related: ["kids", "baptism", "babyshower"],
     fr: {
-      title: "Gâteaux d'anniversaire à Laval | Pâtisserie Ambrosia",
-      meta: "Gâteaux d'anniversaire sur mesure à Laval pour adultes : 18, 30, 40 ou 90 ans, vintage, fleurs fraîches, fruits, mode et luxe. 26 saveurs. Commandez 7 jours d'avance.",
-      eyebrow: "Gâteaux d'anniversaire · Laval", h1: "Gâteaux d'anniversaire à Laval,", h1em: "pour les grands",
-      intro: "Un « Dirty Thirty », les 50 ans d'un ami, les 88 ans de grand-maman : on a fait tous les chiffres. Voici des gâteaux d'anniversaire sortis de notre cuisine du boulevard Samson.",
+      title: "Gâteaux d'anniversaire à Laval et DDO | Ambrosia",
+      meta: "Gâteaux d'anniversaire sur mesure à Laval et Dollard-des-Ormeaux pour adultes : 18, 30, 40 ou 90 ans, vintage, fleurs fraîches, mode et luxe. 7 jours d'avance.",
+      eyebrow: "Gâteaux d'anniversaire · Laval et DDO", h1: "Gâteaux d'anniversaire à Laval et Dollard-des-Ormeaux,", h1em: "pour les grands",
+      intro: "Un « Dirty Thirty », les 50 ans d'un ami, les 88 ans de grand-maman : on a fait tous les chiffres. Voici quelques-uns de nos gâteaux d'anniversaire.",
       story: [
         "Les gâteaux vintage à la poche, les cœurs « Forty & Fabulous », les fleurs fraîches et les fruits de saison : la façon la plus simple de faire un beau gâteau d'adulte.",
         "On fait aussi les thèmes des grands : un sac de designer pour les 30 ans, une bouteille pour les 50 ans, le logo de son équipe pour un fan de hockey. Envoyez-nous une photo, on ajuste les détails avec vous au téléphone.",
@@ -116,10 +120,10 @@ export const OCCASIONS: Occasion[] = [
       crumb: "Gâteaux d'anniversaire", cardTitle: "Anniversaire", cardLine: "Pour les grands, de 18 à 90 ans",
     },
     en: {
-      title: "Birthday Cakes in Laval | Pâtisserie Ambrosia",
-      meta: "Custom birthday cakes in Laval for adults: 18th, 30th, 40th and 90th, vintage, fresh flowers, fruit, fashion and luxury. 26 flavours. Order 7 days ahead.",
-      eyebrow: "Birthday cakes · Laval", h1: "Birthday cakes in Laval,", h1em: "for grown-ups",
-      intro: "A Dirty Thirty, a friend's 50th, Grandma's 88th: we've baked every number. These are birthday cakes straight from our kitchen on Samson Boulevard.",
+      title: "Birthday Cakes in Laval and DDO | Ambrosia",
+      meta: "Custom birthday cakes in Laval and Dollard-des-Ormeaux for adults: 18th, 30th, 40th and 90th, vintage, fresh flowers, fashion and luxury. Order 7 days ahead.",
+      eyebrow: "Birthday cakes · Laval and DDO", h1: "Birthday cakes in Laval and Dollard-des-Ormeaux,", h1em: "for grown-ups",
+      intro: "A Dirty Thirty, a friend's 50th, Grandma's 88th: we've baked every number. Here are some of our birthday cakes.",
       story: [
         "Piped vintage cakes, Forty & Fabulous hearts, fresh flowers and seasonal fruit: the simplest way to a beautiful grown-up cake.",
         "We do grown-up themes too: a designer bag for a 30th, a bottle for a 50th, a team logo for a hockey fan. Send us a photo and we fine-tune the details with you by phone.",
@@ -145,12 +149,12 @@ export const OCCASIONS: Occasion[] = [
     featured: ["anniversaire-enfant/006", "anniversaire-enfant/018", "anniversaire-enfant/008", "anniversaire-enfant/016", "anniversaire-enfant/017", "anniversaire-enfant/007"],
     related: ["birthday", "babyshower", "graduation"],
     fr: {
-      title: "Gâteaux d'anniversaire pour enfants à Laval | Pâtisserie Ambrosia",
-      meta: "Gâteaux d'anniversaire pour enfants à Laval : personnages, superhéros, jeux vidéo, licornes et premier anniversaire. Gâteaux thématiques faits sur place. 7 jours d'avance.",
+      title: "Gâteaux d'anniversaire pour enfants à Laval et DDO | Ambrosia",
+      meta: "Gâteaux d'anniversaire pour enfants à Laval et Dollard-des-Ormeaux : personnages, superhéros, jeux vidéo, licornes et premier anniversaire. 7 jours d'avance.",
       eyebrow: "Personnages · superhéros · jeux", h1: "Gâteaux d'anniversaire pour enfants,", h1em: "leur héros préféré",
       intro: "La Reine des neiges, Pat' Patrouille, Pokémon, Mario, une licorne ou un dinosaure : dites-nous ce qu'ils aiment, on le met sur le gâteau.",
       story: [
-        "Les figurines sculptées en sucre, les personnages peints à la main, les logos découpés au millimètre : chaque gâteau thématique est fait sur place, dans notre cuisine du boulevard Samson.",
+        "Les figurines sculptées en sucre, les personnages peints à la main, les logos découpés au millimètre : chaque gâteau thématique est fait par notre équipe, à la main.",
         "Du premier anniversaire « smash cake » aux 12 ans de votre gamer : envoyez une photo d'inspiration et l'équipe ajuste les détails avec vous au téléphone.",
       ],
       ideas: [
@@ -170,12 +174,12 @@ export const OCCASIONS: Occasion[] = [
       crumb: "Anniversaire enfant", cardTitle: "Anniversaire enfant", cardLine: "Personnages, superhéros, jeux",
     },
     en: {
-      title: "Kids' Birthday Cakes in Laval | Pâtisserie Ambrosia",
-      meta: "Kids' birthday cakes in Laval: characters, superheroes, video games, unicorns and first birthdays. Themed cakes made on site. Order 7 days ahead.",
-      eyebrow: "Characters · superheroes · games", h1: "Kids' birthday cakes in Laval,", h1em: "starring their favourite",
+      title: "Kids' Birthday Cakes in Laval and DDO | Ambrosia",
+      meta: "Kids' birthday cakes in Laval and Dollard-des-Ormeaux: characters, superheroes, video games, unicorns and first birthdays. Order 7 days ahead.",
+      eyebrow: "Characters · superheroes · games", h1: "Kids' birthday cakes in Laval and Dollard-des-Ormeaux,", h1em: "starring their favourite",
       intro: "Frozen, PAW Patrol, Pokémon, Mario, a unicorn or a dinosaur: tell us what they love and we'll put it on the cake.",
       story: [
-        "Sugar-sculpted figurines, hand-painted characters, logos cut to the millimetre: every themed cake is made on site, in our kitchen on Samson Boulevard.",
+        "Sugar-sculpted figurines, hand-painted characters, logos cut to the millimetre: every themed cake is made by our team, by hand.",
         "From a first-birthday smash cake to your 12-year-old gamer: send an inspiration photo and the team fine-tunes the details with you by phone.",
       ],
       ideas: [
@@ -200,9 +204,9 @@ export const OCCASIONS: Occasion[] = [
     featured: ["bapteme/019", "bapteme/010", "bapteme/015", "bapteme/029", "bapteme/016", "bapteme/012", "bapteme/025", "bapteme/026", "bapteme/011", "bapteme/023", "bapteme/017", "bapteme/022", "bapteme/014", "bapteme/005", "bapteme/002", "bapteme/003", "bapteme/028", "bapteme/004", "bapteme/027", "bapteme/007"],
     related: ["babyshower", "birthday", "engagement"],
     fr: {
-      title: "Gâteaux de baptême et communion à Laval | Ambrosia",
-      meta: "Gâteaux de baptême, communion et confirmation à Laval : croix dorée, prénom, étages, fleurs. Pâtisserie familiale depuis 1995. Commandez 7 jours d'avance.",
-      eyebrow: "Baptême · communion · confirmation", h1: "Gâteaux de baptême et de communion", h1em: "à Laval",
+      title: "Gâteaux de baptême et communion à Laval et DDO | Ambrosia",
+      meta: "Gâteaux de baptême, communion et confirmation à Laval et Dollard-des-Ormeaux : croix dorée, prénom, étages, fleurs. Commandez 7 jours d'avance.",
+      eyebrow: "Baptême · communion · confirmation", h1: "Gâteaux de baptême et de communion", h1em: "à Laval et Dollard-des-Ormeaux",
       intro: "Une croix dorée, son prénom en lettres fines, des roses ou des volants bleus. Les grandes journées à l'église se terminent souvent autour d'un gâteau Ambrosia.",
       story: [
         "Pâtisserie grecque familiale à Chomedey, on connaît bien les baptêmes : les réceptions nombreuses, les gâteaux à étages pour la salle, les biscuits en forme de croix pour les invités. On fait aussi des gâteaux de première communion, comme le livre ouvert au calice et aux raisins, et de confirmation.",
@@ -223,9 +227,9 @@ export const OCCASIONS: Occasion[] = [
       crumb: "Baptême et communion", cardTitle: "Baptême et communion", cardLine: "Une croix dorée, son prénom",
     },
     en: {
-      title: "Baptism & Communion Cakes in Laval | Ambrosia",
-      meta: "Baptism, First Communion and confirmation cakes in Laval: gold cross, name, tiers and flowers. Family Greek bakery since 1995. Order 7 days ahead.",
-      eyebrow: "Baptism · communion · confirmation", h1: "Baptism and communion cakes", h1em: "in Laval",
+      title: "Baptism & Communion Cakes in Laval and DDO | Ambrosia",
+      meta: "Baptism, First Communion and confirmation cakes in Laval and Dollard-des-Ormeaux: gold cross, name, tiers and flowers. Order 7 days ahead.",
+      eyebrow: "Baptism · communion · confirmation", h1: "Baptism and communion cakes", h1em: "in Laval and Dollard-des-Ormeaux",
       intro: "A gold cross, a name in fine lettering, roses or blue ruffles. Big days at church often end around an Ambrosia cake.",
       story: [
         "As a family Greek bakery in Chomedey, we know baptisms: big receptions, tiered cakes for the hall, cross-shaped cookies for the guests. We also make First Communion cakes, like the open book with chalice and grapes, and confirmation cakes.",
@@ -250,9 +254,9 @@ export const OCCASIONS: Occasion[] = [
     key: "babyshower", folders: ["baby-shower"], include: ["fiancailles-anniversaire/002"], cover: "baby-shower/016",
     related: ["baptism", "birthday", "engagement"],
     fr: {
-      title: "Gâteaux de baby shower à Laval | Pâtisserie Ambrosia",
-      meta: "Gâteaux de baby shower et de dévoilement à Laval : oursons, « Oh baby », « Boy or Girl », biscuits décorés. Commandez 7 jours d'avance.",
-      eyebrow: "Baby shower · dévoilement", h1: "Gâteaux de baby shower à Laval,", h1em: "fille ou garçon?",
+      title: "Gâteaux de baby shower à Laval et DDO | Ambrosia",
+      meta: "Gâteaux de baby shower et de dévoilement à Laval et Dollard-des-Ormeaux : oursons, « Oh baby », « Boy or Girl », biscuits décorés. Commandez 7 jours d'avance.",
+      eyebrow: "Baby shower · dévoilement", h1: "Gâteaux de baby shower à Laval et Dollard-des-Ormeaux,", h1em: "fille ou garçon?",
       intro: "Des oursons en sucre, des nuages, des chaussons bleus et roses, et la grande question écrite en lettres pastel. Voici nos gâteaux de baby shower et de dévoilement.",
       story: [
         "Pour un baby shower, on aime les couleurs douces : sauge, rose poudré, bleu ciel et crème, avec des oursons, des cubes, des montgolfières ou des fleurs fraîches. Pour un dévoilement, le gâteau « Boy or Girl » garde le suspense jusqu'au bout.",
@@ -273,9 +277,9 @@ export const OCCASIONS: Occasion[] = [
       crumb: "Baby shower", cardTitle: "Baby shower", cardLine: "Oursons, nuages et dévoilements",
     },
     en: {
-      title: "Baby Shower Cakes in Laval | Pâtisserie Ambrosia",
-      meta: "Baby shower and gender reveal cakes in Laval: teddy bears, \"Oh baby\", \"Boy or Girl\", decorated cookies. Real Ambrosia cakes. Order 7 days ahead.",
-      eyebrow: "Baby shower · gender reveal", h1: "Baby shower cakes in Laval,", h1em: "boy or girl?",
+      title: "Baby Shower Cakes in Laval and DDO | Ambrosia",
+      meta: "Baby shower and gender reveal cakes in Laval and Dollard-des-Ormeaux: teddy bears, \"Oh baby\", \"Boy or Girl\", decorated cookies. Order 7 days ahead.",
+      eyebrow: "Baby shower · gender reveal", h1: "Baby shower cakes in Laval and Dollard-des-Ormeaux,", h1em: "boy or girl?",
       intro: "Sugar teddy bears, clouds, blue and pink booties, and the big question in pastel letters. These are our baby shower and gender reveal cakes.",
       story: [
         "For a baby shower we love soft colours: sage, dusty pink, sky blue and cream, with teddy bears, blocks, hot-air balloons or fresh flowers. For a reveal, the \"Boy or Girl\" cake keeps everyone guessing.",
@@ -300,9 +304,9 @@ export const OCCASIONS: Occasion[] = [
     key: "graduation", folders: ["finissants"], cover: "finissants/007",
     related: ["birthday", "engagement", "baptism"],
     fr: {
-      title: "Gâteaux de finissants à Laval | Pâtisserie Ambrosia",
-      meta: "Gâteaux de finissants à Laval : mortier, diplôme, année de la promo, gâteaux rectangulaires pour la fête. Commandez 7 jours d'avance.",
-      eyebrow: "Finissants · graduation", h1: "Gâteaux de finissants à Laval :", h1em: "bravo!",
+      title: "Gâteaux de finissants à Laval et DDO | Ambrosia",
+      meta: "Gâteaux de finissants à Laval et Dollard-des-Ormeaux : mortier, diplôme, année de la promo, gâteaux rectangulaires pour la fête. Commandez 7 jours d'avance.",
+      eyebrow: "Finissants · graduation", h1: "Gâteaux de finissants à Laval et Dollard-des-Ormeaux :", h1em: "bravo!",
       intro: "Un mortier en sucre, un diplôme roulé, l'année de la promo en lettres d'or. Que ce soit le secondaire, le cégep ou l'université, on fête le diplôme avec vous.",
       story: [
         "On personnalise le gâteau avec le prénom, l'année et le domaine d'études : la balance de la justice et le maillet pour le droit, un livre violet pour la psychologie, un paysage de montagnes pour un grand voyageur.",
@@ -323,9 +327,9 @@ export const OCCASIONS: Occasion[] = [
       crumb: "Finissants", cardTitle: "Finissants", cardLine: "Mortier, diplôme et promo",
     },
     en: {
-      title: "Graduation Cakes in Laval | Pâtisserie Ambrosia",
-      meta: "Graduation cakes in Laval: mortarboards, diplomas, class year, law and psychology book cakes, sheet cakes for the party. Order 7 days ahead.",
-      eyebrow: "Graduation", h1: "Graduation cakes in Laval:", h1em: "congrats!",
+      title: "Graduation Cakes in Laval and DDO | Ambrosia",
+      meta: "Graduation cakes in Laval and Dollard-des-Ormeaux: mortarboards, diplomas, class year, law and psychology book cakes. Order 7 days ahead.",
+      eyebrow: "Graduation", h1: "Graduation cakes in Laval and Dollard-des-Ormeaux:", h1em: "congrats!",
       intro: "A sugar mortarboard, a rolled diploma, the class year in gold. High school, CEGEP or university, we celebrate the diploma with you.",
       story: [
         "We personalise the cake with the name, the year and the field of study: scales and a gavel for law, a purple book for psychology, a mountain landscape for a born traveller.",
@@ -351,13 +355,13 @@ export const OCCASIONS: Occasion[] = [
     quote: { q: "We decided to get cakes from Ambrosia for our wedding anniversary party and we are still shocked at how delicious they were!", n: "Alexandra T.", o: "Avis Google" },
     related: ["birthday", "baptism", "babyshower"],
     fr: {
-      title: "Gâteaux de fiançailles et d'anniversaire de mariage | Laval",
-      meta: "Gâteaux de fiançailles, shower de mariée et anniversaire de mariage à Laval : initiales, roses, 25 et 30 ans. Commandez 7 jours d'avance.",
-      eyebrow: "Fiançailles · shower de mariée · anniversaire de mariage", h1: "Gâteaux de fiançailles et d'anniversaire de mariage", h1em: "à Laval",
+      title: "Gâteaux de fiançailles et d'anniversaire de mariage | Laval et DDO",
+      meta: "Gâteaux de fiançailles, shower de mariée et anniversaire de mariage à Laval et Dollard-des-Ormeaux : initiales, roses, 25 et 30 ans. Commandez 7 jours d'avance.",
+      eyebrow: "Fiançailles · shower de mariée · anniversaire de mariage", h1: "Gâteaux de fiançailles et d'anniversaire de mariage", h1em: "à Laval et Dollard-des-Ormeaux",
       intro: "« Just Engaged », une robe de mariée en sucre, 25 ans d'amour en fraises fraîches. Avant et après le grand jour, il y a toujours une bonne raison de faire un gâteau.",
       story: [
         "Pour des fiançailles, les initiales du couple en or, des roses fraîches et une finition semi-nue. Pour un shower de mariée, la robe en sucre ou le gâteau « Bride to be ». Pour un anniversaire de mariage, un cœur vintage « Happy Anniversary Mom & Dad ».",
-        "Pour le gâteau du mariage lui-même, on préfère une vraie conversation : réservez une consultation gratuite avec le propriétaire, au moins 4 semaines avant la date.",
+        "Pour le gâteau du mariage lui-même, on préfère une vraie conversation : faites votre demande au moins 4 semaines avant la date, et le propriétaire vous rappelle pour une consultation gratuite.",
       ],
       ideas: [
         { t: "Just Engaged", d: "Fleurs peintes, initiales dorées et roses fraîches." },
@@ -366,7 +370,7 @@ export const OCCASIONS: Occasion[] = [
       ],
       filters: [{ tag: "engagement", label: "Fiançailles" }, { tag: "bridal", label: "Shower de mariée" }, { tag: "anniversary", label: "Anniversaire de mariage" }],
       faq: [
-        { q: "Combien de temps d'avance commander?", a: leadFr + " Pour le gâteau de mariage, comptez au moins 4 semaines et réservez une consultation gratuite." },
+        { q: "Combien de temps d'avance commander?", a: leadFr + " Pour le gâteau de mariage, comptez au moins 4 semaines; une consultation gratuite suit votre demande." },
         servFr,
         { q: "Faites-vous aussi les gâteaux de mariage?", a: "Oui. Les gâteaux de mariage se conçoivent lors d'une consultation gratuite de 30 à 60 minutes avec le propriétaire, à la pâtisserie ou par téléphone, pour 10 invités et plus." },
         payFr, allergyFr,
@@ -374,13 +378,13 @@ export const OCCASIONS: Occasion[] = [
       crumb: "Fiançailles et anniversaire de mariage", cardTitle: "Fiançailles et anniversaire de mariage", cardLine: "Just Engaged, Bride to be, 25 ans",
     },
     en: {
-      title: "Engagement & Anniversary Cakes in Laval | Ambrosia",
-      meta: "Engagement, bridal shower and wedding anniversary cakes in Laval: \"Just Engaged\", initials, roses, 25th and 30th anniversaries. Order 7 days ahead.",
-      eyebrow: "Engagement · bridal shower · anniversary", h1: "Engagement and anniversary cakes", h1em: "in Laval",
+      title: "Engagement & Anniversary Cakes in Laval and DDO | Ambrosia",
+      meta: "Engagement, bridal shower and wedding anniversary cakes in Laval and Dollard-des-Ormeaux: \"Just Engaged\", initials, roses, 25th and 30th. Order 7 days ahead.",
+      eyebrow: "Engagement · bridal shower · anniversary", h1: "Engagement and anniversary cakes", h1em: "in Laval and Dollard-des-Ormeaux",
       intro: "\"Just Engaged\", a wedding dress in sugar, 25 years of love in fresh strawberries. Before and after the big day, there's always a good reason for cake.",
       story: [
         "For an engagement: the couple's initials in gold, fresh roses and a semi-naked finish. For a bridal shower: the sugar dress or a \"Bride to be\" cake. For a wedding anniversary: a vintage \"Happy Anniversary Mom & Dad\" heart.",
-        "For the wedding cake itself we'd rather have a real conversation: book a free consultation with the owner at least 4 weeks before the date.",
+        "For the wedding cake itself we'd rather have a real conversation: make your request at least 4 weeks before the date, and the owner will call you for a free consultation.",
       ],
       ideas: [
         { t: "Just Engaged", d: "Painted flowers, gold initials and fresh roses." },
@@ -389,7 +393,7 @@ export const OCCASIONS: Occasion[] = [
       ],
       filters: [{ tag: "engagement", label: "Engagement" }, { tag: "bridal", label: "Bridal shower" }, { tag: "anniversary", label: "Wedding anniversary" }],
       faq: [
-        { q: "How far ahead should I order?", a: leadEn + " For the wedding cake, allow at least 4 weeks and book a free consultation." },
+        { q: "How far ahead should I order?", a: leadEn + " For the wedding cake, allow at least 4 weeks; a free consultation follows your request." },
         servEn,
         { q: "Do you also make wedding cakes?", a: "Yes. Wedding cakes are designed in a free 30–60 minute consultation with the owner, at the bakery or by phone, for 10 guests or more." },
         payEn, allergyEn,

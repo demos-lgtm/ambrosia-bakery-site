@@ -1,5 +1,5 @@
 ---
-import { SITE, ROUTES, T, type Lang } from "../data/site";
+import { SITE, ROUTES, T, type Lang, orderUrl } from "../data/site";
 interface Props { lang: Lang; kind: "custom" | "wedding" | "visit"; title?: [string, string]; text?: string }
 const { lang, kind, title, text } = Astro.props;
 const t = T[lang];
@@ -14,9 +14,9 @@ const [h, p] = [title ?? D[0], text ?? D[1]];
   <div class="wrap">
     <div><h2>{h[0]} <em>{h[1]}</em></h2><p>{p}</p></div>
     <div class="btns">
-      {kind === "custom" && <><button class="btn" type="button" data-chat>{t.orderLong}</button><a class="btn ghost" href={`tel:${SITE.phoneIntl}`}>{t.call} {SITE.phone}</a></>}
-      {kind === "wedding" && <><a class="btn" href={ROUTES.weddingForm[lang]}>{lang === "fr" ? "Réserver ma consultation gratuite" : "Book my free consultation"}</a><a class="btn ghost" href={`tel:${SITE.phoneIntl}`}>{t.call} {SITE.phone}</a></>}
-      {kind === "visit" && <><a class="btn" href={SITE.maps} rel="noopener">{t.directions}</a><a class="btn ghost" href={`tel:${SITE.phoneIntl}`}>{t.call} {SITE.phone}</a></>}
+      {kind === "custom" && <><a class="btn" href={orderUrl(lang, "celebration")}>{t.orderLong}</a><a class="btn ghost" href={`tel:${SITE.phoneIntl}`}>{t.call} {SITE.phone}</a></>}
+      {kind === "wedding" && <><a class="btn" href={orderUrl(lang, "mariage")}>{lang === "fr" ? "Commander mon gâteau de mariage" : "Order my wedding cake"}</a><a class="btn ghost" href={`tel:${SITE.phoneIntl}`}>{t.call} {SITE.phone}</a></>}
+      {kind === "visit" && <><a class="btn" href={ROUTES.visit[lang]}>{lang === "fr" ? "Trouver une boutique" : "Find a shop"}</a><a class="btn ghost" href={`tel:${SITE.phoneIntl}`}>{t.call} {SITE.phone}</a></>}
     </div>
   </div>
 </section>

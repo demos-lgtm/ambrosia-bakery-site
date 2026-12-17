@@ -1,6 +1,13 @@
 /* Motion layer. Rules: transform/opacity/clip-path only (GPU, no layout), scroll-linked via native
    scroll-driven animations where supported, IntersectionObserver fallback (.io-in) elsewhere,
-   and nothing at all under prefers-reduced-motion. Every element is fully visible at rest. */
+   and nothing at all under prefers-reduced-motion. Every element is fully visible at rest.
+
+   Feature detection is split on purpose:
+   - scroll() effects gate on `(animation-timeline: scroll())`
+   - view() effects gate on `((animation-timeline: view()) and (animation-range: entry))`
+   The animation-range check is required: some browsers ship scroll() without animation-range,
+   and gating view() effects on scroll() alone leaves those browsers with no animation AND
+   no fallback. The .io-in fallback keys off the same view() test, so the two always agree. */
 
 /* 1. Gold scroll-progress hairline under the header (every page) */
 .progress { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: 2px; z-index: 70; pointer-events: none; transform-origin: 0 50%; transform: scaleX(0);
@@ -14,39 +21,79 @@
 .plx img, .split figure img { will-change: transform; }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* ---- scroll() effects: progress rail and the mobile hero ---- */
   @supports (animation-timeline: scroll()) {
-    .progress { animation: progress linear both; animation-timeline: scroll(root block); }
+    .progress { animation: progress auto linear both; animation-timeline: scroll(root block); }
     @keyframes progress { to { transform: scaleX(1); } }
 
-    .reveal, .way .ph, .occ-grid .occ, .grid .tile { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-    .reveal img, .way .ph img, .occ-grid .occ img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-    @keyframes reveal { from { clip-path: inset(14% 0 0 0 round 2px); } to { clip-path: inset(0 0 0 0 round 2px); } }
-    @keyframes settle { from { transform: scale(1.12); } to { transform: scale(1); } }
-
-    .plx img, .split figure img { animation: drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; transform: scale(1.12); }
-    @keyframes drift { from { transform: scale(1.12) translateY(-5%); } to { transform: scale(1.12) translateY(5%); } }
-
-    .sec-head h2 { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-    @keyframes rise { from { transform: translateY(22px); opacity: .25; } to { transform: none; opacity: 1; } }
-
-    /* Occasion rails: cards grow as they reach the centre, like a coverflow */
-    .rail .occ { animation: flow linear both; animation-timeline: view(inline); animation-range: entry 0% exit 100%; }
-    @keyframes flow { 0% { transform: scale(.88); opacity: .7; } 40%, 60% { transform: scale(1); opacity: 1; } 100% { transform: scale(.88); opacity: .7; } }
-
     /* Mobile hero: video recedes, copy lifts faster (parallax) as you scroll away */
-    .mhero video, .mhero .mposter { animation: recede linear both; animation-timeline: scroll(root block); animation-range: 0 100svh; }
-    .mhero .mcopy { animation: lift-out linear both; animation-timeline: scroll(root block); animation-range: 0 80svh; }
-    .mhero .mseal { animation: spin linear both; animation-timeline: scroll(root block); animation-range: 0 100svh; }
+    .mhero video, .mhero .mposter { animation: recede auto linear both; animation-timeline: scroll(root block); animation-range: 0 100svh; }
+    .mhero .mcopy { animation: lift-out auto linear both; animation-timeline: scroll(root block); animation-range: 0 80svh; }
+    .mhero .mseal { animation: spin auto linear both; animation-timeline: scroll(root block); animation-range: 0 100svh; }
     @keyframes recede { to { transform: scale(1.18); filter: brightness(.55); } }
     @keyframes lift-out { to { transform: translateY(-18%); opacity: .2; } }
     @keyframes spin { to { transform: rotate(90deg) scale(.9); } }
+
+    /* Interior page heroes (every occasion/info page): the photo settles out of a slight
+       zoom and the copy drifts up as you scroll past. Above the fold, so this is driven by
+       the root scroller, not view() — an entry range never plays for what starts on screen. */
+    .ohero figure img { animation: hero-settle auto linear both; animation-timeline: scroll(root block); animation-range: 0 90svh; }
+    .ohero .wrap > div:first-child { animation: hero-lift auto linear both; animation-timeline: scroll(root block); animation-range: 0 85svh; }
+    @keyframes hero-settle { from { transform: scale(1.06); } to { transform: scale(1); } }
+    @keyframes hero-lift { to { transform: translateY(-9%); opacity: .55; } }
   }
 
-  /* Fallback for browsers without scroll timelines: one-shot reveals via IntersectionObserver */
-  @supports not (animation-timeline: scroll()) {
-    .reveal, .way .ph, .occ-grid .occ, .sec-head h2, .rv { transition: clip-path .9s var(--ease-out), transform .9s var(--ease-out), opacity .9s var(--ease-out); }
-    .js .reveal:not(.io-in), .js .way .ph:not(.io-in), .js .occ-grid .occ:not(.io-in) { clip-path: inset(14% 0 0 0); }
-    .js .sec-head h2:not(.io-in), .js .rv:not(.io-in) { transform: translateY(22px); }
+  /* ---- view() effects: everything that reveals as it scrolls into frame ---- */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal, .way .ph, .occ-grid .occ, .grid .tile { animation: reveal auto linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .reveal img, .way .ph img, .occ-grid .occ img { animation: settle auto linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    @keyframes reveal { from { clip-path: inset(14% 0 0 0 round 2px); } to { clip-path: inset(0 0 0 0 round 2px); } }
+    @keyframes settle { from { transform: scale(1.12); } to { transform: scale(1); } }
+
+    .plx img, .split figure img { animation: drift auto linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; transform: scale(1.12); }
+    @keyframes drift { from { transform: scale(1.12) translateY(-5%); } to { transform: scale(1.12) translateY(5%); } }
+
+    .sec-head h2 { animation: rise auto linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    @keyframes rise { from { transform: translateY(22px); opacity: .25; } to { transform: none; opacity: 1; } }
+
+    /* The general-purpose reveal. Used ~21x across every page type (cards, figures, prose,
+       pull quotes, process steps). It previously existed only in the fallback branch, so
+       browsers WITH scroll-driven animations showed these elements flat while older ones
+       animated them. Excludes .way: that card is position:sticky in the mobile stacked deck
+       and its photo already reveals via `.way .ph`. */
+    .rv:not(.way) { animation: rv-rise auto linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    @keyframes rv-rise { from { transform: translateY(20px); opacity: .3; } to { transform: none; opacity: 1; } }
+
+    /* Occasion rails: cards grow as they reach the centre, like a coverflow */
+    .rail .occ { animation: flow auto linear both; animation-timeline: view(inline); animation-range: entry 0% exit 100%; }
+    @keyframes flow { 0% { transform: scale(.88); opacity: .7; } 40%, 60% { transform: scale(1); opacity: 1; } 100% { transform: scale(.88); opacity: .7; } }
+
+    /* Closing CTA band: heading first, buttons a beat later */
+    .cta-band h2 { animation: rise auto linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    .cta-band .btns { animation: rv-rise auto linear both; animation-timeline: view(); animation-range: entry 20% entry 80%; }
+
+    /* Hero fact chips stagger in */
+    .ohero .facts span { animation: rv-rise auto linear both; animation-timeline: view(); }
+    .ohero .facts span:nth-child(1) { animation-range: entry 0% entry 45%; }
+    .ohero .facts span:nth-child(2) { animation-range: entry 10% entry 55%; }
+    .ohero .facts span:nth-child(3) { animation-range: entry 20% entry 65%; }
+    .ohero .facts span:nth-child(n+4) { animation-range: entry 30% entry 75%; }
+
+    /* FAQ: each question lifts as the list comes into frame */
+    .faq details { animation: rv-rise auto linear both; animation-timeline: view(); animation-range: entry 0% entry 50%; }
+
+    /* Wedding consultation page. The .wc-step fieldsets are deliberately left alone: they are
+       form steps shown and hidden by script, not scroll position. */
+    .wc-hero-ph { animation: reveal auto linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; overflow: hidden; }
+    .wc-band .wc-q { animation: rise auto linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  }
+
+  /* Fallback for browsers without view timelines: one-shot reveals via IntersectionObserver.
+     Same test as the view() block above, so exactly one of the two ever applies. */
+  @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal, .way .ph, .occ-grid .occ, .sec-head h2, .rv, .cta-band h2, .faq details, .wc-band .wc-q, .wc-hero-ph { transition: clip-path .9s var(--ease-out), transform .9s var(--ease-out), opacity .9s var(--ease-out); }
+    .js .reveal:not(.io-in), .js .way .ph:not(.io-in), .js .occ-grid .occ:not(.io-in), .js .wc-hero-ph:not(.io-in) { clip-path: inset(14% 0 0 0); }
+    .js .sec-head h2:not(.io-in), .js .rv:not(.io-in), .js .cta-band h2:not(.io-in), .js .faq details:not(.io-in), .js .wc-band .wc-q:not(.io-in) { transform: translateY(22px); }
   }
 }
 
@@ -74,6 +121,7 @@
   .mhero .label { color: var(--gold); }
   .mhero .mh1 { font-family: var(--font-display); font-weight: 400; margin: 0; font-size: clamp(34px, 9.6vw, 46px); line-height: 1; color: var(--cream); letter-spacing: -.015em; text-wrap: balance; }
   .mhero .mh1 em { color: var(--gold-light); }
+  .mhero .mh1 .h1-place { display: block; margin-top: 10px; font-size: .5em; line-height: 1.2; font-style: italic; color: var(--gold-light); }
   .mhero .mline { font-family: var(--font-display); font-style: italic; color: var(--gold-light); font-size: 17px; }
   .mhero .mctas { display: grid; gap: 10px; margin-top: 6px; }
   .mhero .mctas .btn { width: 100%; justify-content: center; padding: 15px 18px; }

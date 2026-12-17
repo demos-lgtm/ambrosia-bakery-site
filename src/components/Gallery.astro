@@ -5,7 +5,7 @@ import { T, type Lang } from "../data/site";
 
 interface Props { photos: Photo[]; lang: Lang; filters: { tag: string; label: string }[]; id: string; heading: [string, string]; band?: string; intro?: string; custom?: boolean }
 const { photos, lang, filters, id, heading, band = "", intro, custom = false } = Astro.props;
-import { ROUTES } from "../data/site";
+import { ROUTES, orderUrl } from "../data/site";
 const isWed = (k: string) => k.startsWith("mariage/") || k.startsWith("table-sucree/");
 const t = T[lang];
 const PREVIEW = process.env.PREVIEW === "1";
@@ -58,7 +58,7 @@ const counts = Object.fromEntries(filters.map((f) => [f.tag, photos.filter((p) =
   <div class="lb-foot">
     <p class="lb-cap" data-lb-cap></p>
     <button class="btn" type="button" data-chat data-lb-order>{t.likeThis}</button>
-    <a class="btn" href={ROUTES.weddingForm[lang]} data-lb-wed hidden>{lang === "fr" ? "Réserver ma consultation mariage" : "Book my wedding consultation"}</a>
+    <a class="btn" href={orderUrl(lang, "mariage")} data-lb-wed hidden>{lang === "fr" ? "Commander mon gâteau de mariage" : "Order my wedding cake"}</a>
   </div>
 </dialog>
 

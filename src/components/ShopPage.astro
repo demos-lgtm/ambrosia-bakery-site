@@ -1,0 +1,95 @@
+---
+// Location page, one per shop: /patisserie-laval/ and /patisserie-dollard-des-ormeaux/ (+ EN).
+// Each shop's Google Business Profile links to its own page. Same structure for both, so neither shop reads as secondary.
+// Facts come from SHOPS in data/site.ts (DDO phone/hours/cake pickup switch on there). Lines marked .todo: owner to confirm.
+import Base from "../layouts/Base.astro";
+import PageHero from "./PageHero.astro";
+import LocalBlock from "./LocalBlock.astro";
+import Faq from "./Faq.astro";
+import Related from "./Related.astro";
+import { SHOPS, ROUTES, shopStreet, pickupPlaces, orderUrl, type Lang, type ShopKey } from "../data/site";
+interface Props { lang: Lang; shop: ShopKey }
+const { lang, shop } = Astro.props;
+const L = (fr: string, en: string) => (lang === "fr" ? fr : en);
+const s = SHOPS[shop];
+const other = SHOPS[shop === "laval" ? "ddo" : "laval"];
+const pickup = pickupPlaces(lang);
+const isLaval = shop === "laval";
+
+const C = isLaval ? {
+  title: L("Pâtisserie grecque à Laval (Chomedey) | Ambrosia", "Greek Bakery in Laval (Chomedey) | Pâtisserie Ambrosia"),
+  desc: L("Pâtisserie Ambrosia, 4657, boul. Samson à Chomedey, Laval, depuis 1995 : gâteaux sur mesure, catalogue en boutique, pâtisseries grecques. Stationnement gratuit.",
+    "Pâtisserie Ambrosia, 4657 Samson Blvd. in Chomedey, Laval, since 1995: custom cakes, in-store cake catalogue, Greek pastries. Free parking."),
+  eyebrow: L("Chomedey · depuis 1995", "Chomedey · since 1995"), h1: L("Pâtisserie grecque", "Greek bakery"), h1em: L("à Laval", "in Laval"),
+  intro: L("Notre boutique d'origine, au coin du boulevard Samson et de la 100e Avenue, dans Place 100. C'est ici que tout a commencé en 1995, à quelques minutes de Laval-des-Rapides, Sainte-Dorothée et Fabreville.",
+    "Our original shop, at the corner of Samson Boulevard and 100th Avenue, in Place 100. It all started here in 1995, minutes from Laval-des-Rapides, Sainte-Dorothée and Fabreville."),
+  facts: lang === "fr" ? ["Depuis 1995", "Ouvert 7 jours", "Stationnement gratuit"] : ["Since 1995", "Open 7 days", "Free parking"],
+  photo: "patisseries-grecques/017",
+  lead: L("Baklava, galaktoboureko, bougatsa, spanakopita et pains frais au comptoir, le catalogue de gâteaux déjà dessinés, et toutes nos commandes de gâteaux sur mesure et de mariage.",
+    "Baklava, galaktoboureko, bougatsa, spanakopita and fresh bread at the counter, the catalogue of ready-designed cakes, and pickup for every custom and wedding cake order."),
+  todo: "",
+  third: { label: L("Catalogue", "Catalogue"), h: L("Gâteaux déjà dessinés", "Ready-designed cakes"), p: L("Choisissez un modèle au comptoir : plus abordable, prêt plus vite.", "Pick a design at the counter: more affordable, ready sooner."), k: "catalogue", btn: L("Voir le catalogue", "See the catalogue") },
+} : {
+  title: L("Pâtisserie grecque à Dollard-des-Ormeaux | Ambrosia", "Greek Bakery in Dollard-des-Ormeaux (DDO) | Ambrosia"),
+  desc: L(`Pâtisserie Ambrosia à Dollard-des-Ormeaux, ${s.street}, dans l'Ouest-de-l'Île : pâtisseries grecques et gâteaux sur mesure de la famille Ambrosia, depuis 1995.`,
+    `Ambrosia Bakery in Dollard-des-Ormeaux, ${s.streetEn}, West Island: Greek pastries and custom cakes from the Ambrosia family, since 1995.`),
+  eyebrow: L("Ouest-de-l'Île · nouveau", "West Island · new"), h1: L("Pâtisserie grecque", "Greek bakery"), h1em: L("à Dollard-des-Ormeaux", "in Dollard-des-Ormeaux"),
+  intro: L(`Notre boutique de l'Ouest-de-l'Île, au ${s.street}. Les recettes de la famille Ambrosia, à quelques minutes de Pierrefonds, Kirkland, Pointe-Claire et Dorval.`,
+    `Our West Island shop, at ${s.streetEn}. The Ambrosia family recipes, minutes from Pierrefonds, Kirkland, Pointe-Claire and Dorval.`),
+  facts: lang === "fr" ? ["Ouverte en 2026", "Français · English · Ελληνικά", "Famille Ambrosia depuis 1995"] : ["Opened 2026", "English · Français · Ελληνικά", "Ambrosia family since 1995"],
+  photo: "patisseries-grecques/012",
+  lead: L("Baklava, galaktoboureko, bougatsa, spanakopita, koulouri et pains frais au comptoir, le catalogue de gâteaux déjà dessinés, et toutes nos commandes de gâteaux sur mesure et de mariage.",
+    "Baklava, galaktoboureko, bougatsa, spanakopita, koulouri and fresh bread at the counter, the catalogue of ready-designed cakes, and pickup for every custom and wedding cake order."),
+  todo: L("À fournir par le propriétaire : photo de la devanture, stationnement.", "From the owner: a storefront photo, parking."),
+  third: { label: L("Catalogue", "Catalogue"), h: L("Gâteaux déjà dessinés", "Ready-designed cakes"), p: L("Choisissez un modèle au comptoir : plus abordable, prêt plus vite.", "Pick a design at the counter: more affordable, ready sooner."), k: "catalogue", btn: L("Voir le catalogue", "See the catalogue") },
+};
+
+const faq = [
+  { q: L(`Où est la boutique de ${s.label.fr}?`, `Where is the ${s.label.en} shop?`),
+    a: L(`Au ${s.street}, ${s.city} (Québec) ${s.postal}. ${s.notes.fr.join(". ")}.`, `At ${s.streetEn}, ${s.city}, Québec ${s.postal}. ${s.notes.en.join(". ")}.`) },
+  { q: L("Quelles sont les heures?", "What are the hours?"),
+    a: s.hours ? s.hours[lang].map(([d, h]) => `${d} : ${h}`).join(" · ") : L("Les heures à jour sont sur notre fiche Google Maps.", "Current hours are on our Google Maps listing.") },
+  { q: L("Comment commander un gâteau sur mesure?", "How do I order a custom cake?"),
+    a: L(`En ligne, avec notre assistant, au moins 7 jours d'avance (4 semaines pour un mariage). Ramassage à ${pickup}, ou livraison selon la distance.`,
+         `Online with our assistant, at least 7 days ahead (4 weeks for a wedding). Pick up in ${pickup}, or delivery by distance.`) },
+  { q: L(`Avez-vous une autre boutique?`, `Do you have another shop?`),
+    a: L(`Oui : ${other.label.fr}, au ${other.street}. Même famille, mêmes recettes.`, `Yes: ${other.label.en}, at ${other.streetEn}. Same family, same recipes.`) },
+];
+---
+<Base lang={lang} route={shop} title={C.title} description={C.desc}
+  crumbs={[{ name: L("Nos boutiques", "Our shops"), route: "visit" }, { name: s.label[lang] }]}>
+  <PageHero lang={lang} photo={C.photo} eyebrow={C.eyebrow} h1={C.h1} h1em={C.h1em} intro={C.intro} facts={C.facts}>
+    <a class="btn" href={s.maps} rel="noopener">{L("Itinéraire", "Directions")}</a>
+    {s.phone ? <a class="btn outline" href={`tel:${s.phoneIntl}`}>{L("Appeler", "Call")} {s.phone}</a> : <a class="btn outline" href={orderUrl(lang, "celebration")}>{L("Gâteau sur mesure", "Custom cake")}</a>}
+  </PageHero>
+
+  <section class="band paper"><div class="wrap">
+    <div class="sec-head"><span class="label">{L("À la boutique", "At the shop")}</span><h2>{L("Les recettes", "The family")} <em>{L("de la famille", "recipes")}</em></h2>
+      <p class="lead">{C.lead}</p>
+      {C.todo && <p class="todo">{C.todo}</p>}
+    </div>
+    <div class="cards3">
+      <div class="card"><span class="label">{L("Gâteau de célébration", "Celebration cake")}</span><h3>{L("En ligne, 7 jours d'avance", "Online, 7 days ahead")}</h3>
+        <p>{L(`Anniversaire, baptême, baby shower, finissants : notre assistant prend la demande en deux minutes. Ramassage à ${pickup}, ou livraison.`, `Birthday, baptism, baby shower, graduation: our assistant takes the request in two minutes. Pick up in ${pickup}, or delivery.`)}</p>
+        <a class="btn small" href={orderUrl(lang, "celebration")}>{L("Commander mon gâteau", "Order my cake")}</a></div>
+      <div class="card"><span class="label">{L("Mariage", "Wedding")}</span><h3>{L("Demande par clavardage", "Request by chat")}</h3>
+        <p>{L("Notre assistant prend les détails, puis le propriétaire vous rappelle pour une consultation gratuite. Au moins 4 semaines avant le mariage.", "Our assistant takes the details, then the owner calls you for a free consultation. At least 4 weeks before the wedding.")}</p>
+        <a class="btn small outline" href={orderUrl(lang, "mariage")}>{L("Commencer", "Start")}</a></div>
+      <div class="card"><span class="label">{C.third.label}</span><h3>{C.third.h}</h3><p>{C.third.p}</p>
+        <a class="btn small outline" href={ROUTES[C.third.k][lang]}>{C.third.btn}</a></div>
+    </div>
+  </div></section>
+
+  <LocalBlock lang={lang} first={shop} title={lang === "fr" ? ["Venez nous voir", `à ${isLaval ? "Laval" : "DDO"}`] : ["Come see us", `in ${isLaval ? "Laval" : "DDO"}`]} />
+
+  <section class="band paper"><div class="wrap">
+    <div class="sec-head"><span class="label">{L("Questions", "Questions")}</span><h2>{L("La boutique,", "The shop,")} <em>{L("en bref", "in short")}</em></h2></div>
+    <Faq items={faq} />
+  </div></section>
+
+  <Related lang={lang} items={[
+    { k: "pastries", photo: "patisseries-grecques/016", line: { fr: "Baklava, bougatsa et plus", en: "Baklava, bougatsa and more" } },
+    { k: "custom", photo: "anniversaire-adulte/034", line: { fr: "Un gâteau pour chaque fête", en: "A cake for every party" } },
+    { k: other.route, photo: isLaval ? "mariage/036" : "fruits-fromage/013", line: { fr: `Notre boutique de ${other.label.fr}`, en: `Our ${other.label.en} shop` } },
+  ]} />
+</Base>
