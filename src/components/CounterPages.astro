@@ -97,13 +97,13 @@ const pastries = ["Baklava", "Galaktoboureko", "Bougatsa", "Kataïfi", "Karidopi
     <section class="band" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
       <span class="label" style="color:var(--gold-text)">{L("Pâtisserie Ambrosia · depuis 1995", "Pâtisserie Ambrosia · since 1995")}</span>
       <h1 style="font-size:clamp(36px,1.2rem + 3vw,60px);color:var(--burgundy);margin:10px 0 14px">{L("Notre", "Our")} <em>menu</em></h1>
-      <p class="lead">{L("Tout ce qu'on fait, sur une page. En ligne : les gâteaux sur mesure et de mariage. En boutique, sans commande : pâtisseries grecques, gâteaux au fromage, gâteaux signature et de saison, et le catalogue.", "Everything we make, on one page. Online: custom and wedding cakes. In store, no ordering: Greek pastries, cheesecakes, signature and seasonal cakes, and the catalogue.")}</p>
+      <p class="lead">{L("Tout ce qu'on fait, sur une page. En ligne : les gâteaux sur mesure et de mariage. En boutique, sans commande : toutes nos pâtisseries et tous nos gâteaux signature, du gâteau au fromage aux gâteaux de saison.", "Everything we make, on one page. Online: custom and wedding cakes. In store, no ordering: all our pastries and all our signature cakes, from cheesecake to seasonal cakes.")}</p>
     </div></section>
     <section class="band paper"><div class="wrap">
       <div class="cards3">
         <div class="card"><span class="label">{L("Sur rendez-vous", "By appointment")}</span><h3><a href={ROUTES.wedding[lang]}>{PAGES.wedding[lang]}</a></h3><p>{L("Consultation gratuite, 4 semaines d'avance, 10 invités et plus.", "Free consultation, 4 weeks' notice, 10+ guests.")}</p><p><a href={ROUTES.sweet[lang]}>{PAGES.sweet[lang]} →</a></p></div>
         <div class="card"><span class="label">{L("En ligne · 7 jours d'avance", "Online · 7 days' notice")}</span><h3><a href={ROUTES.custom[lang]}>{PAGES.custom[lang]}</a></h3><ul class="pills" style="margin:4px 0 0">{OCCASIONS.map((o) => <li><a href={ROUTES[o.key][lang]}>{o[lang].cardTitle}</a></li>)}</ul></div>
-        <div class="card"><span class="label">{L("Au comptoir", "At the counter")}</span><h3><a href={ROUTES.catalogue[lang]}>{PAGES.catalogue[lang]}</a></h3><p>{L("Gâteaux signature et de saison prêts à emporter, et des modèles déjà dessinés. En boutique seulement.", "Ready-to-go signature and seasonal cakes, plus ready-designed models. In store only.")}</p><p><a href={ROUTES.cheesecake[lang]}>{PAGES.cheesecake[lang]} →</a></p></div>
+        <div class="card"><span class="label">{L("En boutique · sans commande", "In store · no ordering")}</span><h3>{L("Gâteaux signature", "Signature cakes")}</h3><p>{L("Prêts à emporter chaque jour : notre célèbre gâteau au fromage, les gâteaux de saison et bien d'autres.", "Ready to take home every day: our famous cheesecake, seasonal cakes and many more.")}</p><p><a href={ROUTES.cheesecake[lang]}>{PAGES.cheesecake[lang]} →</a><br><a href={ROUTES.catalogue[lang]}>{PAGES.catalogue[lang]} →</a><br><a href={ROUTES.pastries[lang]}>{PAGES.pastries[lang]} →</a></p></div>
       </div>
     </div></section>
     <section class="band"><div class="wrap split" style="align-items:start">
