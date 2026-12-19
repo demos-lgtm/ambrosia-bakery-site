@@ -326,7 +326,7 @@ const faq = [
   }
   @media (max-width: 900px) {
     .ready { grid-template-columns: 1fr; }
-    .journey { grid-template-columns: 1fr; gap: 0; }
+    .journey { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .arrow { display: none; }
     .inspo .wrap { grid-template-columns: 1fr; }
   }
@@ -402,7 +402,7 @@ const faq = [
       .journey::after { animation: fill linear both; animation-timeline: --journey; animation-range: cover 15% cover 75%; }
       @keyframes fill { to { scale: 1 1; } }
       .stop { animation: step-in auto linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-      @keyframes step-in { from { opacity: .2; translate: 28px 0; } }
+      @keyframes step-in { from { opacity: .2; translate: 0 28px; } }
       .notif { animation: notif-in auto linear both; animation-timeline: view(); animation-range: entry 30% cover 40%; }
       @keyframes notif-in { from { opacity: 0; translate: 0 -26px; scale: .96; } }
       .sprk { animation: burst auto linear both; animation-timeline: view(); animation-range: entry 40% cover 55%; }

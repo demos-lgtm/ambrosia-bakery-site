@@ -3,7 +3,9 @@
 @import "./tokens.css";
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; overflow-x: clip; }
+/* Belt and braces: nothing decorative (tilted photos, animations) may ever make a phone page slide sideways. clip, not hidden, so sticky header and bar keep working. */
+body { overflow-x: clip; }
 body { margin: 0; background: var(--cream); color: var(--burgundy-ink); font-family: var(--font-text); font-size: var(--fs-body); line-height: var(--lh-body); -webkit-font-smoothing: antialiased; }
 img, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
