@@ -266,6 +266,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   /* Inside a section the bar drops to two buttons: that section's next step, and Call. */
   .actionbar[data-mode="order"] { grid-template-columns: 1fr 1.6fr 1fr; }
   .actionbar[data-mode="start"] { grid-template-columns: 2.2fr 1fr; }
+  .actionbar { transition: translate .35s cubic-bezier(.2,.7,.2,1); }
+  html.cta-in-view .actionbar[data-mode="start"] { translate: 0 110%; }
   .actionbar[data-mode="call"] { grid-template-columns: 1fr; }
   /* once the chat has been opened, its bubble gets its own slot at the right instead of covering "Call" */
   .actionbar svg { width: 18px; height: 18px; }

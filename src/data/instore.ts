@@ -48,14 +48,12 @@ export const SECTIONS: Section[] = [
     title: ["Gâteaux", "signature", "Signature", "cakes"],
     sub: { fr: "Du gâteau au fromage aux gâteaux mousse et au chocolat : choisissez-en un dans la vitrine, sans commander.", en: "From cheesecake to mousse and chocolate cakes: pick one from the display case, no ordering." },
     items: [
-      { fr: "Gâteau au fromage aux cerises", en: "Cherry cheesecake", photo: "fruits-fromage/013" },
-      { fr: "Gâteau Opéra", en: "Opéra cake", photo: "fruits-fromage/015" },
-      { fr: "Charlotte aux fraises", en: "Strawberry charlotte", photo: "fruits-fromage/014" },
-      { fr: "Gâteau au chocolat et fruits frais", en: "Chocolate cake with fresh fruit", photo: "fruits-fromage/011" },
-      { fr: "Fraises et crème fouettée", en: "Strawberries and whipped cream", photo: "fruits-fromage/001" },
-      { fr: "Tartes aux fruits", en: "Fruit tarts", photo: "fruits-fromage/010" },
+      { fr: "Gâteau au fromage aux fraises", en: "Strawberry cheesecake", photo: "fruits-fromage/013" },
+      { fr: "Gâteaux au fromage", en: "Cheesecakes" },      // TODO photographer
       { fr: "Gâteaux mousse", en: "Mousse cakes" },        // TODO photographer
       { fr: "Gâteaux au chocolat", en: "Chocolate cakes" }, // TODO photographer
+      { fr: "Gâteaux aux fruits", en: "Fruit cakes" },     // TODO photographer
+      { fr: "Tartes", en: "Tarts" },                       // TODO photographer
     ],
   },
   {
