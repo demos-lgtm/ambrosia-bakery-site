@@ -85,6 +85,7 @@ export const ROUTES: Record<string, { fr: string; en: string }> = {
   home: { fr: "/", en: "/en/" },
   wedding: { fr: "/gateaux-de-mariage/", en: "/en/wedding-cakes/" },
   order: { fr: "/commander-un-gateau/", en: "/en/order-a-cake/" },
+  instore: { fr: "/en-boutique/", en: "/en/in-store/" },
   custom: { fr: "/gateaux-personnalises/", en: "/en/custom-cakes/" },
   birthday: { fr: "/gateaux-anniversaire/", en: "/en/birthday-cakes/" },
   kids: { fr: "/gateaux-anniversaire-enfant/", en: "/en/kids-birthday-cakes/" },
@@ -153,13 +154,14 @@ export const T = {
 };
 
 // Hero photos chosen for each section (owner-facing: change here).
-export const COVERS = { wedding: "mariage/036", custom: "thematiques/205" } as const;
+export const COVERS = { wedding: "mariage/023", custom: "thematiques/205" } as const;
 
 // Every page in the site, for menus, footer and the sitemap check. Label per language.
 export const PAGES: Record<string, { fr: string; en: string }> = {
   home: { fr: "Accueil", en: "Home" },
   wedding: { fr: "Gâteaux de mariage", en: "Wedding cakes" },
   order: { fr: "Commander sur mesure", en: "Order a custom cake" },
+  instore: { fr: "En boutique", en: "In store" },
   sweet: { fr: "Tables sucrées", en: "Sweet tables" },
   custom: { fr: "Gâteaux de célébration", en: "Celebration cakes" },
   birthday: { fr: "Anniversaire adulte", en: "Adult birthday" },

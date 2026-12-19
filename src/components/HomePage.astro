@@ -18,13 +18,13 @@ const t = T[lang];
 const L = (fr: string, en: string) => (lang === "fr" ? fr : en);
 const PREVIEW = process.env.PREVIEW === "1";
 
-const WALL = ["mariage/036", "anniversaire-adulte/028", "bapteme/018", "mariage/013", "anniversaire-adulte/034", "baby-shower/016", "table-sucree/009",
-  "fiancailles-anniversaire/005", "mariage/038", "anniversaire-adulte/041", "anniversaire-enfant/006", "finissants/007", "mariage/036", "anniversaire-adulte/012", "table-sucree/022"];
+const WALL = ["mariage/023", "anniversaire-adulte/028", "bapteme/018", "mariage/013", "anniversaire-adulte/034", "baby-shower/016", "table-sucree/009",
+  "fiancailles-anniversaire/005", "mariage/038", "anniversaire-adulte/041", "anniversaire-enfant/006", "finissants/007", "mariage/029", "anniversaire-adulte/012", "table-sucree/022"];
 const wall = await Promise.all(WALL.map(async (k) => ({ k, img: await getImage({ src: photo(k).img, width: PREVIEW ? 900 : 420, format: "webp", quality: 70 }) })));
 const cols = [0, 1, 2].map((c) => wall.filter((_, i) => i % 3 === c));
 // Mobile ribbon: its own curated set, two rows, no photo repeated between rows (top: weddings, bottom: other celebrations)
 const RIBBON = [
-  ["mariage/036", "mariage/005", "mariage/006", "mariage/028", "mariage/007", "mariage/013", "mariage/038", "mariage/023", "mariage/020", "mariage/041", "mariage/008", "mariage/035", "mariage/027"],  // weddings
+  ["mariage/023", "mariage/005", "mariage/006", "mariage/028", "mariage/007", "mariage/013", "mariage/038", "mariage/029", "mariage/020", "mariage/041", "mariage/008", "mariage/035", "mariage/027"],  // weddings
   ["anniversaire-adulte/022", "bapteme/019", "anniversaire-adulte/011", "fiancailles-anniversaire/006", "anniversaire-adulte/021", "baby-shower/019", "anniversaire-adulte/034", "bapteme/010", "anniversaire-adulte/041", "anniversaire-enfant/006", "fiancailles-anniversaire/005", "anniversaire-adulte/019", "anniversaire-adulte/028"],  // other celebrations
 ];
 const ribbon = await Promise.all(RIBBON.map((row) => Promise.all(row.map(async (k) => ({ k, img: await getImage({ src: photo(k).img, width: PREVIEW ? 360 : 260, format: "webp", quality: 72 }) })))));
@@ -41,12 +41,12 @@ const occLines: Record<string, { fr: [string, string]; en: [string, string] }> =
 const wedSteps = lang === "fr" ? [
   ["I · Consultation", "On s'assoit", "ensemble", "30 à 60 minutes avec le propriétaire, à la pâtisserie ou au téléphone. C'est gratuit et sans engagement. Apportez vos photos, votre palette, vos idées folles.", "mariage/013"],
   ["II · Design", "Fondant, crème au beurre", "ou nu", "Les étages, les fleurs, les détails dorés. Le fondant et la crème au beurre offrent les mêmes possibilités; la crème au beurre coûte un peu moins cher.", "mariage/038"],
-  ["III · Saveurs", "Pistache, Serano", "ou tiramisu?", "Vingt-six saveurs maison, de la vanille aux classiques grecs. Ajoutez une table sucrée : mini cheesecakes, éclairs, bougatsa, croquembouche.", "mariage/036"],
+  ["III · Saveurs", "Pistache, Serano", "ou tiramisu?", "Vingt-six saveurs maison, de la vanille aux classiques grecs. Ajoutez une table sucrée : mini cheesecakes, éclairs, bougatsa, croquembouche.", "mariage/023"],
   ["IV · Le grand jour", "Livré, monté,", "parfait", "On livre à votre salle à Laval, à Montréal et dans les environs. Les frais dépendent de la distance.", "mariage/007"],
 ] : [
   ["I · Consultation", "We sit down", "together", "30 to 60 minutes with the owner, at the bakery or by phone. Free, no obligation. Bring your photos, your palette, your wildest ideas.", "mariage/013"],
   ["II · Design", "Fondant, buttercream", "or naked", "Tiers, flowers, gold details. Fondant and buttercream offer the same design possibilities; buttercream costs a little less.", "mariage/038"],
-  ["III · Flavours", "Pistachio, Serano", "or tiramisu?", "Twenty-six house flavours, from vanilla to Greek classics. Add a sweet table: mini cheesecakes, éclairs, bougatsa, croquembouche.", "mariage/036"],
+  ["III · Flavours", "Pistachio, Serano", "or tiramisu?", "Twenty-six house flavours, from vanilla to Greek classics. Add a sweet table: mini cheesecakes, éclairs, bougatsa, croquembouche.", "mariage/023"],
   ["IV · The big day", "Delivered, set up,", "perfect", "We deliver to your venue in Laval, Montréal and nearby. Fees depend on distance.", "mariage/007"],
 ];
 const wedImgs = PREVIEW ? null : null;
@@ -82,7 +82,7 @@ const desc = L("Pâtisserie grecque familiale depuis 1995, avec deux boutiques :
       <p class="mline">Ambrosia. {L("Toujours.", "Always.")} <span lang="el">Πάντα.</span></p>
       <div class="mctas">
         <a class="btn light" href={ROUTES.order[lang]}>{L("Commander sur mesure", "Order a custom cake")}</a>
-        <a class="btn ghost" href={ROUTES.menu[lang]}>{L("Ce qu'on a en boutique", "What's in store")}</a>
+        <a class="btn ghost" href={ROUTES.instore[lang]}>{L("Ce qu'on a en boutique", "What's in store")}</a>
       </div>
       <a class="mrate" href={ROUTES.reviews[lang]}><b>{lang === "fr" ? SITE.rating : SITE.ratingEn}</b><span>★★★★★</span>{t.reviewsLine(lang === "fr" ? "1 714" : "1,714")}</a>
     </div>
@@ -106,7 +106,7 @@ const desc = L("Pâtisserie grecque familiale depuis 1995, avec deux boutiques :
           "Weddings, birthdays, baptisms, graduations. For three decades, families have celebrated with our cakes, and left with a box of baklava. Two shops: Laval and Dollard-des-Ormeaux.")}</p>
         <div class="ctas">
           <a class="btn" href={ROUTES.order[lang]}>{L("Commander sur mesure", "Order a custom cake")} <img class="w" src={wheatGold} alt="" width="15" height="19"></a>
-          <a class="btn outline" href={ROUTES.menu[lang]}>{L("Ce qu'on a en boutique", "What's in store")}</a>
+          <a class="btn outline" href={ROUTES.instore[lang]}>{L("Ce qu'on a en boutique", "What's in store")}</a>
         </div>
         <a class="proof" href={ROUTES.reviews[lang]}>
           <span class="badge"><span><b>{lang === "fr" ? SITE.rating : SITE.ratingEn}</b><small>★★★★★</small></span></span>

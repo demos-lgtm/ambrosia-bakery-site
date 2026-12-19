@@ -22,7 +22,7 @@ const OCC: [string, string, string, string][] = [
   ["fiancailles", "fiancailles-anniversaire/", "Fiançailles", "Engagement"], ["tablesucree", "table-sucree/", "Tables sucrées", "Sweet tables"],
   ["patisseries", "patisseries-grecques/", "Pâtisseries", "Pastries"], ["vitrine", "fruits-fromage/", "Vitrine", "Display case"],
 ];
-const order = ["mariage/036", "anniversaire-adulte/034", "bapteme/018", "thematiques/112", "baby-shower/016", "table-sucree/009", "finissants/007", "fiancailles-anniversaire/005"];
+const order = ["mariage/023", "anniversaire-adulte/034", "bapteme/018", "thematiques/112", "baby-shower/016", "table-sucree/009", "finissants/007", "fiancailles-anniversaire/005"];
 const galleryPhotos: P[] = page === "gallery" ? ALL.map((p) => ({ ...p, tags: OCC.filter(([, pre]) => p.key.startsWith(pre)).map(([t]) => t) }))
   .sort((a, b) => { const ia = order.indexOf(a.key), ib = order.indexOf(b.key); if (ia >= 0 || ib >= 0) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); return 0; }) : [];
 // interleave folders after the featured ones so the first screen shows variety
@@ -108,7 +108,7 @@ const schema = page === "faq" ? [{ "@context": "https://schema.org", "@type": "F
     </div></section>
     <Gallery id="galerie" band="tight" photos={galleryPhotos} lang={lang} filters={OCC.map(([tag, , fr, en]) => ({ tag, label: lang === "fr" ? fr : en }))} heading={lang === "fr" ? ["Tous", "nos gâteaux"] : ["All", "our cakes"]} custom />
     <Related lang={lang} items={[
-      { k: "wedding", photo: "mariage/036", line: { fr: "Consultation gratuite avec le propriétaire", en: "Free consultation with the owner" } },
+      { k: "wedding", photo: "mariage/023", line: { fr: "Consultation gratuite avec le propriétaire", en: "Free consultation with the owner" } },
       { k: "custom", photo: "anniversaire-adulte/034", line: { fr: "Six occasions, un gâteau à votre image", en: "Six occasions, a cake made for you" } },
       { k: "kids", photo: "thematiques/112", line: { fr: "Personnages, superhéros et jeux", en: "Characters, superheroes and games" } },
     ]} />
@@ -143,7 +143,7 @@ const schema = page === "faq" ? [{ "@context": "https://schema.org", "@type": "F
       <figure class="rv"><Photo k="anniversaire-adulte/028" lang={lang} sizes="(max-width: 860px) 100vw, 50vw" /></figure>
     </div></section>
     <Related lang={lang} items={[
-      { k: "wedding", photo: "mariage/036", line: { fr: "Les mariages dont nos clients parlent", en: "The weddings customers talk about" } },
+      { k: "wedding", photo: "mariage/023", line: { fr: "Les mariages dont nos clients parlent", en: "The weddings customers talk about" } },
       { k: "cheesecake", photo: "fruits-fromage/001", line: { fr: "Le gâteau au fromage qu'on nous réclame", en: "The cheesecake people ask for" } },
       { k: "pastries", photo: "patisseries-grecques/001", line: { fr: "Baklava, galaktoboureko et plus", en: "Baklava, galaktoboureko and more" } },
     ]} />
@@ -225,7 +225,7 @@ const schema = page === "faq" ? [{ "@context": "https://schema.org", "@type": "F
     </div></section>
     <section class="band paper"><div class="wrap"><div class="sec-head"><span class="label">{L("Questions fréquentes", "Questions")}</span><h2>{L("La livraison,", "Delivery,")} <em>{L("en bref", "in short")}</em></h2></div><Faq items={(faqGroups as any)[3][1]} /></div></section>
     <Related lang={lang} items={[
-      { k: "wedding", photo: "mariage/036", line: { fr: "Livré et monté à votre salle", en: "Delivered and set up at your venue" } },
+      { k: "wedding", photo: "mariage/023", line: { fr: "Livré et monté à votre salle", en: "Delivered and set up at your venue" } },
       { k: "sweet", photo: "table-sucree/028", line: { fr: "Tables sucrées pour vos invités", en: "Sweet tables for your guests" } },
       { k: "custom", photo: "anniversaire-adulte/034", line: { fr: "Toutes les occasions", en: "Every occasion" } },
     ]} />
@@ -240,7 +240,7 @@ const schema = page === "faq" ? [{ "@context": "https://schema.org", "@type": "F
     </div></section>
     <Related lang={lang} items={[
       { k: "order", photo: "mariage/028", line: { fr: "Comment faire votre demande", en: "How to request your cake" } },
-      { k: "delivery", photo: "mariage/036", line: { fr: "Laval, Montréal et Rive-Nord", en: "Laval, Montreal and North Shore" } },
+      { k: "delivery", photo: "mariage/023", line: { fr: "Laval, Montréal et Rive-Nord", en: "Laval, Montreal and North Shore" } },
       { k: "menu", photo: "patisseries-grecques/001", line: { fr: "Gâteaux, pâtisseries et prix en magasin", en: "Cakes, pastries and in-store items" } },
     ]} />
     <Cta lang={lang} kind="custom" />

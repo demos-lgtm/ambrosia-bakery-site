@@ -268,7 +268,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .actionbar[data-mode="start"] { grid-template-columns: 2.2fr 1fr; }
   .actionbar[data-mode="call"] { grid-template-columns: 1fr; }
   /* once the chat has been opened, its bubble gets its own slot at the right instead of covering "Call" */
-  .chat-on .actionbar { padding-right: calc(78px + env(safe-area-inset-right, 0px)); transition: padding .3s var(--ease-out); }
   .actionbar svg { width: 18px; height: 18px; }
 }
 
@@ -506,3 +505,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* Footer order button */
 .foot .foot-cta { margin-top: 16px; background: var(--cream); color: var(--burgundy); border-color: var(--cream); }
 .foot .foot-cta:hover { background: var(--gold-light); border-color: var(--gold-light); }
+
+/* GoHighLevel chat: visible only while its window is open. No launcher bubble on top of the page; our buttons open it. */
+html:not(.chat-open) chat-widget { visibility: hidden; opacity: 0; pointer-events: none; }
+chat-widget { transition: opacity .2s ease; }

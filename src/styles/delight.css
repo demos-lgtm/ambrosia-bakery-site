@@ -67,16 +67,8 @@ html.motion-paused .wall .col, html.motion-paused .ribbon .rrow { animation-play
 /* ---------- 6. Count-up numbers ---------- */
 .stat b { font-variant-numeric: tabular-nums; }
 
-/* ---------- 7. Order page: bubbles pop in, arrows draw themselves, polaroids drop onto the pile ---------- */
+/* ---------- 7. Order page extras (the chat, steps and cards animate in OrderPage.astro): arrows draw, polaroids drop ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .js .chat-mock:not(.play) > * { opacity: 0; }
-  .chat-mock.play > * { animation: bub-in .45s cubic-bezier(.2, .9, .3, 1.2) both; }
-  .chat-mock.play > :nth-child(2) { animation-delay: .5s; }
-  .chat-mock.play > :nth-child(3) { animation-delay: 1.4s; }
-  .chat-mock.play > :nth-child(4) { animation-delay: 2.3s; }
-  .chat-mock.play .bub.me { transform-origin: 100% 100%; }
-  .chat-mock.play .bub.them { transform-origin: 0 100%; }
-  @keyframes bub-in { from { opacity: 0; scale: .7; translate: 0 8px; } }
 
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     .arrow svg, .cue svg, .hand svg { animation: draw auto linear both; animation-timeline: view(); animation-range: entry 30% cover 50%; }
@@ -88,8 +80,6 @@ html.motion-paused .wall .col, html.motion-paused .ribbon .rrow { animation-play
     .pol-row .polaroid:nth-child(3) { animation-range: entry 20% cover 30%; }
     .pol-row .polaroid:nth-child(4) { animation-range: entry 30% cover 35%; }
     @keyframes drop-in { from { opacity: 0; translate: 0 -36px; scale: 1.08; } }
-    .pick { animation: pick-rise auto linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-    @keyframes pick-rise { from { translate: 0 24px; opacity: .3; } }
   }
 }
 @media (min-width: 861px) { .ribbon-box { display: none; } }

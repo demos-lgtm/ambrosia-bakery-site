@@ -6,7 +6,6 @@
 import Base from "../layouts/Base.astro";
 import Faq from "./Faq.astro";
 import Photo from "./Photo.astro";
-import wheat from "../assets/brand/ambrosia-wheat.svg?url";
 import sealUrl from "../assets/brand/ambrosia-seal.svg?url";
 import { SITE, ROUTES, pickupPlaces, type Lang } from "../data/site";
 interface Props { lang: Lang }
@@ -35,41 +34,53 @@ const faq = [
     "Request your custom or wedding cake by live chat or text message: quick and easy. The Ambrosia team gets back to you to confirm the design and price.")}
   crumbs={[{ name: L("Commander sur mesure", "Order a custom cake") }]}>
 
-  <section class="band order-top"><div class="wrap">
-    <img class="deco-wheat" src={wheat} alt="" aria-hidden="true">
-    <p class="qr-note" data-qr hidden>{L("Vous êtes en boutique? Parfait : faites votre demande ici pendant que l'équipe s'occupe du comptoir.", "In the shop? Perfect: make your request here while the team looks after the counter.")}</p>
-    <a class="jump" href="#choisir">{L("Déjà prêt? Aller au choix du gâteau ↓", "Ready already? Jump to choosing your cake ↓")}</a>
-    <span class="label" style="color:var(--gold-text)">{L("Gâteaux sur mesure et de mariage", "Custom and wedding cakes")}</span>
-    <h1>{L("Votre gâteau commence", "Your cake starts")} <em>{L("par une petite jasette", "with a little chat")}</em></h1>
-    <p class="lead">{L("Pas de formulaire, pas de casse-tête. Voici exactement ce qui se passe, du premier message jusqu'aux bougies.", "No forms, no fuss. Here's exactly what happens, from the first message to the candles.")}</p>
-    <ul class="where-m">
-      <li><b>{L("En ligne", "Online")}</b> {L("gâteaux sur mesure et de mariage", "custom and wedding cakes")}</li>
-      <li><b>{L("En boutique", "In store")}</b> {L("pâtisseries et gâteaux signature", "pastries and signature cakes")} <a href={ROUTES.menu[lang]}>{L("Voir", "See")} →</a></li>
-    </ul>
-    <div class="where">
-      <p class="w-on"><b>{L("Ici, en ligne", "Here, online")}</b>{L("Gâteaux sur mesure et gâteaux de mariage, faits pour votre fête.", "Custom and wedding cakes, made for your party.")}</p>
-      <p class="w-off"><b>{L("En boutique, sans commande", "In store, no ordering")}</b>{L("Tout le reste : nos pâtisseries et tous nos gâteaux signature, du gâteau au fromage aux gâteaux de saison. Passez à Laval ou à Dollard-des-Ormeaux.", "Everything else: our pastries and all our signature cakes, from cheesecake to seasonal cakes. Drop by in Laval or Dollard-des-Ormeaux.")} <a href={ROUTES.menu[lang]}>{L("Voir ce qu'on a en boutique", "See what's in store")}</a></p>
+  <!-- 1. Opening: burgundy & gold, real cakes fanned out, the order button right there -->
+  <section class="o-hero"><div class="wrap o-hero-in">
+    <div class="o-copy">
+      <p class="qr-note" data-qr hidden>{L("Vous êtes en boutique? Parfait : faites votre demande ici pendant que l'équipe s'occupe du comptoir.", "In the shop? Perfect: make your request here while the team looks after the counter.")}</p>
+      <span class="label">{L("Gâteaux sur mesure et de mariage", "Custom and wedding cakes")}</span>
+      <h1>{L("Votre gâteau commence", "Your cake starts")} <em>{L("par une petite jasette", "with a little chat")}</em></h1>
+      <p class="lead">{L("Pas de formulaire, pas de casse-tête. Dites-nous votre idée, on s'occupe du reste.", "No forms, no fuss. Tell us your idea, we take care of the rest.")}</p>
+      <div class="o-ctas">
+        <button class="btn light" type="button" data-chat>{L("Commencer ma commande", "Start my order")}</button>
+        <a class="btn ghost" href="#etapes">{L("Comment ça marche", "How it works")} ↓</a>
+      </div>
+      <ul class="where-m">
+        <li><b>{L("En ligne", "Online")}</b> {L("gâteaux sur mesure et de mariage", "custom and wedding cakes")}</li>
+        <li><b>{L("En boutique", "In store")}</b> {L("pâtisseries et gâteaux signature", "pastries and signature cakes")} <a href={ROUTES.instore[lang]}>{L("Voir", "See")} →</a></li>
+      </ul>
     </div>
+    <div class="fan" aria-hidden="true">
+      <figure class="polaroid f1"><Photo k="anniversaire-adulte/034" lang={lang} sizes="220px" widths={[480]} eager /><figcaption>{L("anniversaire", "birthday")}</figcaption></figure>
+      <figure class="polaroid f2"><Photo k="mariage/023" lang={lang} sizes="240px" widths={[480]} eager /><figcaption>{L("mariage", "wedding")}</figcaption></figure>
+      <figure class="polaroid f3"><Photo k="baby-shower/016" lang={lang} sizes="220px" widths={[480]} eager /><figcaption>baby shower</figcaption></figure>
+    </div>
+  </div></section>
 
+  <!-- 2. Three steps on blush: a gold line fills as you scroll, each step plays a little scene -->
+  <section class="o-steps" id="etapes"><div class="wrap">
+    <div class="o-head"><span class="label">{L("Comment ça marche", "How it works")}</span><h2>{L("Trois étapes,", "Three steps,")} <em>{L("zéro formulaire", "zero forms")}</em></h2></div>
     <ol class="journey">
-      <li class="stop">
+      <li class="stop s1">
         <span class="medal">1</span>
-        <div class="vis chat-mock" aria-hidden="true">
+        <div class="vis phone" aria-hidden="true"><div class="chat-mock">
           <p class="pick-way"><span>{L("Clavarder ici", "Chat here")}</span><span>{L("Par texto", "By text")}</span></p>
-          <p class="bub them">{L("Bonjour! Qu'est-ce qu'on fête?", "Hi! What are we celebrating?")}</p>
-          <p class="bub me">{L("Les 30 ans de ma sœur!", "My sister's 30th!")}</p>
-          <p class="bub them">{L("Génial! Avez-vous une photo qui vous inspire?", "Love it! Got a photo that inspires you?")}</p>
-        </div>
+          <p class="typing t1"><i></i><i></i><i></i></p>
+          <p class="bub them b1">{L("Bonjour! Qu'est-ce qu'on fête?", "Hi! What are we celebrating?")}</p>
+          <p class="bub me b2">{L("Les 30 ans de ma sœur!", "My sister's 30th!")}</p>
+          <p class="typing t2"><i></i><i></i><i></i></p>
+          <p class="bub them b3">{L("Génial! Avez-vous une photo qui vous inspire?", "Love it! Got a photo that inspires you?")}</p>
+        </div></div>
         <b>{L("Vous jasez avec notre assistant", "You chat with our assistant")}</b>
-        <p class="long">{L("La fenêtre de clavardage s'ouvre : jasez directement, ou choisissez de continuer par texto. Dites-nous la date, le nombre d'invités, la saveur qui vous fait de l'œil… et montrez-nous une photo qui vous inspire. Simple et rapide.", "The chat window opens: chat right there, or choose to continue by text message. Tell us the date, how many guests, the flavour you've been eyeing… and show us a photo that inspires you. Quick and easy.")}</p>
+        <p class="long">{L("La fenêtre de clavardage s'ouvre : jasez directement, ou choisissez de continuer par texto. Dites-nous la date, le nombre d'invités, la saveur qui vous fait de l'œil… et montrez-nous une photo qui vous inspire.", "The chat window opens: chat right there, or choose to continue by text message. Tell us the date, how many guests, the flavour you've been eyeing… and show us a photo that inspires you.")}</p>
         <p class="short">{L("En clavardage ou par texto, à votre choix : la date, les invités, la saveur et une photo qui vous inspire.", "By chat or by text, your choice: the date, guests, flavour and a photo you love.")}</p>
       </li>
       <li class="arrow" aria-hidden="true"><svg viewBox="0 0 120 60"><path class="a-line" d="M6 40 C 30 6, 70 6, 104 30"/><path class="a-head" d="M92 22 L106 31 L90 36"/></svg><span>{L("et ensuite…", "and then…")}</span></li>
-      <li class="stop">
+      <li class="stop s2">
         <span class="medal">2</span>
-        <div class="vis sms-mock" aria-hidden="true">
-          <span class="sms-from">Ambrosia</span>
-          <p class="bub them">{L("Bonjour! Ici l'équipe Ambrosia. On a regardé votre photo : on peut faire ça en rose et or. On s'en parle?", "Hi! It's the Ambrosia team. We looked at your photo: we can do it in pink and gold. Shall we chat?")}</p>
+        <div class="vis notif" aria-hidden="true">
+          <span class="n-app"><img src={sealUrl} alt="" width="22" height="22">Ambrosia <small>{L("maintenant", "now")}</small></span>
+          <p>{L("Bonjour! On a regardé votre photo : on peut faire ça en rose et or. On s'en parle?", "Hi! We looked at your photo: we can do it in pink and gold. Shall we chat?")}</p>
         </div>
         <b>{L("Une vraie personne vous revient", "A real person gets back to you")}</b>
         <p class="long">{L("Dans 1 à 2 jours ouvrables, par appel ou texto, pour peaufiner le design et confirmer le prix. Vous pouvez fermer la page : on vous revient au numéro que vous avez donné.", "Within 1–2 business days, by call or text, to fine-tune the design and confirm the price. You can close the page: we get back to you at the number you gave.")}</p>
@@ -77,9 +88,15 @@ const faq = [
         <p class="wed-note">{L("Un mariage? Le propriétaire vous offre une consultation gratuite.", "A wedding? The owner offers you a free consultation.")}</p>
       </li>
       <li class="arrow" aria-hidden="true"><svg viewBox="0 0 120 60"><path class="a-line" d="M6 22 C 34 54, 76 54, 104 28"/><path class="a-head" d="M90 30 L105 27 L99 41"/></svg><span>{L("et voilà!", "and voilà!")}</span></li>
-      <li class="stop">
+      <li class="stop s3">
         <span class="medal">3</span>
-        <figure class="vis polaroid tilt-r"><Photo k="anniversaire-adulte/034" lang={lang} sizes="260px" widths={[480]} /><figcaption>{L("le grand jour!", "the big day!")}</figcaption></figure>
+        <div class="vis party" aria-hidden="true">
+          <figure class="polaroid tilt-r"><Photo k="fiancailles-anniversaire/005" lang={lang} sizes="260px" widths={[480]} /><figcaption>{L("le grand jour!", "the big day!")}</figcaption></figure>
+          <span class="sprk" style="--x:-120px;--y:-70px;--c:var(--gold)"></span><span class="sprk" style="--x:110px;--y:-80px;--c:var(--burgundy)"></span>
+          <span class="sprk" style="--x:-130px;--y:30px;--c:#E9A9B5"></span><span class="sprk" style="--x:125px;--y:40px;--c:var(--gold)"></span>
+          <span class="sprk" style="--x:-60px;--y:-110px;--c:#E9A9B5"></span><span class="sprk" style="--x:70px;--y:-105px;--c:var(--gold-dark)"></span>
+          <span class="sprk" style="--x:-95px;--y:85px;--c:var(--gold-dark)"></span><span class="sprk" style="--x:90px;--y:95px;--c:#E9A9B5"></span>
+        </div>
         <b>{L("Vous n'avez qu'à souffler", "All that's left: the candles")}</b>
         <p class="long">{L(`Ramassage à ${pickup}, ou livraison. Le solde se paie au ramassage, comptant ou débit. Rien à payer en ligne.`, `Pick up in ${pickup}, or delivery. The balance is paid at pickup, cash or debit. Nothing to pay online.`)}</p>
         <p class="short">{L(`Ramassage à ${pickup}, ou livraison. Rien à payer en ligne.`, `Pick up in ${pickup}, or delivery. Nothing to pay online.`)}</p>
@@ -95,41 +112,48 @@ const faq = [
     {L("Commencer ma commande", "Start my order")}
   </button>
 
-  <section class="band choose" id="choisir"><div class="wrap">
-    <img class="choose-seal" src={sealUrl} alt="" aria-hidden="true">
+  <!-- 3. The choice: two big cake-photo cards -->
+  <section class="choose" id="choisir"><div class="wrap">
     <p class="hand">{L("Prêt? Choisissez votre gâteau", "Ready? Pick your cake")}
       <svg viewBox="0 0 70 70" aria-hidden="true"><path class="a-line" d="M8 8 C 40 6, 58 22, 50 56"/><path class="a-head" d="M40 46 L50 58 L60 46"/></svg></p>
     <div class="picks">
       <button class="pick" type="button" data-chat data-type="mariage" data-ref={L("Gâteau de mariage", "Wedding cake")}>
-        <span class="label">{L("Mariage", "Wedding")}</span>
-        <b>{L("Gâteau de mariage", "Wedding cake")}</b>
-        <small>{L("10 invités et plus · au moins 4 semaines d'avance", "10+ guests · at least 4 weeks ahead")}</small>
-        <span class="go">{L("Commencer ma commande", "Start my order")} →</span>
+        <span class="pick-ph"><Photo k="mariage/007" lang={lang} sizes="(max-width: 640px) 100vw, 440px" widths={[480, 900]} alt="" /></span>
+        <span class="pick-body">
+          <span class="label">{L("Mariage", "Wedding")}</span>
+          <b>{L("Gâteau de mariage", "Wedding cake")}</b>
+          <small>{L("10 invités et plus · 4 semaines d'avance", "10+ guests · 4 weeks ahead")}</small>
+          <span class="go">{L("Commencer ma commande", "Start my order")} →</span>
+        </span>
       </button>
       <button class="pick" type="button" data-chat data-type="celebration" data-ref={L("Gâteau de célébration", "Celebration cake")}>
-        <span class="label">{L("Célébration", "Celebration")}</span>
-        <b>{L("Gâteau de célébration", "Celebration cake")}</b>
-        <small>{L("Anniversaire, baptême, baby shower, finissants · au moins 7 jours d'avance", "Birthday, baptism, baby shower, graduation · at least 7 days ahead")}</small>
-        <span class="go">{L("Commencer ma commande", "Start my order")} →</span>
+        <span class="pick-ph"><Photo k="thematiques/205" lang={lang} sizes="(max-width: 640px) 100vw, 440px" widths={[480, 900]} alt="" /></span>
+        <span class="pick-body">
+          <span class="label">{L("Célébration", "Celebration")}</span>
+          <b>{L("Gâteau de célébration", "Celebration cake")}</b>
+          <small>{L("Anniversaire, baptême, baby shower, finissants · 7 jours d'avance", "Birthday, baptism, baby shower, graduation · 7 days ahead")}</small>
+          <span class="go">{L("Commencer ma commande", "Start my order")} →</span>
+        </span>
       </button>
     </div>
     <p class="choose-tip">{L("Petit truc : dans la jasette, choisissez le même type de gâteau. Vous préférez parler à quelqu'un?", "Tip: in the chat, pick the same type of cake. Rather talk to someone?")} <a href={`tel:${SITE.phoneIntl}`}>{L("Appelez-nous au", "Call us at")} {SITE.phone}</a>.</p>
   </div></section>
 
-  <section class="band inspo"><div class="wrap">
+  <!-- 4. Inspiration on deep burgundy: polaroids pop off the dark -->
+  <section class="inspo"><div class="wrap">
     <div class="inspo-copy">
       <span class="label">{L("Pas de photo? Pas d'idée?", "No photo? No idea yet?")}</span>
       <h2>{L("Volez-nous", "Steal one")} <em>{L("une idée", "of ours")}</em></h2>
       <p class="long">{L("Plus de 400 vrais gâteaux Ambrosia vous attendent dans la galerie. Trouvez votre coup de cœur, touchez « M'en inspirer pour mon gâteau » ou faites une capture d'écran, puis envoyez-la dans la jasette.",
         "Over 400 real Ambrosia cakes are waiting in the gallery. Find the one you love, tap “Use this as inspiration” or take a screenshot, then send it in the chat.")}</p>
       <p class="short">{L("Plus de 400 vrais gâteaux dans la galerie. Faites une capture d'écran de votre préféré et envoyez-la dans la jasette.", "Over 400 real cakes in the gallery. Screenshot your favourite and send it in the chat.")}</p>
-      <div class="inspo-ctas"><a class="btn" href={ROUTES.gallery[lang]}>{L("Voir nos créations", "See our creations")} →</a>
-        <button class="btn outline" type="button" data-chat><span class="long">{L("Trouvé? Commencer ma commande", "Found it? Start my order")}</span><span class="short">{L("Trouvé? Commencer", "Found it? Start")}</span></button></div>
+      <div class="inspo-ctas"><a class="btn light" href={ROUTES.gallery[lang]}>{L("Voir nos créations", "See our creations")} →</a>
+        <button class="btn ghost" type="button" data-chat><span class="long">{L("Trouvé? Commencer ma commande", "Found it? Start my order")}</span><span class="short">{L("Trouvé? Commencer", "Found it? Start")}</span></button></div>
     </div>
     <a class="pol-row" href={ROUTES.gallery[lang]} aria-label={L("Voir la galerie", "See the gallery")}>
-      <figure class="polaroid tilt-l"><Photo k="mariage/036" lang={lang} sizes="200px" widths={[480]} /><figcaption>{L("mariage", "wedding")}</figcaption></figure>
+      <figure class="polaroid tilt-l"><Photo k="mariage/029" lang={lang} sizes="200px" widths={[480]} /><figcaption>{L("mariage", "wedding")}</figcaption></figure>
       <figure class="polaroid tilt-r"><Photo k="thematiques/112" lang={lang} sizes="200px" widths={[480]} /><figcaption>{L("thématique", "themed")}</figcaption></figure>
-      <figure class="polaroid tilt-l2"><Photo k="baby-shower/016" lang={lang} sizes="200px" widths={[480]} /><figcaption>baby shower</figcaption></figure>
+      <figure class="polaroid tilt-l2"><Photo k="anniversaire-adulte/028" lang={lang} sizes="200px" widths={[480]} /><figcaption>{L("anniversaire", "birthday")}</figcaption></figure>
       <figure class="polaroid tilt-r2"><Photo k="bapteme/018" lang={lang} sizes="200px" widths={[480]} /><figcaption>{L("baptême", "baptism")}</figcaption></figure>
     </a>
   </div></section>
@@ -161,147 +185,226 @@ const faq = [
 </Base>
 
 <style>
-  /* Ambrosia palette: cream, blush, burgundy, gold. Playful but on-brand: chat bubbles, polaroids, gold hand-drawn arrows. */
-  .order-top { position: relative; overflow: hidden; padding-top: clamp(20px, 4vw, 44px);
-    background: radial-gradient(760px 420px at 92% 8%, rgb(229 195 118 / .22), transparent 65%), radial-gradient(600px 380px at 0% 100%, var(--blush), transparent 70%), var(--cream); }
-  .deco-wheat { position: absolute; right: -30px; top: 30px; width: 220px; opacity: .08; transform: rotate(18deg); pointer-events: none; }
-  .order-top h1 { font-size: clamp(36px, 1.2rem + 3.4vw, 64px); line-height: 1.02; color: var(--burgundy); margin: 10px 0 14px; max-width: 16ch; }
-  .order-top h1 em { color: var(--gold-text); }
-  .where { display: grid; grid-template-columns: 1fr 1fr; gap: 0; max-width: 820px; margin-top: 20px; border: 1px solid var(--rule); border-radius: 4px; background: var(--white); position: relative; }
-  .where p { margin: 0; padding: 14px 18px; color: var(--ink-mid); font-size: 15px; }
-  .where p + p { border-left: 1px dashed var(--rule); background: var(--paper); }
-  .where b { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--burgundy); margin-bottom: 4px; }
-  .where a { color: var(--burgundy); }
-  @media (max-width: 640px) { .where { grid-template-columns: 1fr; } .where p + p { border-left: 0; border-top: 1px dashed var(--rule); } }
-  .jump { display: block; width: max-content; font-size: 14px; color: var(--burgundy); margin-bottom: 14px; }
-  .qr-note { background: var(--white); border: 1px dashed var(--gold-dark); padding: 12px 16px; margin-bottom: 18px; max-width: 60ch; border-radius: 2px; }
-  .journey { list-style: none; padding: 0; margin: clamp(28px, 4vw, 48px) 0 0; display: grid; grid-template-columns: 1fr 96px 1fr 96px 1fr; align-items: start; gap: 6px; }
-  .stop { position: relative; display: grid; gap: 10px; align-content: start; background: var(--white); border: 1px solid var(--rule); border-radius: 4px; padding: 34px 22px 24px; box-shadow: 0 18px 40px -28px rgb(61 7 5 / .35); }
-  .medal { position: absolute; top: -20px; left: 20px; width: 42px; height: 42px; border-radius: 50%; background: var(--burgundy); color: var(--cream); display: grid; place-items: center; font-family: var(--font-display); font-size: 22px; outline: 1.5px dotted var(--gold-dark); outline-offset: 3px; }
+  /* Order page (QR landing). Colour story, like cake layers: burgundy & gold opening → blush steps →
+     cream choice with photo cards → deep burgundy inspiration → cream practical info.
+     Motion lives in @media (prefers-reduced-motion: no-preference) at the end; at rest everything is visible. */
+  .short { display: none; }
+  .o-steps, .choose { scroll-margin-top: 64px; }
+
+  /* ---------- 1. Opening ---------- */
+  .o-hero { position: relative; color: var(--cream); padding: clamp(28px, 5vw, 64px) 0 clamp(64px, 7vw, 96px);
+    background:
+      radial-gradient(520px 360px at 85% 25%, rgb(229 195 118 / .28), transparent 65%),
+      radial-gradient(480px 320px at 0% 100%, rgb(233 169 181 / .22), transparent 70%),
+      linear-gradient(160deg, #7a0a04 0%, var(--burgundy-deep) 70%); overflow: hidden; }
+  .o-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 22px; background: var(--blush);
+    -webkit-mask: radial-gradient(circle at 14px 0, transparent 13px, #000 14px) 0 0 / 28px 22px repeat-x;
+            mask: radial-gradient(circle at 14px 0, transparent 13px, #000 14px) 0 0 / 28px 22px repeat-x; }
+  .o-hero-in { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(20px, 4vw, 56px); align-items: center; }
+  .o-hero .label { color: var(--gold); }
+  .o-hero h1 { font-size: clamp(36px, 1.2rem + 3.4vw, 64px); line-height: 1.02; color: var(--cream); margin: 10px 0 14px; max-width: 15ch; }
+  .o-hero h1 em { color: var(--gold-light); }
+  .o-hero .lead { color: #EBD7CF; max-width: 40ch; }
+  .qr-note { display: inline-block; background: rgb(251 248 243 / .12); border: 1px dashed rgb(229 195 118 / .7); color: var(--cream); padding: 10px 14px; margin-bottom: 16px; border-radius: 8px; font-size: 15px; }
+  .o-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 18px; }
+  .o-ctas .btn.light { background: var(--cream); color: var(--burgundy); border-color: var(--cream); }
+  .o-ctas .btn.ghost, .inspo .btn.ghost { background: transparent; color: var(--cream); border-color: rgb(251 248 243 / .55); }
+  .where-m { display: grid; gap: 6px; list-style: none; padding: 12px 14px; margin: 0; max-width: 520px; border: 1px solid rgb(229 195 118 / .35); border-radius: 10px; background: rgb(0 0 0 / .12); font-size: 14.5px; color: #EBD7CF; }
+  .where-m b { color: var(--gold-light); font-weight: 500; margin-right: 4px; }
+  .where-m a { color: var(--cream); white-space: nowrap; }
+  .fan { position: relative; height: clamp(250px, 32vw, 400px); }
+  .fan .polaroid { position: absolute; width: clamp(138px, 17vw, 230px); top: 50%; left: 50%; }
+  .fan .f1 { rotate: -12deg; translate: -110% -46%; }
+  .fan .f2 { rotate: 3deg; translate: -50% -56%; z-index: 2; }
+  .fan .f3 { rotate: 13deg; translate: 8% -42%; }
+
+  /* polaroid (shared) */
+  .polaroid { margin: 0; background: #fff; padding: 8px 8px 30px; box-shadow: 0 18px 36px -16px rgb(0 0 0 / .45); position: relative; }
+  .polaroid :global(img) { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-family: var(--font-display); font-style: italic; color: var(--burgundy); font-size: 15px; }
+  .tilt-r { rotate: 3deg; } .tilt-l { rotate: -4deg; } .tilt-r2 { rotate: 5deg; } .tilt-l2 { rotate: -2deg; }
+
+  /* ---------- 2. Steps ---------- */
+  .o-steps { background: var(--blush); padding: clamp(44px, 6vw, 80px) 0; }
+  .o-head .label { color: var(--gold-text); }
+  .o-head h2 { font-size: clamp(30px, 1rem + 2.4vw, 46px); color: var(--burgundy); margin: 8px 0 0; line-height: 1.05; }
+  .o-head h2 em { color: var(--gold-text); }
+  .journey { list-style: none; padding: 0; margin: clamp(32px, 4vw, 52px) 0 0; display: grid; grid-template-columns: 1fr 96px 1fr 96px 1fr; align-items: start; gap: 6px; position: relative; view-timeline-name: --journey; }
+  .stop { position: relative; display: grid; gap: 10px; align-content: start; background: var(--white); border-radius: 16px; padding: 36px 20px 22px; box-shadow: 0 22px 44px -30px rgb(61 7 5 / .45); }
+  .medal { position: absolute; top: -20px; left: 20px; width: 44px; height: 44px; border-radius: 50%; background: var(--burgundy); color: var(--cream); display: grid; place-items: center; font-family: var(--font-display); font-size: 22px; outline: 1.5px dotted var(--gold-dark); outline-offset: 3px; z-index: 2; }
   .stop b { font-family: var(--font-display); font-size: clamp(22px, 1rem + .8vw, 27px); font-weight: 400; color: var(--burgundy); line-height: 1.15; }
-  .stop p { color: var(--ink-mid); }
-  .vis { min-height: 150px; margin-bottom: 4px; }
-  .chat-mock, .sms-mock { display: grid; gap: 8px; align-content: start; background: var(--paper); border-radius: 12px; padding: 14px; }
-  .bub { margin: 0; padding: 9px 13px; border-radius: 16px; font-size: 14px; line-height: 1.35; max-width: 85%; color: var(--burgundy-ink, #3D0705) !important; }
-  .bub.them { background: var(--white); border: 1px solid var(--rule); border-bottom-left-radius: 4px; justify-self: start; }
-  .bub.me { background: var(--burgundy); color: var(--cream) !important; border-bottom-right-radius: 4px; justify-self: end; }
+  .stop p { color: var(--ink-mid); margin: 0; }
+  .vis { margin-bottom: 4px; }
+  /* step 1: a little phone */
+  .phone { border: 2px solid var(--burgundy); border-radius: 26px; padding: 16px 10px 14px; background: var(--paper); position: relative; max-width: 290px; min-height: 236px; }
+  .phone::before { content: ""; position: absolute; top: 6px; left: 50%; translate: -50% 0; width: 54px; height: 5px; border-radius: 3px; background: var(--burgundy); opacity: .85; }
+  .chat-mock { display: grid; gap: 7px; align-content: start; padding-top: 6px; }
   .pick-way { display: flex; gap: 6px; margin: 0 0 2px; }
   .pick-way span { font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--gold-dark); color: var(--burgundy); background: var(--white); }
   .pick-way span:first-child { background: var(--burgundy); color: var(--cream); border-color: var(--burgundy); }
-  .sms-from { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-text); }
-  .polaroid { margin: 0; background: #fff; padding: 8px 8px 30px; box-shadow: 0 14px 30px -16px rgb(61 7 5 / .45); position: relative; transition: transform .3s var(--ease-out, ease); }
-  .polaroid :global(img) { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
-  .polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-family: var(--font-display); font-style: italic; color: var(--burgundy); font-size: 15px; }
-  .stop .polaroid { width: 72%; justify-self: center; }
-  .tilt-r { transform: rotate(3deg); } .tilt-l { transform: rotate(-4deg); } .tilt-r2 { transform: rotate(5deg); } .tilt-l2 { transform: rotate(-2deg); }
+  .bub { margin: 0; padding: 8px 12px; border-radius: 16px; font-size: 13.5px; line-height: 1.35; max-width: 86%; color: var(--burgundy-ink) !important; }
+  .bub.them { background: var(--white); border: 1px solid var(--rule); border-bottom-left-radius: 4px; justify-self: start; }
+  .bub.me { background: var(--burgundy); color: var(--cream) !important; border-bottom-right-radius: 4px; justify-self: end; }
+  .typing { display: none; }
+  /* step 2: a text-message notification */
+  .notif { background: rgb(255 255 255 / .96); border-radius: 18px; padding: 12px 14px; box-shadow: 0 14px 30px -16px rgb(61 7 5 / .5); border: 1px solid var(--rule); }
+  .notif .n-app { display: flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--burgundy); margin-bottom: 6px; }
+  .notif .n-app img { border-radius: 6px; }
+  .notif .n-app small { margin-left: auto; text-transform: none; letter-spacing: 0; color: var(--ink-soft); }
+  .notif p { font-size: 14px; color: var(--burgundy-ink) !important; }
+  /* step 3: polaroid + sprinkles */
+  .party { position: relative; display: grid; place-items: center; padding: 8px 0 4px; }
+  .party .polaroid { width: 64%; }
+  .sprk { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; border-radius: 3px; background: var(--c); opacity: 0; }
   .wed-note { display: none; font-family: var(--font-display); font-style: italic; color: var(--gold-text) !important; }
   :global(html.order-wed) .wed-note { display: block; }
-  .arrow { display: grid; justify-items: center; padding-top: 70px; }
+  .arrow { display: grid; justify-items: center; padding-top: 90px; }
   .arrow svg { width: 96px; height: 50px; overflow: visible; }
   .arrow span, .hand { font-family: var(--font-display); font-style: italic; color: var(--gold-text); font-size: 17px; }
   .a-line, .a-head { fill: none; stroke: var(--gold-dark); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   .a-line { stroke-dasharray: 5 6; }
-  @media (max-width: 900px) {
-    .journey { grid-template-columns: 1fr; gap: 18px; }
-    .arrow { display: flex; padding: 0 0 0 24px; justify-content: flex-start; align-items: center; gap: 10px; }
-    .arrow svg { width: 56px; height: 56px; transform: rotate(90deg); }
-    .vis { min-height: 0; }
-  }
-  /* Inspiration: blush band with a pile of polaroids that opens the gallery */
-  .inspo { background: var(--blush); }
+  .cue { display: none; }
+
+  /* ---------- 3. Choice ---------- */
+  .choose { position: relative; padding: clamp(44px, 6vw, 80px) 0; background: radial-gradient(600px 300px at 90% 0%, rgb(229 195 118 / .2), transparent 65%), var(--cream); }
+  .choose .hand { font-size: clamp(26px, 1rem + 1.6vw, 36px); color: var(--burgundy); display: flex; align-items: flex-end; gap: 6px; margin-bottom: 10px; }
+  .choose .hand svg { width: 52px; height: 52px; overflow: visible; }
+  .picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 920px; margin-bottom: 18px; }
+  .pick { position: relative; display: grid; align-content: end; min-height: 320px; padding: 0; border: 0; border-radius: 18px; overflow: hidden; cursor: pointer; text-align: left; font: inherit; color: var(--cream); background: var(--burgundy-deep); box-shadow: 0 24px 44px -26px rgb(61 7 5 / .7); }
+  .pick-ph { position: absolute; inset: 0; }
+  .pick-ph :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale .6s cubic-bezier(.2, .7, .2, 1); }
+  .pick:hover .pick-ph :global(img) { scale: 1.05; }
+  .pick::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(26 6 4 / 0) 10%, rgb(61 7 5 / .5) 38%, rgb(61 7 5 / .88) 62%, rgb(61 7 5 / .96) 100%); }
+  .pick-body { position: relative; z-index: 1; display: grid; gap: 6px; padding: 22px; }
+  .pick .label { color: var(--gold-light); text-shadow: 0 1px 8px rgb(0 0 0 / .5); }
+  .pick b, .pick small { text-shadow: 0 1px 10px rgb(0 0 0 / .45); }
+  .pick b { font-family: var(--font-display); font-size: 30px; font-weight: 400; line-height: 1.05; color: var(--cream); }
+  .pick small { color: #EBD7CF; font-size: 14.5px; }
+  .pick .go { justify-self: start; margin-top: 8px; padding: 11px 16px; border-radius: 999px; background: var(--cream); color: var(--burgundy); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; }
+  .pick.is-pref { order: -1; outline: 2px solid var(--gold); outline-offset: 4px; }
+  .choose-tip { color: var(--ink-mid); font-size: 15px; }
+  .choose-tip a { color: var(--burgundy); }
+
+  /* ---------- 4. Inspiration ---------- */
+  .inspo { position: relative; color: var(--cream); padding: clamp(64px, 7vw, 96px) 0 clamp(48px, 6vw, 80px);
+    background: radial-gradient(500px 300px at 10% 10%, rgb(229 195 118 / .18), transparent 65%), var(--burgundy-deep); }
+  .inspo::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 22px; background: var(--cream);
+    -webkit-mask: radial-gradient(circle at 14px 22px, transparent 13px, #000 14px) 0 0 / 28px 22px repeat-x;
+            mask: radial-gradient(circle at 14px 22px, transparent 13px, #000 14px) 0 0 / 28px 22px repeat-x; }
   .inspo .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
-  .inspo .label { color: var(--gold-text); }
-  .inspo h2 { font-size: clamp(30px, 1rem + 2.4vw, 46px); color: var(--burgundy); margin: 8px 0 12px; line-height: 1.05; }
-  .inspo h2 em { color: var(--gold-text); }
-  .inspo p { color: var(--ink-mid); margin-bottom: 18px; max-width: 46ch; }
+  .inspo .label { color: var(--gold); }
+  .inspo h2 { font-size: clamp(30px, 1rem + 2.4vw, 46px); color: var(--cream); margin: 8px 0 12px; line-height: 1.05; }
+  .inspo h2 em { color: var(--gold-light); }
+  .inspo p { color: #EBD7CF; margin-bottom: 18px; max-width: 46ch; }
+  .inspo .btn.light { background: var(--cream); color: var(--burgundy); border-color: var(--cream); }
   .inspo-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
   .pol-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; text-decoration: none; }
-  .pol-row:hover .polaroid { transform: rotate(0) translateY(-4px); }
-  @media (max-width: 860px) { .inspo .wrap { grid-template-columns: 1fr; } .pol-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  /* The choice: the one burgundy moment on the page, with the seal and gold accents */
-  .choose { position: relative; overflow: hidden; background: radial-gradient(700px 360px at 85% 0%, rgb(229 195 118 / .18), transparent 65%), var(--burgundy-deep); color: var(--cream); }
-  .choose-seal { position: absolute; right: clamp(16px, 4vw, 56px); top: 50%; transform: translateY(-50%) rotate(-8deg); width: clamp(140px, 16vw, 230px); opacity: .09; filter: brightness(0) invert(1); pointer-events: none; }
-  .choose .hand { font-size: clamp(26px, 1rem + 1.6vw, 36px); color: var(--cream); display: flex; align-items: flex-end; gap: 6px; margin-bottom: 8px; }
-  .choose .hand svg { width: 58px; height: 58px; overflow: visible; }
-  .choose .a-line, .choose .a-head { stroke: var(--gold); }
-  .picks { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 8px 0 18px; max-width: 900px; }
-  @media (max-width: 640px) { .picks { grid-template-columns: 1fr; } }
-  .pick { text-align: left; display: grid; gap: 6px; padding: 24px; border: 1px solid rgb(229 195 118 / .5); background: var(--cream); border-radius: 4px; cursor: pointer; font: inherit; color: inherit; transition: transform .2s, box-shadow .2s; }
-  .pick:hover, .pick:focus-visible { transform: translateY(-3px); box-shadow: 0 18px 36px -18px rgb(0 0 0 / .5); }
-  .pick .label { color: var(--gold-text); }
-  .pick b { font-family: var(--font-display); font-size: 30px; font-weight: 400; color: var(--burgundy); line-height: 1.1; }
-  .pick small { color: var(--ink-mid); font-size: 15px; }
-  .pick .go { margin-top: 10px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--burgundy); }
-  .pick.is-pref { order: -1; outline: 2px solid var(--gold); outline-offset: 4px; }
-  .choose-tip { color: #E7D4CD; position: relative; }
-  @media (max-width: 900px) { .choose-seal { display: none; } }
-  .choose-tip a { color: var(--gold-light); }
+  .pol-row .polaroid { transition: rotate .3s, translate .3s; }
+  .pol-row:hover .polaroid { rotate: 0deg; translate: 0 -4px; }
+
+  /* ---------- 5. Practical ---------- */
   .ready { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: start; }
-  @media (max-width: 860px) { .ready { grid-template-columns: 1fr; } }
   .checks { list-style: none; padding: 0; display: grid; gap: 10px; }
   .checks li { padding-left: 28px; position: relative; }
   .checks li::before { content: "✓"; position: absolute; left: 0; color: var(--gold-text); }
   .again { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-  /* Desktop guidance: a bouncing cue under the steps, and a floating pill that follows the reader until the choice is on screen */
-  .cue { display: none; }
+
+  /* ---------- Desktop helpers ---------- */
   .float-cta { display: none; }
   @media (min-width: 861px) {
     .cue { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 36px auto 0; width: max-content; text-decoration: none; color: var(--burgundy); font-family: var(--font-display); font-style: italic; font-size: 20px; }
-    .cue svg { width: 30px; height: 30px; fill: none; stroke: var(--gold-dark); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: cue 1.6s var(--ease-out, ease) infinite; }
-    .float-cta { position: fixed; right: 28px; bottom: 28px; z-index: 65; display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; border-radius: 999px; border: 1px solid var(--gold); background: var(--burgundy); color: var(--cream); font: 500 13.5px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; box-shadow: 0 18px 40px -12px rgb(61 7 5 / .55); transition: opacity .3s, transform .3s; }
+    .cue svg { width: 30px; height: 30px; fill: none; stroke: var(--gold-dark); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .float-cta { position: fixed; right: 28px; bottom: 28px; z-index: 65; display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; border-radius: 999px; border: 1px solid var(--gold); background: var(--burgundy); color: var(--cream); font: 500 13.5px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; box-shadow: 0 18px 40px -12px rgb(61 7 5 / .55); transition: opacity .3s, translate .3s; }
     .float-cta svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
     .float-cta:hover { background: var(--burgundy-deep); }
-    .float-cta[hidden] { display: inline-flex; opacity: 0; transform: translateY(16px); pointer-events: none; }
+    .float-cta[hidden] { display: inline-flex; opacity: 0; translate: 0 16px; pointer-events: none; }
   }
-  @keyframes cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
-  @media (prefers-reduced-motion: reduce) { .cue svg { animation: none; } }
+  @media (max-width: 900px) {
+    .ready { grid-template-columns: 1fr; }
+    .journey { grid-template-columns: 1fr; gap: 0; }
+    .arrow { display: none; }
+    .inspo .wrap { grid-template-columns: 1fr; }
+  }
 
-  /* ---------- Phones: one calm column, a vertical timeline, short copy ---------- */
-  .where-m, .short { display: none; }
+  /* ---------- Phones ---------- */
   @media (max-width: 640px) {
     .long { display: none !important; }
     .short { display: block; }
     span.short { display: inline; }
-    .order-top { padding-top: 12px; }
-    .jump, .deco-wheat { display: none; }
-    .order-top h1 { font-size: 34px; margin: 8px 0 10px; }
-    .order-top .lead { font-size: 17px; }
-    .where { display: none; }
-    .where-m { display: grid; gap: 6px; list-style: none; padding: 12px 14px; margin: 16px 0 0; background: var(--white); border: 1px solid var(--rule); border-radius: 6px; font-size: 14.5px; color: var(--ink-mid); }
-    .where-m b { color: var(--burgundy); font-weight: 500; margin-right: 4px; }
-    .where-m a { color: var(--burgundy); white-space: nowrap; }
-    /* timeline */
-    .journey { gap: 0; margin-top: 26px; position: relative; }
-    .journey::before { content: ""; position: absolute; left: 20px; top: 20px; bottom: 30px; border-left: 2px dotted var(--gold-dark); }
-    .arrow { display: none !important; }
-    .stop { background: none; border: 0; box-shadow: none; padding: 0 0 26px 62px; gap: 6px; }
-    .medal { top: 0; left: 0; width: 42px; height: 42px; font-size: 20px; }
-    .stop b { font-size: 22px; padding-top: 6px; }
-    .stop .vis { min-height: 0; }
-    .sms-mock { display: none; }
-    .chat-mock { padding: 10px; gap: 6px; border-radius: 10px; }
-    .chat-mock .bub:nth-child(4) { display: none; }
-    .bub { font-size: 13px; padding: 7px 11px; }
-    .stop .polaroid { position: absolute; right: 0; top: -6px; width: 84px; padding: 4px 4px 16px; order: 0; }
-    .stop .polaroid figcaption { display: none; }
-    .stop:has(.polaroid) b, .stop:has(.polaroid) p { padding-right: 92px; }
-    .wed-note { font-size: 15px; }
-    /* choice */
-    .choose .hand { font-size: 24px; }
-    .choose .hand svg { width: 40px; height: 40px; }
-    .pick { padding: 18px; }
-    .pick b { font-size: 25px; }
-    .pick small { font-size: 14px; }
-    .choose-tip { font-size: 14.5px; }
-    /* inspiration: a swipeable strip of small polaroids */
-    .pol-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 14px; margin-inline: -16px; padding-inline: 16px; }
-    .pol-row .polaroid { flex: 0 0 132px; scroll-snap-align: start; }
-    .inspo h2 { font-size: 30px; }
+    .o-hero { padding-top: 22px; }
+    .o-hero-in { grid-template-columns: 1fr; gap: 6px; }
+    .o-hero h1 { font-size: 36px; }
+    .o-hero .lead { font-size: 17px; }
+    .fan { order: -1; height: 200px; margin: 0 0 8px; }
+    .fan .polaroid { width: 128px; padding: 6px 6px 22px; }
+    .fan .polaroid figcaption { font-size: 13px; bottom: 3px; }
+    .o-ctas { margin: 18px 0 14px; }
+    .o-ctas .btn { flex: 1 1 100%; }
+    /* timeline: a gold line joins the steps and fills as you scroll */
+    .journey { padding-left: 0; margin-top: 30px; }
+    .journey::before { content: ""; position: absolute; left: 21px; top: 22px; bottom: 40px; border-left: 2px dotted rgb(198 154 54 / .55); }
+    .journey::after { content: ""; position: absolute; left: 20px; top: 22px; bottom: 40px; width: 4px; border-radius: 2px; background: linear-gradient(var(--gold-light), var(--gold-dark)); transform-origin: top; scale: 1 0; }
+    .stop { margin: 0 0 26px 54px; padding: 16px 16px 18px; border-radius: 14px; }
+    .medal { left: -54px; top: 4px; width: 42px; height: 42px; font-size: 20px; }
+    .stop b { font-size: 22px; }
+    .phone { margin-inline: auto; width: 100%; }
+    .party .polaroid { width: 58%; }
+    .choose .hand { font-size: 25px; }
+    .picks { grid-template-columns: 1fr; }
+    .journey::before, .journey::after { z-index: 0; }
+    .stop { z-index: 1; }
+    .pick { min-height: 250px; }
+    .pick b { font-size: 27px; }
+    .pick-body { padding: 18px; }
+    .pol-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 2px 16px; margin-inline: -16px; padding-inline: 16px; }
+    .pol-row .polaroid { flex: 0 0 140px; scroll-snap-align: start; }
     .inspo-ctas .btn { flex: 1 1 100%; }
     :global(.totop) { display: none !important; }
-    .order-top { padding-bottom: 8px; }
-    .choose, .inspo { padding-block: 40px; }
-    .stop:last-child { padding-bottom: 0; }
+  }
+
+  /* ---------- Motion ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    /* fan: cards are dealt in on load, then bob gently twice */
+    .fan .polaroid { animation: deal .9s cubic-bezier(.2, .9, .25, 1.1) both, bob 2.4s ease-in-out 1.1s 2; }
+    .fan .f2 { animation-delay: .15s, 1.25s; }
+    .fan .f3 { animation-delay: .3s, 1.4s; }
+    @keyframes deal { from { opacity: 0; scale: .6; } }
+    @keyframes bob { 50% { scale: 1.03; } }
+    .o-copy > * { animation: o-in .8s cubic-bezier(.16, .84, .3, 1) both; }
+    .o-copy > :nth-child(2) { animation-delay: .1s; } .o-copy > :nth-child(3) { animation-delay: .2s; }
+    .o-copy > :nth-child(4) { animation-delay: .3s; } .o-copy > :nth-child(n+5) { animation-delay: .4s; }
+    @keyframes o-in { from { opacity: 0; translate: 0 18px; } }
+
+    /* phone chat: typing dots, then bubbles (starts when the phone scrolls into view: .play from delight.ts) */
+    .typing { display: flex; gap: 4px; justify-self: start; background: var(--white); border: 1px solid var(--rule); border-radius: 16px; padding: 0 12px; max-height: 0; opacity: 0; overflow: hidden; }
+    .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-dark); animation: dot 1s infinite; }
+    .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+    @keyframes dot { 0%, 60%, 100% { translate: 0 0; opacity: .4; } 30% { translate: 0 -4px; opacity: 1; } }
+    :global(.js) .chat-mock:not(.play) > :not(.typing) { opacity: 0; }
+    .chat-mock.play > * { animation: bub-in .45s cubic-bezier(.2, .9, .3, 1.2) both; }
+    .chat-mock.play .pick-way { animation-delay: .1s; }
+    .chat-mock.play .t1 { animation: typing-life 1s .5s both; }
+    .chat-mock.play .b1 { animation-delay: 1.5s; }
+    .chat-mock.play .b2 { animation-delay: 2.5s; transform-origin: 100% 100%; }
+    .chat-mock.play .t2 { animation: typing-life 1s 3.1s both; }
+    .chat-mock.play .b3 { animation-delay: 4.1s; }
+    @keyframes bub-in { from { opacity: 0; scale: .7; translate: 0 8px; } }
+    @keyframes typing-life { 0% { opacity: 0; max-height: 0; padding-block: 0; } 15%, 85% { opacity: 1; max-height: 30px; padding-block: 9px; } 100% { opacity: 0; max-height: 0; padding-block: 0; } }
+
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      .journey::after { animation: fill linear both; animation-timeline: --journey; animation-range: cover 15% cover 75%; }
+      @keyframes fill { to { scale: 1 1; } }
+      .stop { animation: step-in auto linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+      @keyframes step-in { from { opacity: .2; translate: 28px 0; } }
+      .notif { animation: notif-in auto linear both; animation-timeline: view(); animation-range: entry 30% cover 40%; }
+      @keyframes notif-in { from { opacity: 0; translate: 0 -26px; scale: .96; } }
+      .sprk { animation: burst auto linear both; animation-timeline: view(); animation-range: entry 40% cover 55%; }
+      @keyframes burst { 0% { opacity: 0; translate: -50% -50%; rotate: 0deg; } 30% { opacity: 1; } 100% { opacity: 1; translate: calc(-50% + var(--x)) calc(-50% + var(--y)); rotate: 220deg; } }
+      .pick { animation: pick-rise auto linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+      @keyframes pick-rise { from { opacity: .3; translate: 0 30px; } }
+      .pick-ph :global(img) { animation: ph-settle auto linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+      @keyframes ph-settle { from { scale: 1.15; } }
+    }
   }
 </style>
 
