@@ -17,6 +17,8 @@ const pickup = pickupPlaces(lang);
 const faq = [
   { q: L("Dois-je payer en ligne?", "Do I pay online?"),
     a: L("Non. Le dépôt est organisé par l'équipe après l'appel de suivi. Le solde se paie en boutique au ramassage, comptant ou débit.", "No. The deposit is arranged by the team after the follow-up call. The balance is paid in store at pickup, cash or debit.") },
+  { q: L("Puis-je faire ma demande par texto?", "Can I make my request by text?"),
+    a: L("Oui. Quand la fenêtre de clavardage s'ouvre, choisissez le texto (SMS) si vous préférez continuer sur votre téléphone. Vous pouvez aussi nous poser toutes vos autres questions sur la pâtisserie.", "Yes. When the chat window opens, choose text message (SMS) if you'd rather continue on your phone. You can also ask us anything else about the bakery.") },
   { q: L("Que se passe-t-il après le clavardage?", "What happens after the chat?"),
     a: L("L'équipe vous rappelle ou vous écrit par texto dans 1 à 2 jours ouvrables pour confirmer le design, la saveur et le prix. La conversation continue au numéro que vous avez donné : vous pouvez fermer la page.", "The team calls or texts you within 1–2 business days to confirm the design, flavour and price. The conversation continues at the number you gave, so you can close the page.") },
   { q: L("Et pour un mariage?", "And for a wedding?"),
@@ -29,8 +31,8 @@ const faq = [
 ---
 <Base lang={lang} route="order"
   title={L("Commander un gâteau de mariage ou sur mesure | Ambrosia", "Order a Wedding or Custom Cake | Pâtisserie Ambrosia")}
-  description={L("Faites votre demande de gâteau en 2 minutes par clavardage : mariage ou célébration. L'équipe Ambrosia vous rappelle pour confirmer le design et le prix.",
-    "Request your cake in 2 minutes by chat: wedding or celebration. The Ambrosia team calls you back to confirm the design and price.")}
+  description={L("Faites votre demande de gâteau sur mesure ou de mariage en clavardage ou par texto : simple et rapide. L'équipe Ambrosia vous revient pour confirmer le design et le prix.",
+    "Request your custom or wedding cake by live chat or text message: quick and easy. The Ambrosia team gets back to you to confirm the design and price.")}
   crumbs={[{ name: L("Commander sur mesure", "Order a custom cake") }]}>
 
   <section class="band order-top"><div class="wrap">
@@ -40,21 +42,27 @@ const faq = [
     <span class="label" style="color:var(--gold-text)">{L("Gâteaux sur mesure et de mariage", "Custom and wedding cakes")}</span>
     <h1>{L("Votre gâteau commence", "Your cake starts")} <em>{L("par une petite jasette", "with a little chat")}</em></h1>
     <p class="lead">{L("Pas de formulaire, pas de casse-tête. Voici exactement ce qui se passe, du premier message jusqu'aux bougies.", "No forms, no fuss. Here's exactly what happens, from the first message to the candles.")}</p>
+    <ul class="where-m">
+      <li><b>{L("En ligne", "Online")}</b> {L("gâteaux sur mesure et de mariage", "custom and wedding cakes")}</li>
+      <li><b>{L("En boutique", "In store")}</b> {L("pâtisseries et gâteaux signature", "pastries and signature cakes")} <a href={ROUTES.menu[lang]}>{L("Voir", "See")} →</a></li>
+    </ul>
     <div class="where">
-      <p><b>{L("Ici, en ligne", "Here, online")}</b>{L("Gâteaux sur mesure et gâteaux de mariage, faits pour votre fête.", "Custom and wedding cakes, made for your party.")}</p>
-      <p><b>{L("En boutique, sans commande", "In store, no ordering")}</b>{L("Tout le reste : nos pâtisseries et tous nos gâteaux signature, du gâteau au fromage aux gâteaux de saison. Passez à Laval ou à Dollard-des-Ormeaux.", "Everything else: our pastries and all our signature cakes, from cheesecake to seasonal cakes. Drop by in Laval or Dollard-des-Ormeaux.")} <a href={ROUTES.menu[lang]}>{L("Voir ce qu'on a en boutique", "See what's in store")}</a></p>
+      <p class="w-on"><b>{L("Ici, en ligne", "Here, online")}</b>{L("Gâteaux sur mesure et gâteaux de mariage, faits pour votre fête.", "Custom and wedding cakes, made for your party.")}</p>
+      <p class="w-off"><b>{L("En boutique, sans commande", "In store, no ordering")}</b>{L("Tout le reste : nos pâtisseries et tous nos gâteaux signature, du gâteau au fromage aux gâteaux de saison. Passez à Laval ou à Dollard-des-Ormeaux.", "Everything else: our pastries and all our signature cakes, from cheesecake to seasonal cakes. Drop by in Laval or Dollard-des-Ormeaux.")} <a href={ROUTES.menu[lang]}>{L("Voir ce qu'on a en boutique", "See what's in store")}</a></p>
     </div>
 
     <ol class="journey">
       <li class="stop">
         <span class="medal">1</span>
         <div class="vis chat-mock" aria-hidden="true">
+          <p class="pick-way"><span>{L("Clavarder ici", "Chat here")}</span><span>{L("Par texto", "By text")}</span></p>
           <p class="bub them">{L("Bonjour! Qu'est-ce qu'on fête?", "Hi! What are we celebrating?")}</p>
           <p class="bub me">{L("Les 30 ans de ma sœur!", "My sister's 30th!")}</p>
           <p class="bub them">{L("Génial! Avez-vous une photo qui vous inspire?", "Love it! Got a photo that inspires you?")}</p>
         </div>
         <b>{L("Vous jasez avec notre assistant", "You chat with our assistant")}</b>
-        <p>{L("Deux minutes, promis. La date, le nombre d'invités, la saveur qui vous fait de l'œil… et une photo qui vous inspire.", "Two minutes, promise. The date, how many guests, the flavour you've been eyeing… and a photo that inspires you.")}</p>
+        <p class="long">{L("La fenêtre de clavardage s'ouvre : jasez directement, ou choisissez de continuer par texto. Dites-nous la date, le nombre d'invités, la saveur qui vous fait de l'œil… et montrez-nous une photo qui vous inspire. Simple et rapide.", "The chat window opens: chat right there, or choose to continue by text message. Tell us the date, how many guests, the flavour you've been eyeing… and show us a photo that inspires you. Quick and easy.")}</p>
+        <p class="short">{L("En clavardage ou par texto, à votre choix : la date, les invités, la saveur et une photo qui vous inspire.", "By chat or by text, your choice: the date, guests, flavour and a photo you love.")}</p>
       </li>
       <li class="arrow" aria-hidden="true"><svg viewBox="0 0 120 60"><path class="a-line" d="M6 40 C 30 6, 70 6, 104 30"/><path class="a-head" d="M92 22 L106 31 L90 36"/></svg><span>{L("et ensuite…", "and then…")}</span></li>
       <li class="stop">
@@ -64,7 +72,8 @@ const faq = [
           <p class="bub them">{L("Bonjour! Ici l'équipe Ambrosia. On a regardé votre photo : on peut faire ça en rose et or. On s'en parle?", "Hi! It's the Ambrosia team. We looked at your photo: we can do it in pink and gold. Shall we chat?")}</p>
         </div>
         <b>{L("Une vraie personne vous revient", "A real person gets back to you")}</b>
-        <p>{L("Dans 1 à 2 jours ouvrables, par appel ou texto, pour peaufiner le design et confirmer le prix. Vous pouvez fermer la page : la conversation continue par texto.", "Within 1–2 business days, by call or text, to fine-tune the design and confirm the price. You can close the page: the conversation carries on by text.")}</p>
+        <p class="long">{L("Dans 1 à 2 jours ouvrables, par appel ou texto, pour peaufiner le design et confirmer le prix. Vous pouvez fermer la page : on vous revient au numéro que vous avez donné.", "Within 1–2 business days, by call or text, to fine-tune the design and confirm the price. You can close the page: we get back to you at the number you gave.")}</p>
+        <p class="short">{L("Par appel ou texto, en 1 à 2 jours ouvrables, pour confirmer le design et le prix.", "By call or text within 1–2 business days, to confirm the design and price.")}</p>
         <p class="wed-note">{L("Un mariage? Le propriétaire vous offre une consultation gratuite.", "A wedding? The owner offers you a free consultation.")}</p>
       </li>
       <li class="arrow" aria-hidden="true"><svg viewBox="0 0 120 60"><path class="a-line" d="M6 22 C 34 54, 76 54, 104 28"/><path class="a-head" d="M90 30 L105 27 L99 41"/></svg><span>{L("et voilà!", "and voilà!")}</span></li>
@@ -72,7 +81,8 @@ const faq = [
         <span class="medal">3</span>
         <figure class="vis polaroid tilt-r"><Photo k="anniversaire-adulte/034" lang={lang} sizes="260px" widths={[480]} /><figcaption>{L("le grand jour!", "the big day!")}</figcaption></figure>
         <b>{L("Vous n'avez qu'à souffler", "All that's left: the candles")}</b>
-        <p>{L(`Ramassage à ${pickup}, ou livraison. Le solde se paie au ramassage, comptant ou débit. Rien à payer en ligne.`, `Pick up in ${pickup}, or delivery. The balance is paid at pickup, cash or debit. Nothing to pay online.`)}</p>
+        <p class="long">{L(`Ramassage à ${pickup}, ou livraison. Le solde se paie au ramassage, comptant ou débit. Rien à payer en ligne.`, `Pick up in ${pickup}, or delivery. The balance is paid at pickup, cash or debit. Nothing to pay online.`)}</p>
+        <p class="short">{L(`Ramassage à ${pickup}, ou livraison. Rien à payer en ligne.`, `Pick up in ${pickup}, or delivery. Nothing to pay online.`)}</p>
         <p class="wed-note">{L("Pour un mariage, on le livre et on le monte à votre salle.", "For a wedding, we deliver and set it up at your venue.")}</p>
       </li>
     </ol>
@@ -110,10 +120,11 @@ const faq = [
     <div class="inspo-copy">
       <span class="label">{L("Pas de photo? Pas d'idée?", "No photo? No idea yet?")}</span>
       <h2>{L("Volez-nous", "Steal one")} <em>{L("une idée", "of ours")}</em></h2>
-      <p>{L("Plus de 400 vrais gâteaux Ambrosia vous attendent dans la galerie. Trouvez votre coup de cœur, touchez « M'en inspirer pour mon gâteau » ou faites une capture d'écran, puis envoyez-la dans la jasette.",
+      <p class="long">{L("Plus de 400 vrais gâteaux Ambrosia vous attendent dans la galerie. Trouvez votre coup de cœur, touchez « M'en inspirer pour mon gâteau » ou faites une capture d'écran, puis envoyez-la dans la jasette.",
         "Over 400 real Ambrosia cakes are waiting in the gallery. Find the one you love, tap “Use this as inspiration” or take a screenshot, then send it in the chat.")}</p>
+      <p class="short">{L("Plus de 400 vrais gâteaux dans la galerie. Faites une capture d'écran de votre préféré et envoyez-la dans la jasette.", "Over 400 real cakes in the gallery. Screenshot your favourite and send it in the chat.")}</p>
       <div class="inspo-ctas"><a class="btn" href={ROUTES.gallery[lang]}>{L("Voir nos créations", "See our creations")} →</a>
-        <button class="btn outline" type="button" data-chat>{L("Trouvé? Commencer ma commande", "Found it? Start my order")}</button></div>
+        <button class="btn outline" type="button" data-chat><span class="long">{L("Trouvé? Commencer ma commande", "Found it? Start my order")}</span><span class="short">{L("Trouvé? Commencer", "Found it? Start")}</span></button></div>
     </div>
     <a class="pol-row" href={ROUTES.gallery[lang]} aria-label={L("Voir la galerie", "See the gallery")}>
       <figure class="polaroid tilt-l"><Photo k="mariage/036" lang={lang} sizes="200px" widths={[480]} /><figcaption>{L("mariage", "wedding")}</figcaption></figure>
@@ -174,6 +185,9 @@ const faq = [
   .bub { margin: 0; padding: 9px 13px; border-radius: 16px; font-size: 14px; line-height: 1.35; max-width: 85%; color: var(--burgundy-ink, #3D0705) !important; }
   .bub.them { background: var(--white); border: 1px solid var(--rule); border-bottom-left-radius: 4px; justify-self: start; }
   .bub.me { background: var(--burgundy); color: var(--cream) !important; border-bottom-right-radius: 4px; justify-self: end; }
+  .pick-way { display: flex; gap: 6px; margin: 0 0 2px; }
+  .pick-way span { font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--gold-dark); color: var(--burgundy); background: var(--white); }
+  .pick-way span:first-child { background: var(--burgundy); color: var(--cream); border-color: var(--burgundy); }
   .sms-from { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-text); }
   .polaroid { margin: 0; background: #fff; padding: 8px 8px 30px; box-shadow: 0 14px 30px -16px rgb(61 7 5 / .45); position: relative; transition: transform .3s var(--ease-out, ease); }
   .polaroid :global(img) { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
@@ -241,6 +255,54 @@ const faq = [
   }
   @keyframes cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
   @media (prefers-reduced-motion: reduce) { .cue svg { animation: none; } }
+
+  /* ---------- Phones: one calm column, a vertical timeline, short copy ---------- */
+  .where-m, .short { display: none; }
+  @media (max-width: 640px) {
+    .long { display: none !important; }
+    .short { display: block; }
+    span.short { display: inline; }
+    .order-top { padding-top: 12px; }
+    .jump, .deco-wheat { display: none; }
+    .order-top h1 { font-size: 34px; margin: 8px 0 10px; }
+    .order-top .lead { font-size: 17px; }
+    .where { display: none; }
+    .where-m { display: grid; gap: 6px; list-style: none; padding: 12px 14px; margin: 16px 0 0; background: var(--white); border: 1px solid var(--rule); border-radius: 6px; font-size: 14.5px; color: var(--ink-mid); }
+    .where-m b { color: var(--burgundy); font-weight: 500; margin-right: 4px; }
+    .where-m a { color: var(--burgundy); white-space: nowrap; }
+    /* timeline */
+    .journey { gap: 0; margin-top: 26px; position: relative; }
+    .journey::before { content: ""; position: absolute; left: 20px; top: 20px; bottom: 30px; border-left: 2px dotted var(--gold-dark); }
+    .arrow { display: none !important; }
+    .stop { background: none; border: 0; box-shadow: none; padding: 0 0 26px 62px; gap: 6px; }
+    .medal { top: 0; left: 0; width: 42px; height: 42px; font-size: 20px; }
+    .stop b { font-size: 22px; padding-top: 6px; }
+    .stop .vis { min-height: 0; }
+    .sms-mock { display: none; }
+    .chat-mock { padding: 10px; gap: 6px; border-radius: 10px; }
+    .chat-mock .bub:nth-child(4) { display: none; }
+    .bub { font-size: 13px; padding: 7px 11px; }
+    .stop .polaroid { position: absolute; right: 0; top: -6px; width: 84px; padding: 4px 4px 16px; order: 0; }
+    .stop .polaroid figcaption { display: none; }
+    .stop:has(.polaroid) b, .stop:has(.polaroid) p { padding-right: 92px; }
+    .wed-note { font-size: 15px; }
+    /* choice */
+    .choose .hand { font-size: 24px; }
+    .choose .hand svg { width: 40px; height: 40px; }
+    .pick { padding: 18px; }
+    .pick b { font-size: 25px; }
+    .pick small { font-size: 14px; }
+    .choose-tip { font-size: 14.5px; }
+    /* inspiration: a swipeable strip of small polaroids */
+    .pol-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 14px; margin-inline: -16px; padding-inline: 16px; }
+    .pol-row .polaroid { flex: 0 0 132px; scroll-snap-align: start; }
+    .inspo h2 { font-size: 30px; }
+    .inspo-ctas .btn { flex: 1 1 100%; }
+    :global(.totop) { display: none !important; }
+    .order-top { padding-bottom: 8px; }
+    .choose, .inspo { padding-block: 40px; }
+    .stop:last-child { padding-bottom: 0; }
+  }
 </style>
 
 <script>

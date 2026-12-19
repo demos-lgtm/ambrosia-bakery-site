@@ -1,0 +1,95 @@
+/* Delight layer: page transitions, button shine, hero entrance, count-ups, order-page story, pause controls.
+   Rules: transform/opacity/clip-path/individual transforms only; every effect sits inside
+   prefers-reduced-motion: no-preference, so reduced motion gets the calm static page. */
+
+/* ---------- 1. Page-to-page transitions (cross-document view transitions) ----------
+   Header and phone action bar stay put; the page content lifts in. Browsers without support
+   just navigate normally. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-head { view-transition-name: site-head; }
+  .actionbar { view-transition-name: action-bar; }
+  ::view-transition-old(root) { animation: 200ms cubic-bezier(.4, 0, 1, 1) both vt-out; }
+  ::view-transition-new(root) { animation: 460ms cubic-bezier(.16, .84, .3, 1) both vt-in; }
+  ::view-transition-group(site-head), ::view-transition-group(action-bar) { animation-duration: 0s; }
+  @keyframes vt-out { to { opacity: 0; translate: 0 -8px; } }
+  @keyframes vt-in { from { opacity: 0; translate: 0 22px; } }
+}
+
+/* ---------- 2. Buttons: a gold-leaf sheen sweeps across, and a tactile press ---------- */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn:not(.outline)::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(115deg, transparent 32%, rgb(242 218 162 / .42) 50%, transparent 68%); translate: -130% 0; }
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .btn:not(.outline):hover::after { translate: 130% 0; transition: translate .85s cubic-bezier(.2, .7, .2, 1); }
+  }
+  .btn, .pick, .actionbar a, .actionbar button, .float-cta { transition-property: background-color, color, border-color, scale, translate, box-shadow; }
+  .btn:active, .actionbar a:active, .actionbar button:active, .float-cta:active { scale: .97; transition-duration: 90ms; }
+}
+
+/* ---------- 3. Header gains a soft shadow once you scroll ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .site-head { animation: head-lift linear both; animation-timeline: scroll(root block); animation-range: 0 120px; }
+    @keyframes head-lift { to { box-shadow: 0 10px 30px -22px rgb(61 7 5 / .45); } }
+  }
+}
+
+/* ---------- 4. Homepage entrance: the hero copy lifts in line by line, the cake wall fades up ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-home .wrap > div:first-child > *, .mhero .mcopy > * { animation: hero-in .9s cubic-bezier(.16, .84, .3, 1) both; }
+  .hero-home .wrap > div:first-child > :nth-child(2), .mhero .mcopy > :nth-child(2) { animation-delay: .08s; }
+  .hero-home .wrap > div:first-child > :nth-child(3), .mhero .mcopy > :nth-child(3) { animation-delay: .18s; }
+  .hero-home .wrap > div:first-child > :nth-child(4), .mhero .mcopy > :nth-child(4) { animation-delay: .26s; }
+  .hero-home .wrap > div:first-child > :nth-child(5), .mhero .mcopy > :nth-child(5) { animation-delay: .34s; }
+  .hero-home .wrap > div:first-child > :nth-child(n+6), .mhero .mcopy > :nth-child(n+6) { animation-delay: .42s; }
+  .wall-box { animation: wall-in 1.3s .15s cubic-bezier(.16, .84, .3, 1) both; }
+  .seal-wrap { transition: rotate .8s cubic-bezier(.2, .7, .2, 1); }
+  .wall-box:hover .seal-wrap { rotate: -14deg; }
+  @keyframes hero-in { from { opacity: 0; translate: 0 20px; } }
+  @keyframes wall-in { from { opacity: 0; scale: .97; } }
+}
+
+/* ---------- 5. Pause control for the moving cake wall (desktop) and ribbon (phones) ---------- */
+.wall-box, .ribbon-box { position: relative; }
+.motion-btn { position: absolute; z-index: 3; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid rgb(198 154 54 / .6); background: rgb(251 248 243 / .92); color: var(--burgundy); box-shadow: 0 8px 20px -12px rgb(61 7 5 / .5); }
+.motion-btn svg { width: 16px; height: 16px; fill: currentColor; }
+.motion-btn .i-play { display: none; }
+html.motion-paused .motion-btn .i-play { display: block; }
+html.motion-paused .motion-btn .i-pause { display: none; }
+.wall-box .motion-btn { left: 10px; top: 14%; }
+.ribbon-box .motion-btn { right: 10px; top: 18px; width: 34px; height: 34px; }
+html.motion-paused .wall .col, html.motion-paused .ribbon .rrow { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .motion-btn { display: none; } }
+
+/* ---------- 6. Count-up numbers ---------- */
+.stat b { font-variant-numeric: tabular-nums; }
+
+/* ---------- 7. Order page: bubbles pop in, arrows draw themselves, polaroids drop onto the pile ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .chat-mock:not(.play) > * { opacity: 0; }
+  .chat-mock.play > * { animation: bub-in .45s cubic-bezier(.2, .9, .3, 1.2) both; }
+  .chat-mock.play > :nth-child(2) { animation-delay: .5s; }
+  .chat-mock.play > :nth-child(3) { animation-delay: 1.4s; }
+  .chat-mock.play > :nth-child(4) { animation-delay: 2.3s; }
+  .chat-mock.play .bub.me { transform-origin: 100% 100%; }
+  .chat-mock.play .bub.them { transform-origin: 0 100%; }
+  @keyframes bub-in { from { opacity: 0; scale: .7; translate: 0 8px; } }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .arrow svg, .cue svg, .hand svg { animation: draw auto linear both; animation-timeline: view(); animation-range: entry 30% cover 50%; }
+    @keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    .medal { animation: medal-pop auto linear both; animation-timeline: view(); animation-range: entry 10% entry 80%; }
+    @keyframes medal-pop { from { scale: .4; opacity: 0; } 70% { scale: 1.12; } to { scale: 1; opacity: 1; } }
+    .pol-row .polaroid, .stop .polaroid { animation: drop-in auto linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .pol-row .polaroid:nth-child(2) { animation-range: entry 10% entry 100%; }
+    .pol-row .polaroid:nth-child(3) { animation-range: entry 20% cover 30%; }
+    .pol-row .polaroid:nth-child(4) { animation-range: entry 30% cover 35%; }
+    @keyframes drop-in { from { opacity: 0; translate: 0 -36px; scale: 1.08; } }
+    .pick { animation: pick-rise auto linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    @keyframes pick-rise { from { translate: 0 24px; opacity: .3; } }
+  }
+}
+@media (min-width: 861px) { .ribbon-box { display: none; } }

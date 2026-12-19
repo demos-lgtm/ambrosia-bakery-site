@@ -36,7 +36,7 @@ const C = isLaval ? {
   eyebrow: L("Ouest-de-l'Île · nouveau", "West Island · new"), h1: L("Pâtisserie grecque", "Greek bakery"), h1em: L("à Dollard-des-Ormeaux", "in Dollard-des-Ormeaux"),
   intro: L(`Notre boutique de l'Ouest-de-l'Île, au ${s.street}. Les recettes de la famille Ambrosia, à quelques minutes de Pierrefonds, Kirkland, Pointe-Claire et Dorval.`,
     `Our West Island shop, at ${s.streetEn}. The Ambrosia family recipes, minutes from Pierrefonds, Kirkland, Pointe-Claire and Dorval.`),
-  facts: lang === "fr" ? ["Ouverte en 2026", "Français · English · Ελληνικά", "Famille Ambrosia depuis 1995"] : ["Opened 2026", "English · Français · Ελληνικά", "Ambrosia family since 1995"],
+  facts: lang === "fr" ? ["Ouverte 7 jours", "Français · English · Ελληνικά", "Famille Ambrosia depuis 1995"] : ["Open 7 days", "English · Français · Ελληνικά", "Ambrosia family since 1995"],
   photo: "patisseries-grecques/012",
   lead: L("Baklava, galaktoboureko, bougatsa, spanakopita, koulouri et pains frais au comptoir, le catalogue de gâteaux déjà dessinés, et toutes nos commandes de gâteaux sur mesure et de mariage.",
     "Baklava, galaktoboureko, bougatsa, spanakopita, koulouri and fresh bread at the counter, the catalogue of ready-designed cakes, and pickup for every custom and wedding cake order."),
@@ -70,7 +70,7 @@ const faq = [
     </div>
     <div class="cards3">
       <div class="card"><span class="label">{L("Gâteau de célébration", "Celebration cake")}</span><h3>{L("En ligne, 7 jours d'avance", "Online, 7 days ahead")}</h3>
-        <p>{L(`Anniversaire, baptême, baby shower, finissants : notre assistant prend la demande en deux minutes. Ramassage à ${pickup}, ou livraison.`, `Birthday, baptism, baby shower, graduation: our assistant takes the request in two minutes. Pick up in ${pickup}, or delivery.`)}</p>
+        <p>{L(`Anniversaire, baptême, baby shower, finissants : notre assistant prend la demande en clavardage ou par texto. Ramassage à ${pickup}, ou livraison.`, `Birthday, baptism, baby shower, graduation: our assistant takes the request by chat or text. Pick up in ${pickup}, or delivery.`)}</p>
         <a class="btn small" href={orderUrl(lang, "celebration")}>{L("Commander mon gâteau", "Order my cake")}</a></div>
       <div class="card"><span class="label">{L("Mariage", "Wedding")}</span><h3>{L("Demande par clavardage", "Request by chat")}</h3>
         <p>{L("Notre assistant prend les détails, puis le propriétaire vous rappelle pour une consultation gratuite. Au moins 4 semaines avant le mariage.", "Our assistant takes the details, then the owner calls you for a free consultation. At least 4 weeks before the wedding.")}</p>

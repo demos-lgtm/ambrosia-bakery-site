@@ -34,8 +34,8 @@ export type Lang = "fr" | "en";
 // The two shops, equal on the site: same cake services, catalogue in both. Laval (Chomedey) since 1995, Dollard-des-Ormeaux since 2026.
 // Don't mention where cakes are made: customers see two shops offering the same thing.
 // Everything location-related (footer, "find us" blocks, the DDO page, schema) reads from here.
-// DDO: phone and hours not confirmed yet. Fill them in (same shape as Laval) and every page updates;
-// until then the site hides them and points people to the Google listing.
+// DDO: same hours as Laval. Phone not confirmed yet: fill phone/phoneIntl and every page updates;
+// until then the site hides it and uses the Laval number.
 export type ShopKey = "laval" | "ddo";
 export type Shop = {
   key: ShopKey; route: string; name: string; label: Record<Lang, string>; area: Record<Lang, string>;
@@ -65,9 +65,10 @@ export const SHOPS: Record<ShopKey, Shop> = {
     street: "3706, boul. Saint-Jean", streetEn: "3706 Saint-Jean Blvd.", city: "Dollard-des-Ormeaux", postal: "H9G 1X1",
     phone: "", phoneIntl: "", // TODO owner: DDO phone, e.g. "514 000-0000" / "+15140000000"
     maps: "https://www.google.com/maps/search/?api=1&query=Ambrosia+Bakery+3706+Boul.+Saint-Jean+Dollard-des-Ormeaux+QC+H9G+1X1",
-    hours: null, // TODO owner: same shape as Laval's SITE.hours, plus hoursSpec below for the schema
+    hours: SITE.hours, // same hours as Laval
     notes: { fr: ["Boul. Saint-Jean, Ouest-de-l'Île"], en: ["Saint-Jean Blvd., West Island"] },
     opened: 2026,
+    hoursSpec: [{ days: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], opens: "08:00", closes: "20:00" }, { days: ["Sunday"], opens: "08:00", closes: "19:00" }],
     areaServed: ["Dollard-des-Ormeaux", "Pierrefonds-Roxboro", "Kirkland", "Pointe-Claire", "Dorval"],
     cakePickup: true, // both shops offer the same cake services (catalogue, custom and wedding cake pickup)
   },
@@ -126,7 +127,7 @@ export const T = {
     order: "Gâteau de célébration", orderLong: "Commander mon gâteau", wed: "Gâteau de mariage", wedLong: "Commander mon gâteau de mariage", call: "Appeler", directions: "Itinéraire", menu: "Menu", close: "Fermer",
     home: "Accueil", skip: "Aller au contenu",
     reviewsLine: (n: string) => `${n} avis Google`,
-    chatTitle: "Commande de gâteau", chatSub: "Assistant Ambrosia · environ 2 minutes",
+    chatTitle: "Commande de gâteau", chatSub: "Assistant Ambrosia · clavardage ou texto",
     chatHello: "Bonjour! Qu'est-ce qu'on fête?",
     chatFallback: "Le clavardage n'a pas pu s'ouvrir ici. Appelez-nous au 450 686-2950, on prend votre commande au téléphone.",
     chatPrep: "Ayez votre idée en tête : une photo d'ici, de Pinterest ou d'Instagram, ou simplement un thème. Délai minimum : 7 jours.",
@@ -140,7 +141,7 @@ export const T = {
     order: "Celebration cake", orderLong: "Order my cake", wed: "Wedding cake", wedLong: "Order my wedding cake", call: "Call", directions: "Directions", menu: "Menu", close: "Close",
     home: "Home", skip: "Skip to content",
     reviewsLine: (n: string) => `${n} Google reviews`,
-    chatTitle: "Cake order", chatSub: "Ambrosia assistant · about 2 minutes",
+    chatTitle: "Cake order", chatSub: "Ambrosia assistant · chat or text",
     chatHello: "Hi! What are we celebrating?",
     chatFallback: "The chat couldn't open here. Call us at 450 686-2950 and we'll take your order by phone.",
     chatPrep: "Have your idea in mind: a photo from here, Pinterest or Instagram, or just a theme. Minimum notice: 7 days.",

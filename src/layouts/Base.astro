@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import "../styles/motion.css";
+import "../styles/delight.css";
 import { SITE, SHOPS, SHOP_LIST, ROUTES, T, PAGES, shopStreet, type Lang, type Shop, orderUrl } from "../data/site";
 import wordmark from "../assets/brand/ambrosia-wordmark.svg?url";
 import wordmarkWhite from "../assets/brand/ambrosia-wordmark-white.svg?url";
@@ -87,6 +88,7 @@ const DRAWER: [string, string[]][] = [
   <meta charset="utf-8">
   <script is:inline>(function(){try{var ua=navigator.userAgent||"";if(/bot|crawl|spider|slurp|mediapartners|facebookexternalhit|embedly|quora|pinterest|whatsapp|telegrambot|bingpreview|google-inspectiontool|chrome-lighthouse|headlesschrome/i.test(ua))return;var pref=null;try{pref=localStorage.getItem("amb-lang")}catch(e){}if(location.pathname==="/"){if(pref==="fr")return;if(pref==="en"){location.replace("/en/");return}var l=((navigator.languages&&navigator.languages[0])||navigator.language||"fr").toLowerCase();if(l.indexOf("en")===0){location.replace("/en/")}}}catch(e){}})();</script>
   <script is:inline>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[hreflang="fr"],a[hreflang="en"]');if(a){try{localStorage.setItem("amb-lang",a.getAttribute("hreflang"))}catch(err){}}},true);</script>
+  <script type="speculationrules" is:inline>{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}],"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/commander-un-gateau/*"}},{"not":{"href_matches":"/en/order-a-cake/*"}},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"}]}</script>
   <script is:inline>document.documentElement.classList.add("js");if(!location.hash&&"scrollRestoration"in history)history.scrollRestoration="manual";</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{title}</title>
@@ -254,7 +256,8 @@ const DRAWER: [string, string[]][] = [
     const desktop = matchMedia("(min-width: 861px)").matches;
     if (desktop) {
       const idle = (window as any).requestIdleCallback || ((f: () => void) => setTimeout(f, 1500));
-      addEventListener("load", () => idle(loadGHL), { once: true });
+      const whenShown = (f: () => void) => (document as any).prerendering ? document.addEventListener("prerenderingchange", f, { once: true }) : f();
+      addEventListener("load", () => whenShown(() => idle(loadGHL)), { once: true });
       ["pointerdown", "keydown", "scroll"].forEach((e) => addEventListener(e, () => loadGHL(), { once: true, passive: true }));
     }
 
@@ -293,5 +296,6 @@ const DRAWER: [string, string[]][] = [
     document.getElementById("chat-close")!.addEventListener("click", () => { panel.classList.remove("open"); setTimeout(() => (panel.hidden = true), 300); });
     addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { panel.classList.remove("open"); panel.hidden = true; } });
   </script>
+  <script>import "../scripts/delight.ts";</script>
 </body>
 </html>

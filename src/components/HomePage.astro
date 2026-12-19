@@ -88,10 +88,13 @@ const desc = L("Pâtisserie grecque familiale depuis 1995, avec deux boutiques :
     </div>
     <span class="mcue" aria-hidden="true"></span>
   </section>
+  <div class="ribbon-box">
+  <button class="motion-btn" type="button" data-motion-toggle aria-label={L("Mettre en pause le défilement des gâteaux", "Pause the moving cakes")}><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg></button>
   <div class="ribbon" aria-hidden="true">
     {ribbon.map((row, i) => (
       <div class={`rrow ${i ? "rev" : ""}`}>{[...row, ...row].map((w) => <img src={w.img.src} alt="" loading={i ? "lazy" : "eager"} decoding="async" width="116" height="145" />)}</div>
     ))}
+  </div>
   </div>
   <section class="hero-home has-mhero">
     <div class="wrap">
@@ -110,6 +113,8 @@ const desc = L("Pâtisserie grecque familiale depuis 1995, avec deux boutiques :
           <p><strong>{t.reviewsLine(lang === "fr" ? "1 714" : "1,714")}.</strong> {L("Des clients fidèles depuis plus de 10 ans, et ils le disent.", "Customers for 10+ years, and they say so.")}</p>
         </a>
       </div>
+      <div class="wall-box">
+      <button class="motion-btn" type="button" data-motion-toggle aria-label={L("Mettre en pause le défilement des gâteaux", "Pause the moving cakes")}><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg></button>
       <div class="wall" role="img" aria-label={L("Quelques gâteaux faits chez Ambrosia", "A few cakes made at Ambrosia")}>
         {cols.map((col) => (
           <div class="col">
@@ -118,6 +123,7 @@ const desc = L("Pâtisserie grecque familiale depuis 1995, avec deux boutiques :
           </div>
         ))}
         <div class="seal-wrap"><img src={sealUrl} alt={L("Pâtisserie Ambrosia, depuis 1995", "Pâtisserie Ambrosia, since 1995")} width="170" height="170"></div>
+      </div>
       </div>
     </div>
   </section>
@@ -159,7 +165,7 @@ const desc = L("Pâtisserie grecque familiale depuis 1995, avec deux boutiques :
         <article class="way rv">
           <div class="ph"><Photo k={COVERS.custom} lang={lang} sizes="(max-width: 900px) 100vw, 33vw" widths={[480, 800]} /></div>
           <div class="body"><span class="label">{L("Gâteaux de célébration sur mesure", "Custom celebration cakes")}</span><h3>{L("Votre idée, notre gâteau", "Your idea, our cake")}</h3>
-            <p>{L("Anniversaire, baptême, finissants, baby shower. Notre assistant vous guide en deux minutes.", "Birthday, baptism, graduation, baby shower. Our assistant guides you in two minutes.")}</p>
+            <p>{L("Anniversaire, baptême, finissants, baby shower. Notre assistant vous guide, en clavardage ou par texto.", "Birthday, baptism, graduation, baby shower. Our assistant guides you, by chat or text.")}</p>
             <dl><dt>{L("Délai", "Notice")}</dt><dd>{L("7 jours et plus", "7+ days")}</dd><dt>{L("Choix", "Choice")}</dt><dd>{L("4 finitions, 26 saveurs", "4 finishes, 26 flavours")}</dd></dl>
             <div class="way-ctas"><a class="btn" href={orderUrl(lang, "celebration")}>{t.orderLong}</a>
               <a class="btn outline" href={ROUTES.custom[lang]}>{L("Voir les gâteaux de célébration", "See celebration cakes")}</a></div></div>

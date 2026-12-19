@@ -112,7 +112,7 @@ const schema = [
   <section class="cta-band">
     <div class="wrap">
       <div><h2>{lang === "fr" ? <>On fête <em>quoi?</em></> : <>What are we <em>celebrating?</em></>}</h2>
-        <p>{lang === "fr" ? "Notre assistant prend votre commande en deux minutes. Pour un mariage, choisissez « Gâteau de mariage » : le propriétaire vous rappelle pour une consultation gratuite." : "Our assistant takes your order in two minutes. For a wedding, choose \"Wedding cake\": the owner calls you back for a free consultation."}</p></div>
+        <p>{lang === "fr" ? "Notre assistant prend votre commande en clavardage ou par texto. Pour un mariage, choisissez « Gâteau de mariage » : le propriétaire vous rappelle pour une consultation gratuite." : "Our assistant takes your order by chat or text. For a wedding, choose \"Wedding cake\": the owner calls you back for a free consultation."}</p></div>
       <div class="btns"><a class="btn" href={orderUrl(lang, "celebration")}>{t.orderLong}</a><a class="btn ghost" href={ROUTES.wedding[lang]}>{lang === "fr" ? "Gâteaux de mariage" : "Wedding cakes"}</a></div>
     </div>
   </section>

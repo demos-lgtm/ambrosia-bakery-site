@@ -291,7 +291,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
-@view-transition { navigation: auto; }
+/* @view-transition lives in delight.css, behind prefers-reduced-motion */
 
 /* ---------- Shared sections added in phase 4 ---------- */
 .rev-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; margin-bottom: 32px; }

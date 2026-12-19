@@ -92,7 +92,7 @@ const imgs = process.env.PREVIEW === "1" ? [] : await Promise.all(photos.slice(0
 
   <section class="cta-band">
     <div class="wrap">
-      <div><h2>{lang === "fr" ? <>Votre gâteau, <em>en deux minutes</em></> : <>Your cake, <em>in two minutes</em></>}</h2>
+      <div><h2>{lang === "fr" ? <>Votre gâteau, <em>en quelques messages</em></> : <>Your cake, <em>in a few messages</em></>}</h2>
         <p>{lang === "fr" ? "Notre assistant vous guide : l'occasion, la date, les portions, la saveur. L'équipe vous rappelle dans 1 à 2 jours ouvrables." : "Our assistant guides you: occasion, date, servings, flavour. The team calls you back within 1–2 business days."}</p></div>
       <div class="btns"><a class="btn" href={orderUrl(lang, "celebration")}>{t.orderLong}</a><a class="btn ghost" href={`tel:${SITE.phoneIntl}`}>{t.call} {SITE.phone}</a></div>
     </div>
