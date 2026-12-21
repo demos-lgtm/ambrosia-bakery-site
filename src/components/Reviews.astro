@@ -17,7 +17,7 @@ const h = title ?? (lang === "fr" ? ["Ce que disent", "nos clients"] : ["What ou
         <figure class="rcard rv">
           <span class="st" aria-label={lang === "fr" ? "5 étoiles" : "5 stars"}>★★★★★</span>
           <blockquote lang={r.lang}><q>{r.q}</q></blockquote>
-          <figcaption><strong>{r.name}</strong><span>{r.what[lang]}</span></figcaption>
+          <figcaption><strong>{r.name || (lang === "fr" ? "Client Google" : "Google reviewer")}</strong><span>{r.what[lang]}</span></figcaption>
         </figure>
       ))}
     </div>

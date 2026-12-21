@@ -1,0 +1,89 @@
+/* "Rich" section kit: the look of the order and in-store pages, reusable on any page.
+   .band.blush / .band.burg tones, frosting (scalloped) edges, a numbered journey,
+   a burgundy CTA with a scalloped top, white "sticker" idea cards. */
+
+.band.blush { background: var(--blush); }
+
+/* Scalloped edge on top of a section. --above = colour of the section above it. */
+.scal-top { position: relative; --above: var(--cream); }
+.scal-top::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 22px; background: var(--above); z-index: 1;
+  -webkit-mask: radial-gradient(circle at 14px 22px, transparent 13px, #000 14px) 0 0 / 28px 22px repeat-x;
+          mask: radial-gradient(circle at 14px 22px, transparent 13px, #000 14px) 0 0 / 28px 22px repeat-x; }
+.scal-top.from-paper { --above: var(--paper); } .scal-top.from-blush { --above: var(--blush); } .scal-top.from-white { --above: var(--white); }
+
+/* Deep burgundy band */
+.band.burg { color: var(--cream); padding-block: clamp(64px, 8vw, 104px) clamp(48px, 7vw, 88px);
+  background: radial-gradient(520px 320px at 8% 10%, rgb(229 195 118 / .18), transparent 65%), radial-gradient(420px 300px at 100% 100%, rgb(233 169 181 / .14), transparent 70%), var(--burgundy-deep); }
+.band.burg .label { color: var(--gold); }
+.band.burg h2, .band.burg .sec-head h2 { color: var(--cream); }
+.band.burg h2 em, .band.burg .sec-head h2 em { color: var(--gold-light); }
+.band.burg p, .band.burg li span { color: #EBD7CF; }
+.band.burg b { color: var(--cream); }
+.band.burg a { color: var(--gold-light); }
+.band.burg .list2 li { border-color: rgb(229 195 118 / .25); }
+
+/* Polaroid (shared) */
+.pola { margin: 0; background: #fff; padding: 10px 10px 40px; box-shadow: 0 24px 48px -20px rgb(0 0 0 / .55); position: relative; rotate: var(--r, 2deg); }
+.pola img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+.pola figcaption { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-family: var(--font-display); font-style: italic; color: var(--burgundy); font-size: 17px; }
+
+/* Numbered journey: horizontal on desktop, vertical gold timeline on phones (fills as you scroll) */
+.journey-x { list-style: none; padding: 0; margin: clamp(28px, 4vw, 48px) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 18px; counter-reset: jx; position: relative; view-timeline-name: --jx; }
+.journey-x li { counter-increment: jx; position: relative; background: var(--white); border-radius: 16px; padding: 46px 22px 24px; box-shadow: 0 22px 44px -30px rgb(61 7 5 / .45); display: grid; gap: 8px; align-content: start; z-index: 1; }
+.journey-x li::before { content: counter(jx); position: absolute; top: -20px; left: 20px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--burgundy); color: var(--cream); font: 400 22px/1 var(--font-display); box-shadow: 0 0 0 4px var(--blush), 0 0 0 5px var(--gold-dark); }
+.journey-x h3 { font-size: clamp(22px, 1rem + .7vw, 26px); color: var(--burgundy); line-height: 1.15; margin: 0; }
+.journey-x p { color: var(--ink-mid); margin: 0; font-size: 16px; }
+@media (max-width: 760px) {
+  .journey-x { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-left: 0; }
+  .journey-x::before { content: ""; position: absolute; left: 21px; top: 10px; bottom: 10px; border-left: 2px dotted var(--gold-dark); z-index: 0; }
+  .journey-x::after { content: ""; position: absolute; left: 20px; top: 10px; bottom: 10px; width: 4px; border-radius: 4px; background: var(--gold-foil); transform-origin: top; scale: 1 1; z-index: 0; }
+  .journey-x li { margin-left: 56px; padding: 18px 18px 20px; }
+  .journey-x li::before { top: 14px; left: -56px; }
+}
+
+/* Idea cards as white stickers with a gold number */
+.ideas.sticky-ideas { counter-reset: idea; }
+.sticky-ideas .idea { counter-increment: idea; border: 0; background: var(--white); border-radius: 16px; padding: 22px 22px 24px; box-shadow: 0 22px 44px -30px rgb(61 7 5 / .45); rotate: var(--r, 0deg); }
+.sticky-ideas .idea:nth-child(3n+1) { --r: -1deg; } .sticky-ideas .idea:nth-child(3n+2) { --r: .8deg; } .sticky-ideas .idea:nth-child(3n) { --r: -.5deg; }
+.sticky-ideas .idea::before { content: "0" counter(idea); font: italic 400 30px/1 var(--font-display); color: var(--gold-dark); }
+@media (max-width: 760px) { .sticky-ideas .idea { rotate: 0deg; } }
+
+/* Burgundy CTA with a frosting edge on top */
+.cta-band.rich { position: relative; background: radial-gradient(520px 320px at 90% 0%, rgb(229 195 118 / .22), transparent 65%), linear-gradient(160deg, #7a0a04, var(--burgundy-deep)); }
+.cta-band.rich .wrap { padding-block: clamp(64px, 8vw, 96px) clamp(48px, 6vw, 80px); }
+.cta-band.rich h2 em { color: var(--gold-light); }
+
+/* Quote on burgundy */
+.band.burg .quote q { color: var(--cream); }
+.band.burg .quote cite, .band.burg .quote cite strong { color: var(--gold-light); }
+.band.burg .badge { border-color: var(--gold); } .band.burg .badge::before { border-color: var(--gold); }
+.band.burg .badge b { color: var(--cream); } .band.burg .badge small { color: var(--gold); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @media (max-width: 760px) {
+      .journey-x::after { animation: jx-fill linear both; animation-timeline: --jx; animation-range: entry 40% exit 40%; }
+    }
+    .journey-x li { animation: jx-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .pola { animation: pola-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .sticky-ideas .idea { animation: jx-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  }
+}
+@keyframes jx-fill { from { scale: 1 0; } }
+@keyframes jx-in { from { opacity: .15; translate: 0 30px; } }
+@keyframes pola-in { from { opacity: 0; translate: 0 40px; rotate: calc(var(--r, 2deg) - 8deg); } }
+
+/* A row of polaroids: grid on desktop, swipe on phones */
+.pola-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; padding-top: 10px; }
+.pola-row .pola { padding: 8px 8px 26px; }
+@media (max-width: 640px) {
+  .pola-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * 16px); padding: 12px 16px 18px; gap: 14px; scrollbar-width: none; }
+  .pola-row .pola { flex: 0 0 58vw; scroll-snap-align: center; }
+}
+
+/* Buttons and pills on burgundy */
+.band.burg .btn { background: var(--cream); color: var(--burgundy); border-color: var(--cream); }
+.band.burg .btn:hover { background: var(--gold-light); border-color: var(--gold-light); }
+.band.burg .btn.outline, .band.burg .btn.ghost { background: transparent; color: var(--cream); border-color: rgb(251 248 243 / .55); }
+.band.burg .btn.outline:hover { background: rgb(251 248 243 / .1); }
+.band.burg .pills li { background: rgb(0 0 0 / .14); border-color: rgb(229 195 118 / .45); color: var(--cream); }

@@ -131,7 +131,7 @@ const schema = page === "faq" ? [{ "@context": "https://schema.org", "@type": "F
         {REVIEWS.map((r) => (
           <figure class="rcard" data-tags={r.tags.join(" ")}>
             <span class="st">★★★★★</span><blockquote lang={r.lang}><q>{r.q}</q></blockquote>
-            <figcaption><strong>{r.name}</strong><span>{r.what[lang]}</span></figcaption>
+            <figcaption><strong>{r.name || (lang === "fr" ? "Client Google" : "Google reviewer")}</strong><span>{r.what[lang]}</span></figcaption>
           </figure>
         ))}
       </div>
@@ -179,10 +179,7 @@ const schema = page === "faq" ? [{ "@context": "https://schema.org", "@type": "F
         </div>
       </div>
     </section>
-    <section class="band paper"><div class="wrap">
-      <div class="sec-head"><span class="label">{L("L'équipe", "The team")}</span><h2>{L("Les gens", "The people")} <em>{L("derrière le comptoir", "behind the counter")}</em></h2>
-        <p class="note-box">{L("Photos de l'équipe et de la boutique à venir. On les ajoutera ici dès qu'elles sont prêtes.", "Team and storefront photos coming soon. We'll add them here as soon as they're ready.")}</p></div>
-    </div></section>
+    {/* Team section: add back after the January photoshoot */}
     <Related lang={lang} items={[
       { k: "pastries", photo: "patisseries-grecques/016", line: { fr: "Les recettes de la famille", en: "The family recipes" } },
       { k: "gallery", photo: "mariage/007", line: { fr: "Plus de 400 vrais gâteaux", en: "Over 400 real cakes" } },
@@ -217,7 +214,6 @@ const schema = page === "faq" ? [{ "@context": "https://schema.org", "@type": "F
             <li>{L("Pour un mariage, on livre et on monte le gâteau à votre salle.", "For a wedding, we deliver and set up the cake at your venue.")}</li>
             <li>{ddo.cakePickup ? L(`Vous préférez ramasser? À Laval (4657, boul. Samson, stationnement gratuit) ou à Dollard-des-Ormeaux (${ddo.street}).`, `Prefer to pick up? In Laval (4657 Samson Blvd., free parking) or in Dollard-des-Ormeaux (${ddo.streetEn}).`) : L("Vous préférez ramasser? À Laval, au 4657, boul. Samson, stationnement gratuit.", "Prefer to pick up? In Laval, at 4657 Samson Blvd., free parking.")}</li>
           </ul>
-          <p class="todo">{L("À confirmer avec le propriétaire : liste de salles de réception où vous livrez souvent.", "To confirm with the owner: list of venues you often deliver to.")}</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><a class="btn" href={orderUrl(lang, "celebration")}>{L("Commander un gâteau de célébration", "Order a celebration cake")}</a><a class="btn outline" href={orderUrl(lang, "mariage")}>{L("Gâteau de mariage", "Wedding cake")}</a></div>
       </div>
@@ -253,7 +249,7 @@ const schema = page === "faq" ? [{ "@context": "https://schema.org", "@type": "F
       {lang === "fr" ? <>
         <p>Pâtisserie Ambrosia (4657, boul. Samson, Laval (Québec) H7W 2H2, et 3706, boul. Saint-Jean, Dollard-des-Ormeaux (Québec) H9G 1X1) respecte votre vie privée et protège vos renseignements personnels conformément à la Loi sur la protection des renseignements personnels dans le secteur privé (Loi 25).</p>
         <h2>Responsable de la protection des renseignements personnels</h2>
-        <p><span class="todo">Nom à confirmer par le propriétaire</span>, joignable à <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Cette adresse sert aux questions sur vos renseignements personnels; pour une commande, appelez-nous au {SITE.phone}.</p>
+        <p>Le propriétaire de Pâtisserie Ambrosia, joignable à <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Cette adresse sert aux questions sur vos renseignements personnels; pour une commande, appelez-nous au {SITE.phone}.</p>
         <h2>Ce que nous recueillons</h2>
         <ul><li>Clavardage et textos de commande, gâteaux de mariage et de célébration (GoHighLevel) : nom, téléphone, courriel, détails du gâteau et photos d'inspiration que vous nous envoyez.</li><li>Aucun témoin publicitaire ni outil d'analyse n'est activé sans votre consentement.</li></ul>
         <h2>Pourquoi</h2><p>Seulement pour préparer votre commande ou votre consultation, vous rappeler et vous livrer. Nous ne vendons ni ne louons vos renseignements.</p>
@@ -262,7 +258,7 @@ const schema = page === "faq" ? [{ "@context": "https://schema.org", "@type": "F
       </> : <>
         <p>Pâtisserie Ambrosia (4657 Samson Blvd., Laval, Québec H7W 2H2, and 3706 Saint-Jean Blvd., Dollard-des-Ormeaux, Québec H9G 1X1) respects your privacy and protects your personal information under Québec's Act respecting the protection of personal information in the private sector (Law 25).</p>
         <h2>Person in charge of personal information</h2>
-        <p><span class="todo">Name to be confirmed by the owner</span>, reachable at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. This address is for questions about your personal information; for orders, call us at {SITE.phone}.</p>
+        <p>The owner of Pâtisserie Ambrosia, reachable at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. This address is for questions about your personal information; for orders, call us at {SITE.phone}.</p>
         <h2>What we collect</h2>
         <ul><li>Order chat and text messages, wedding and celebration cakes (GoHighLevel): name, phone, email, cake details and inspiration photos you send us.</li><li>No advertising cookies or analytics run without your consent.</li></ul>
         <h2>Why</h2><p>Only to prepare your order or consultation, call you back and deliver. We never sell or rent your information.</p>

@@ -1,7 +1,7 @@
 ---
 // Cheesecake, in-store catalogue and menu pages: walk-in products, no online ordering.
 import Base from "../layouts/Base.astro";
-import PageHero from "./PageHero.astro";
+import RichHero from "./RichHero.astro";
 import Gallery from "./Gallery.astro";
 import Reviews from "./Reviews.astro";
 import Faq from "./Faq.astro";
@@ -12,6 +12,7 @@ import Photo from "./Photo.astro";
 import { ALL } from "../lib/photos";
 import { SITE, ROUTES, PAGES, FLAVOURS, type Lang } from "../data/site";
 import { OCCASIONS } from "../data/occasions";
+import wheat from "../assets/brand/ambrosia-wheat.svg?url";
 interface Props { lang: Lang; page: "cheesecake" | "catalogue" | "menu" }
 const { lang, page } = Astro.props;
 const L = (fr: string, en: string) => (lang === "fr" ? fr : en);
@@ -52,14 +53,14 @@ const pastries = ["Baklava", "Galaktoboureko", "Bougatsa", "Kataïfi", "Karidopi
 ---
 <Base lang={lang} route={page} title={meta.title} description={meta.desc} crumbs={[{ name: PAGES[page][lang] }]} schema={schema}>
   {page === "cheesecake" && <>
-    <PageHero lang={lang} photo="fruits-fromage/013" eyebrow={L("Le favori de nos avis", "The favourite in our reviews")}
+    <RichHero lang={lang} next="paper" photos={[{ k: "fruits-fromage/015", cap: L("Opéra", "Opéra") }, { k: "fruits-fromage/004", cap: L("tartes aux fruits", "fruit tarts") }, { k: "fruits-fromage/013", cap: L("gâteau au fromage", "cheesecake") }, { k: "fruits-fromage/014", cap: L("charlotte", "charlotte") }, { k: "fruits-fromage/001", cap: L("fraises et crème", "strawberries & cream") }]} photo="fruits-fromage/013" eyebrow={L("Le favori de nos avis", "The favourite in our reviews")}
       h1={L("Gâteau au fromage à Laval et Dollard-des-Ormeaux,", "Cheesecake in Laval and Dollard-des-Ormeaux,")} h1em={L("celui dont on parle", "the one people talk about")}
       intro={L("« Le meilleur gâteau au fromage que j'aie goûté » : c'est la phrase qui revient le plus souvent dans nos avis Google. Il est au comptoir tous les jours, à côté de nos tartes aux fruits frais et de nos gâteaux maison.",
         "\"The best cheesecake I've ever tasted\": it's the line that comes back most often in our Google reviews. It's at the counter every day, next to our fresh fruit tarts and house cakes.")}
       facts={lang === "fr" ? ["Au comptoir tous les jours", "Sans commande", "Comptant ou débit"] : ["At the counter daily", "No ordering", "Cash or debit"]}>
       <a class="btn" href={ROUTES.visit[lang]}>{L("Trouver une boutique", "Find a shop")}</a>
       <a class="btn outline" href={`tel:${SITE.phoneIntl}`}>{L("Appeler", "Call")} {SITE.phone}</a>
-    </PageHero>
+    </RichHero>
     <Reviews lang={lang} tag="cheesecake" n={3} />
     <Gallery id="vitrine" band="white" photos={counter} lang={lang} filters={counterFilters} heading={lang === "fr" ? ["Dans", "la vitrine"] : ["In the", "display case"]}
       intro={L("Le choix change chaque jour. Pour un gâteau dessiné pour votre fête, voyez nos gâteaux sur mesure.", "The selection changes daily. For a cake designed for your party, see our custom cakes.")} />
@@ -69,27 +70,27 @@ const pastries = ["Baklava", "Galaktoboureko", "Bougatsa", "Kataïfi", "Karidopi
     <section class="ohero"><div class="wrap">
       <div>
         <span class="label">{L("Catalogue en boutique", "In-store catalogue")}</span>
-        <h1>{L("Gâteaux du catalogue à Laval et à DDO :", "Ready-designed cakes in Laval and DDO:")} <em>{L("joli, rapide, abordable", "pretty, quick, affordable")}</em></h1>
-        <p class="lead">{L("Pas le temps d'un gâteau sur mesure? Notre catalogue au comptoir propose des dizaines de gâteaux déjà dessinés, pour toutes les occasions. Plus abordables, prêts plus vite. Passez le feuilleter dans nos boutiques de Laval ou de Dollard-des-Ormeaux.",
-          "No time for a custom cake? Our counter catalogue has dozens of ready-designed cakes for every occasion. More affordable, ready sooner. Come flip through it at our Laval or Dollard-des-Ormeaux shop.")}</p>
+        <h1>{L("Gâteaux thématiques du catalogue, à Laval et à DDO :", "Themed catalogue cakes in Laval and DDO:")} <em>{L("rapide et abordable", "quick and affordable")}</em></h1>
+        <p class="lead">{L("Pas besoin d'un gâteau sur mesure? Notre catalogue en boutique regroupe des gâteaux thématiques déjà dessinés pour toutes les fêtes : anniversaires, enfants, baptêmes et plus. Plus abordables et prêts plus vite. Passez le feuilleter dans nos boutiques de Laval ou de Dollard-des-Ormeaux.",
+          "Don't need a custom cake? Our in-store catalogue gathers ready-designed themed cakes for every celebration: birthdays, kids, baptisms and more. More affordable and ready sooner. Come flip through it at our Laval or Dollard-des-Ormeaux shop.")}</p>
         <div class="facts"><span>{L("En boutique seulement", "In store only")}</span><span>{L("Ouvert 7 jours", "Open 7 days")}</span><span>{L("Appelez pour la disponibilité", "Call to check availability")}</span></div>
         <div class="ctas"><a class="btn" href={ROUTES.visit[lang]}>{L("Nos deux boutiques", "Our two shops")}</a><a class="btn outline" href={`tel:${SITE.phoneIntl}`}>{L("Appeler", "Call")} {SITE.phone}</a></div>
       </div>
       <figure class="rv cat-fig" style="margin:0;position:relative">
-        <Photo k="fruits-fromage/013" lang={lang} sizes="(max-width: 860px) 100vw, 45vw" eager />
-        <figcaption style="position:absolute;left:-14px;bottom:22px;background:var(--cream);padding:10px 14px;border-radius:2px;font-family:var(--font-display);font-style:italic;color:var(--burgundy)">{L("Au comptoir · Laval et DDO", "At the counter · Laval and DDO")}</figcaption>
+        <div class="cat-ph cat-hero"><div><img src={wheat} alt="" width="40" height="52" style="width:44px;height:auto"><b>{L("Le catalogue", "The catalogue")}</b><small>{L("Gâteaux thématiques · photos à venir", "Themed cakes · photos coming soon")}</small></div></div>
       </figure>
     </div></section>
     <section class="band paper"><div class="wrap">
-      <div class="sec-head"><span class="label">{L("Quel chemin pour votre gâteau?", "Which path for your cake?")}</span><h2>{L("Catalogue ou", "Catalogue or")} <em>{L("sur mesure?", "custom?")}</em></h2></div>
-      <div class="cards3">
-        <div class="card"><span class="label">{L("Catalogue", "Catalogue")}</span><h3>{L("Déjà dessiné", "Ready-designed")}</h3><p>{L("Vous choisissez un modèle en boutique. Plus abordable, prêt plus vite. Idéal pour cette semaine.", "You pick a design in store. More affordable, ready sooner. Ideal for this week.")}</p><a class="btn small outline" href={SITE.maps} rel="noopener">{L("Itinéraire", "Directions")}</a></div>
+      <div class="sec-head"><span class="label">{L("Quel chemin pour votre gâteau?", "Which path for your cake?")}</span><h2>{L("Quatre façons d'avoir", "Four ways to get")} <em>{L("votre gâteau", "your cake")}</em></h2></div>
+      <div class="cards3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">
+        <div class="card"><span class="label">{L("Catalogue", "Catalogue")}</span><h3>{L("Déjà dessiné", "Ready-designed")}</h3><p>{L("Un gâteau thématique déjà dessiné, choisi dans le catalogue en boutique. Plus abordable, prêt plus vite.", "A ready-designed themed cake, picked from the in-store catalogue. More affordable, ready sooner.")}</p><a class="btn small outline" href={SITE.maps} rel="noopener">{L("Itinéraire", "Directions")}</a></div>
         <div class="card"><span class="label">{L("Sur mesure", "Custom")}</span><h3>{L("Pensé pour vous", "Designed for you")}</h3><p>{L("Votre thème, votre photo d'inspiration, vos couleurs. 7 jours d'avance, commande en ligne.", "Your theme, your inspiration photo, your colours. 7 days' notice, ordered online.")}</p><a class="btn small outline" href={ROUTES.custom[lang]}>{L("Gâteaux sur mesure", "Custom cakes")}</a></div>
         <div class="card"><span class="label">{L("Mariage", "Wedding")}</span><h3>{L("Une consultation", "A consultation")}</h3><p>{L("Avec le propriétaire, gratuite, au moins 4 semaines avant le mariage.", "With the owner, free, at least 4 weeks before the wedding.")}</p><a class="btn small outline" href={ROUTES.wedding[lang]}>{L("Gâteaux de mariage", "Wedding cakes")}</a></div>
+        <div class="card"><span class="label">{L("Gâteaux signature", "Signature cakes")}</span><h3>{L("Déjà prêts", "Ready now")}</h3><p>{L("Gâteau au fromage, mousse, chocolat, vanille, gâteaux de saison : dans la vitrine, sans commande.", "Cheesecake, mousse, chocolate, vanilla, seasonal cakes: in the display case, no ordering.")}</p><a class="btn small outline" href={`${ROUTES.instore[lang]}#signature`}>{L("En boutique", "In store")}</a></div>
       </div>
-      <p class="note-box" style="margin-top:24px">{L("Les photos du catalogue arrivent bientôt sur cette page. En attendant, voici ce qu'on a souvent dans la vitrine.", "Catalogue photos are coming to this page soon. Meanwhile, here's what's often in the display case.")}</p>
+      <p class="note-box" style="margin-top:24px">{L("Demandez à voir le catalogue complet en boutique. Plus bas : nos gâteaux signature, déjà prêts dans la vitrine, sans commande.", "Ask to see the full catalogue in store. Below: our signature cakes, ready in the display case, no ordering.")}</p>
     </div></section>
-    <Gallery id="vitrine" band="white" photos={counter} lang={lang} filters={counterFilters} heading={lang === "fr" ? ["Aussi dans", "la vitrine"] : ["Also in the", "display case"]} />
+    <Gallery id="vitrine" band="white" photos={counter} lang={lang} filters={counterFilters} heading={lang === "fr" ? ["Gâteaux signature,", "déjà prêts"] : ["Signature cakes,", "ready now"]} />
     <Reviews lang={lang} tag="catalogue" n={3} />
   </>}
 
@@ -103,7 +104,7 @@ const pastries = ["Baklava", "Galaktoboureko", "Bougatsa", "Kataïfi", "Karidopi
       <div class="cards3">
         <div class="card"><span class="label">{L("Sur rendez-vous", "By appointment")}</span><h3><a href={ROUTES.wedding[lang]}>{PAGES.wedding[lang]}</a></h3><p>{L("Consultation gratuite, 4 semaines d'avance, 10 invités et plus.", "Free consultation, 4 weeks' notice, 10+ guests.")}</p><p><a href={ROUTES.sweet[lang]}>{PAGES.sweet[lang]} →</a></p></div>
         <div class="card"><span class="label">{L("En ligne · 7 jours d'avance", "Online · 7 days' notice")}</span><h3><a href={ROUTES.custom[lang]}>{PAGES.custom[lang]}</a></h3><ul class="pills" style="margin:4px 0 0">{OCCASIONS.map((o) => <li><a href={ROUTES[o.key][lang]}>{o[lang].cardTitle}</a></li>)}</ul></div>
-        <div class="card"><span class="label">{L("En boutique · sans commande", "In store · no ordering")}</span><h3>{L("Gâteaux signature", "Signature cakes")}</h3><p>{L("Prêts à emporter chaque jour : notre célèbre gâteau au fromage, les gâteaux de saison et bien d'autres.", "Ready to take home every day: our famous cheesecake, seasonal cakes and many more.")}</p><p><a href={ROUTES.cheesecake[lang]}>{PAGES.cheesecake[lang]} →</a><br><a href={ROUTES.catalogue[lang]}>{PAGES.catalogue[lang]} →</a><br><a href={ROUTES.pastries[lang]}>{PAGES.pastries[lang]} →</a></p></div>
+        <div class="card"><span class="label">{L("En boutique · sans commande", "In store · no ordering")}</span><h3>{L("Gâteaux signature", "Signature cakes")}</h3><p>{L("Prêts à emporter chaque jour : gâteau au fromage, gâteaux mousse, au chocolat, à la vanille, de saison et bien d'autres. Et le catalogue de gâteaux thématiques déjà dessinés.", "Ready to take home every day: cheesecake, mousse, chocolate, vanilla and seasonal cakes and many more. Plus the catalogue of ready-designed themed cakes.")}</p><p><a href={ROUTES.cheesecake[lang]}>{PAGES.cheesecake[lang]} →</a><br><a href={ROUTES.catalogue[lang]}>{PAGES.catalogue[lang]} →</a><br><a href={ROUTES.pastries[lang]}>{PAGES.pastries[lang]} →</a></p></div>
       </div>
     </div></section>
     <section class="band"><div class="wrap split" style="align-items:start">
@@ -113,7 +114,7 @@ const pastries = ["Baklava", "Galaktoboureko", "Bougatsa", "Kataïfi", "Karidopi
   </>}
 
   {faqs[page].length > 0 && <section class="band"><div class="wrap"><div class="sec-head"><span class="label">{L("Questions fréquentes", "Questions")}</span><h2>{L("Bon à", "Good to")} <em>{L("savoir", "know")}</em></h2></div><Faq items={faqs[page]} /></div></section>}
-  <Cta lang={lang} kind={page === "menu" ? "custom" : "visit"} />
+  <Cta lang={lang} kind={page === "menu" ? "custom" : "visit"} rich from="cream" />
   <LocalBlock lang={lang} band="paper" />
   {page !== "menu" && <Related lang={lang} items={[
     { k: "pastries", photo: "patisseries-grecques/016", line: { fr: "Baklava, galaktoboureko, bougatsa", en: "Baklava, galaktoboureko, bougatsa" } },

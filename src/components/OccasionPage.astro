@@ -1,6 +1,7 @@
 ---
 import { getImage } from "astro:assets";
 import Photo from "./Photo.astro";
+import RichHero from "./RichHero.astro";
 import Base from "../layouts/Base.astro";
 import Gallery from "./Gallery.astro";
 import Faq from "./Faq.astro";
@@ -19,6 +20,8 @@ const cover = photo(o.cover);
 const PREVIEW = process.env.PREVIEW === "1";
 const og = process.env.PREVIEW === "1" ? { src: "/brand/og-default.jpg" } : await getImage({ src: cover.img, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 78 });
 const related = o.related.map((r) => OCCASIONS.find((x) => x.key === r)!);
+// Hero: the cover in the middle, four more cakes from this page's own portfolio around it.
+const heroKeys = [cover.key, ...photos.map((p) => p.key).filter((x) => x !== cover.key)].slice(0, 5);
 const relCovers = await Promise.all(related.map(async (r) => ({ r, p: photo(r.cover) })));
 const url = new URL(ROUTES[k][lang], SITE.url).href;
 const gh = lang === "fr"
@@ -40,40 +43,26 @@ const imgs = process.env.PREVIEW === "1" ? [] : await Promise.all(photos.slice(0
 <Base lang={lang} route={k} title={c.title} description={c.meta} ogImage={og.src}
   crumbs={[{ name: lang === "fr" ? "Gâteaux de célébration" : "Celebration cakes", route: "custom" }, { name: c.crumb }]} schema={schema}>
 
-  <section class="ohero">
-    <div class="wrap">
-      <div>
-        <span class="label">{c.eyebrow}</span>
-        <h1>{c.h1} {c.h1em && <em>{c.h1em}</em>}</h1>
-        <p class="lead">{c.intro}</p>
-        <div class="facts"><span>{lang === "fr" ? "7 jours d'avance" : "7 days' notice"}</span><span>{lang === "fr" ? "Dès 15 portions" : "From 15 servings"}</span><span>{lang === "fr" ? "4 finitions, 26 saveurs" : "4 finishes, 26 flavours"}</span></div>
-        <div class="ctas">
-          <a class="btn" href={orderUrl(lang, "celebration")}>{t.orderLong} <img class="w" src={wheatCream} alt="" width="15" height="19"></a>
-          <a class="btn outline" href="#portfolio">{lang === "fr" ? `Voir les ${photos.length} gâteaux` : `See all ${photos.length} cakes`}</a>
-        </div>
-        <a class="proof" href={SITE.reviewsUrl} rel="noopener">
-          <span class="badge"><span><b>{lang === "fr" ? SITE.rating : SITE.ratingEn}</b><small>★★★★★</small></span></span>
-          <p><strong>{t.reviewsLine(lang === "fr" ? "1 714" : "1,714")}.</strong> {lang === "fr" ? "Pâtisserie familiale depuis 1995, à Laval et à Dollard-des-Ormeaux." : "Family bakery since 1995, in Laval and Dollard-des-Ormeaux."}</p>
-        </a>
-      </div>
-      <figure>
-        <Photo k={cover.key} lang={lang} sizes="(max-width: 860px) 100vw, 45vw" eager />
-        <figcaption>{cover[lang]}</figcaption>
-      </figure>
-    </div>
-  </section>
+  <RichHero lang={lang} next="blush" eyebrow={c.eyebrow} h1={c.h1} h1em={c.h1em} intro={c.intro}
+    facts={lang === "fr" ? ["7 jours d'avance", "Dès 15 portions", "4 finitions, 26 saveurs"] : ["7 days' notice", "From 15 servings", "4 finishes, 26 flavours"]}
+    photos={heroKeys.length >= 5
+      ? [heroKeys[1], heroKeys[2], heroKeys[0], heroKeys[3], heroKeys[4]].map((x) => ({ k: x, cap: x === cover.key ? c.cardTitle.toLowerCase() : "" }))
+      : [heroKeys[1] ?? heroKeys[0], heroKeys[0], heroKeys[2] ?? heroKeys[0]].map((x) => ({ k: x, cap: x === cover.key ? c.cardTitle.toLowerCase() : "" }))}>
+    <a class="btn" href={orderUrl(lang, "celebration")}>{t.orderLong} <img class="w" src={wheatCream} alt="" width="15" height="19"></a>
+    <a class="btn outline" href="#portfolio">{lang === "fr" ? `Voir les ${photos.length} gâteaux` : `See all ${photos.length} cakes`}</a>
+  </RichHero>
 
-  <section class="band paper">
+  <section class="band blush">
     <div class="wrap" style="display:grid;gap:clamp(28px,4vw,48px)">
       <div class="prose rv">{c.story.map((p) => <p>{p}</p>)}</div>
-      <div class="ideas">{c.ideas.map((i) => <div class="idea rv"><h3>{i.t}</h3><p>{i.d}</p></div>)}</div>
+      <div class="ideas sticky-ideas">{c.ideas.map((i) => <div class="idea rv"><h3>{i.t}</h3><p>{i.d}</p></div>)}</div>
     </div>
   </section>
 
   <Gallery id="portfolio" photos={photos} lang={lang} filters={c.filters} heading={gh[k as keyof typeof gh] as [string, string]} custom />
 
   {o.quote && (
-    <section class="band paper">
+    <section class="band burg scal-top">
       <div class="wrap">
         <figure class="quote rv" style="margin:0">
           <span class="badge"><span><b>{lang === "fr" ? SITE.rating : SITE.ratingEn}</b><small>★★★★★</small></span></span>
@@ -83,14 +72,14 @@ const imgs = process.env.PREVIEW === "1" ? [] : await Promise.all(photos.slice(0
     </section>
   )}
 
-  <section class="band">
+  <section class="band paper">
     <div class="wrap">
       <div class="sec-head"><span class="label">{lang === "fr" ? "Questions fréquentes" : "Questions"}</span><h2>{lang === "fr" ? <>Avant de <em>commander</em></> : <>Before you <em>order</em></>}</h2></div>
       <Faq items={c.faq} />
     </div>
   </section>
 
-  <section class="cta-band">
+  <section class="cta-band rich scal-top from-paper">
     <div class="wrap">
       <div><h2>{lang === "fr" ? <>Votre gâteau, <em>en quelques messages</em></> : <>Your cake, <em>in a few messages</em></>}</h2>
         <p>{lang === "fr" ? "Notre assistant vous guide : l'occasion, la date, les portions, la saveur. L'équipe vous rappelle dans 1 à 2 jours ouvrables." : "Our assistant guides you: occasion, date, servings, flavour. The team calls you back within 1–2 business days."}</p></div>

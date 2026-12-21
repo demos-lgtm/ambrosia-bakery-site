@@ -105,6 +105,41 @@
   .ways .way:not(:last-child) { margin-bottom: 32vh; }
   .ways .way:nth-child(2) { top: calc(98px + env(safe-area-inset-top, 0px)); }
   .ways .way:nth-child(3) { top: calc(112px + env(safe-area-inset-top, 0px)); }
+  .ways .way:nth-child(4) { top: calc(126px + env(safe-area-inset-top, 0px)); }
+  .ways .way { transform-origin: 50% 0; }
+}
+
+/* 4b. The four ways, in motion.
+   Desktop: the cards deal in one after the other with a slight tilt, the online / in-store tags pop,
+   the text inside each card rises line by line.
+   Phone deck: as the next card slides over, the one underneath steps back (shrinks and dims). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .way-tag { animation: tag-pop auto linear both; animation-timeline: view(); animation-range: entry 30% entry 100%; }
+    .way .body > * { animation: way-line auto linear both; animation-timeline: view(); animation-range: entry 5% entry 55%; }
+    @keyframes tag-pop { from { scale: .3; opacity: 0; rotate: -12deg; } 70% { scale: 1.12; opacity: 1; } to { scale: 1; rotate: 0deg; } }
+    @keyframes way-line { from { opacity: 0; translate: 0 18px; } }
+
+    @media (min-width: 901px) {
+      .ways .way { animation: way-deal auto linear both; animation-timeline: view(); --tilt: -3deg; }
+      .ways .way:nth-child(1) { animation-range: entry 0% entry 55%; }
+      .ways .way:nth-child(2) { animation-range: entry 8% entry 65%; --tilt: 2deg; }
+      .ways .way:nth-child(3) { animation-range: entry 16% entry 75%; --tilt: -2deg; }
+      .ways .way:nth-child(4) { animation-range: entry 24% entry 85%; --tilt: 3deg; }
+      @keyframes way-deal { from { opacity: 0; translate: 0 90px; rotate: var(--tilt); scale: .94; } 60% { opacity: 1; } to { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; } }
+    }
+
+    @media (max-width: 900px) {
+      .ways { timeline-scope: --way2, --way3, --way4; }
+      .ways .way:nth-child(2) { view-timeline-name: --way2; }
+      .ways .way:nth-child(3) { view-timeline-name: --way3; }
+      .ways .way:nth-child(4) { view-timeline-name: --way4; }
+      .ways .way:nth-child(1) { animation: deck-back auto linear both; animation-timeline: --way2; animation-range: entry 0% entry 100%; }
+      .ways .way:nth-child(2) { animation: deck-back auto linear both; animation-timeline: --way3; animation-range: entry 0% entry 100%; }
+      .ways .way:nth-child(3) { animation: deck-back auto linear both; animation-timeline: --way4; animation-range: entry 0% entry 100%; }
+      @keyframes deck-back { to { scale: .92; filter: brightness(.86); } }
+    }
+  }
 }
 
 /* 5. Mobile hero: full-screen real cake video, copy over a warm gradient */

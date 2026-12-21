@@ -2,7 +2,7 @@
 // Each item shows, in order of preference: `file` (a photo in src/assets/instore/), `photo` (an existing site photo key),
 // or a placeholder tile. Set SHOW_PLACEHOLDERS to false to hide every item that has no photo yet (e.g. if you launch
 // before the photoshoot). Names are editable; items marked "TODO owner" are best guesses to confirm.
-export const SHOW_PLACEHOLDERS = true;
+export const SHOW_PLACEHOLDERS = false; // set back to true only to preview empty slots
 
 export type Item = { fr: string; en: string; photo?: string; file?: string };
 export type Section = { id: string; label: { fr: string; en: string }; title: [string, string, string, string]; sub: { fr: string; en: string }; tone: "cream" | "blush" | "dark" | "paper"; items: Item[] };

@@ -1,6 +1,6 @@
 ---
 import Base from "./../layouts/Base.astro";
-import PageHero from "./PageHero.astro";
+import RichHero from "./RichHero.astro";
 import Gallery from "./Gallery.astro";
 import Reviews from "./Reviews.astro";
 import Faq from "./Faq.astro";
@@ -51,15 +51,15 @@ const schema = [
   description={L("Tables sucrées de mariage à Laval et Dollard-des-Ormeaux : mini cheesecakes, éclairs, cannolis, bougatsa, tours de macarons et de beignes, croquembouche.",
     "Wedding sweet tables in Laval and Dollard-des-Ormeaux: mini cheesecakes, éclairs, cannoli, bougatsa, macaron and donut towers, croquembouche.")}
   crumbs={[{ name: L("Gâteaux de mariage", "Wedding cakes"), route: "wedding" }, { name: L("Tables sucrées", "Sweet tables") }]} schema={schema}>
-  <PageHero lang={lang} photo={cover} eyebrow={L("Tables sucrées · mariages et grandes fêtes", "Sweet tables · weddings and big parties")}
+  <RichHero lang={lang} next="blush" photos={[{ k: "table-sucree/005", cap: "macarons" }, { k: "table-sucree/010", cap: L("mini tartelettes", "mini tarts") }, { k: cover, cap: "croquembouche" }, { k: "table-sucree/004", cap: L("beignes", "donuts") }, { k: "table-sucree/031", cap: L("minis", "minis") }]} photo={cover} eyebrow={L("Tables sucrées · mariages et grandes fêtes", "Sweet tables · weddings and big parties")}
     h1={L("Tables sucrées de mariage", "Wedding sweet tables")} h1em={L("à Laval et Dollard-des-Ormeaux", "in Laval and Dollard-des-Ormeaux")}
     intro={L("Une table sucrée, c'est le dessert de toute la soirée, à côté du gâteau : des minis grecques et européennes, une tour de macarons, un croquembouche. On la compose avec vous, à vos couleurs.",
       "A sweet table is the dessert for the whole evening, next to the cake: Greek and European minis, a macaron tower, a croquembouche. We put it together with you, in your colours.")}
     facts={lang === "fr" ? ["15 minis maison", "3 pièces montées", "Planifiée à la consultation"] : ["15 house minis", "3 showpieces", "Planned at the consultation"]}>
     <a class="btn" href={orderUrl(lang, "mariage")}>{L("Commander mon gâteau de mariage", "Order my wedding cake")}</a>
     <a class="btn outline" href="#portfolio">{L("Voir les tables", "See the tables")}</a>
-  </PageHero>
-  <section class="band paper">
+  </RichHero>
+  <section class="band blush">
     <div class="wrap">
       <div class="sec-head"><span class="label">{L("Le menu des minis", "The minis menu")}</span><h2>{L("Quinze bouchées", "Fifteen bites")} <em>{L("maison", "made in-house")}</em></h2><p>{L("On choisit ensemble les pièces et les quantités selon votre nombre d'invités.", "We choose the pieces and quantities together based on your guest count.")}</p></div>
       <ul class="list2">{minis.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul>
@@ -74,7 +74,7 @@ const schema = [
   <Gallery id="portfolio" band="white" photos={photos} lang={lang} filters={filters} heading={lang === "fr" ? ["Nos", "tables sucrées"] : ["Our", "sweet tables"]} custom />
   <Reviews lang={lang} tag="sweet" n={3} />
   <section class="band"><div class="wrap"><div class="sec-head"><span class="label">{L("Questions fréquentes", "Questions")}</span><h2>{L("Bon à", "Good to")} <em>{L("savoir", "know")}</em></h2></div><Faq items={faq} /></div></section>
-  <Cta lang={lang} kind="wedding" />
+  <Cta lang={lang} kind="wedding" rich from="cream" />
   <Related lang={lang} items={[
     { k: "wedding", photo: "mariage/023", line: { fr: "Consultation gratuite avec le propriétaire", en: "Free consultation with the owner" } },
     { k: "pastries", photo: "patisseries-grecques/016", line: { fr: "Baklava et galaktoboureko au comptoir", en: "Baklava and galaktoboureko at the counter" } },

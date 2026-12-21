@@ -54,7 +54,7 @@ export const HUB = {
     ],
     flavourTitle: "26 saveurs maison", flavourNote: "Certaines saveurs peuvent varier en prix; le prix final est confirmé lors de l'appel de suivi.",
     occTitle: "Des idées pour chaque occasion",
-    catalogue: "Pressé ou petit budget? Nos gâteaux du catalogue sont déjà dessinés : passez les choisir en boutique.",
+    catalogue: "Pressé ou petit budget? Notre catalogue de gâteaux thématiques déjà dessinés vous attend en boutique.",
     faq: [
       { q: "Combien de temps d'avance dois-je commander?", a: "Au moins 7 jours pour un gâteau sur mesure, et 4 semaines pour un gâteau de mariage. Pour un délai plus court, appelez-nous au 450 686-2950 : on regarde ce qui est possible." },
       servFr, payFr, allergyFr,
@@ -80,7 +80,7 @@ export const HUB = {
     ],
     flavourTitle: "26 house flavours", flavourNote: "Some flavours may vary in price; the final price is confirmed on your follow-up call.",
     occTitle: "Ideas for every occasion",
-    catalogue: "In a hurry or on a budget? Our catalogue cakes are already designed: come choose one in store.",
+    catalogue: "In a hurry or on a budget? Our catalogue of ready-designed themed cakes is waiting in store.",
     faq: [
       { q: "How far ahead should I order?", a: "At least 7 days for a custom cake, and 4 weeks for a wedding cake. For less notice, call us at 450 686-2950 and we'll see what's possible." },
       servEn, payEn, allergyEn,

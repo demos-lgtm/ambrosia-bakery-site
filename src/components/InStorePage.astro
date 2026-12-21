@@ -7,6 +7,7 @@ import Base from "../layouts/Base.astro";
 import LocalBlock from "./LocalBlock.astro";
 import { photo } from "../lib/photos";
 import { ROUTES, orderUrl, type Lang } from "../data/site";
+import wheat from "../assets/brand/ambrosia-wheat-cream.svg?url";
 import { SECTIONS, SHOP_PHOTOS, HERO, SHOW_PLACEHOLDERS, type Item } from "../data/instore";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -34,6 +35,7 @@ const shopItems = visible(SHOP_PHOTOS);
         "Greek and European pastries, signature cakes: it's all at the counter every day, in Laval and Dollard-des-Ormeaux. No ordering, just pick and go.")}</p>
       <nav class="is-chips" aria-label={L("Dans cette page", "On this page")}>
         {SECTIONS.map((s) => <a href={`#${s.id}`}>{lang === "fr" ? `${s.title[0]} ${s.title[1]}` : `${s.title[2]} ${s.title[3]}`}</a>)}
+        <a href="#catalogue">{L("Le catalogue", "The catalogue")}</a>
         <a href="#boutiques">{L("Nos boutiques", "Our shops")}</a>
       </nav>
     </div>
@@ -72,6 +74,19 @@ const shopItems = visible(SHOP_PHOTOS);
       </section>
     );
   })}
+
+  <section id="catalogue" class="is-cat">
+    <div class="wrap is-cat-in">
+      <div class="is-cat-card"><img src={wheat} alt="" width="44" height="56"><b>{L("Le catalogue", "The catalogue")}</b><small>{L("Gâteaux thématiques", "Themed cakes")}</small></div>
+      <div>
+        <p class="label">{L("Aussi au comptoir", "Also at the counter")}</p>
+        <h2>{L("Le catalogue de", "The themed")} <em>{L("gâteaux thématiques", "cake catalogue")}</em></h2>
+        <p class="sub">{L("Pas besoin d'un gâteau sur mesure? Feuilletez notre catalogue de gâteaux thématiques déjà dessinés, pour toutes les fêtes, et choisissez votre modèle. Rapide et abordable.",
+          "Don't need a custom cake? Flip through our catalogue of ready-designed themed cakes for every celebration and pick your design. Quick and affordable.")}</p>
+        <a class="btn" href={ROUTES.catalogue[lang]}>{L("Voir le catalogue", "See the catalogue")}</a>
+      </div>
+    </div>
+  </section>
 
   {shopItems.length > 0 && (
     <section id="boutiques" class="is-shops">
@@ -143,6 +158,16 @@ const shopItems = visible(SHOP_PHOTOS);
   .ph-art span { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
   .tone-dark .ph-art { background: repeating-linear-gradient(135deg, rgb(230 199 138 / .06) 0 12px, transparent 12px 24px), rgb(255 248 238 / .04); color: #e6c78a; }
 
+  .is-cat { background: var(--blush); padding-block: 64px; scroll-margin-top: 64px; }
+  .is-cat-in { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; align-items: center; }
+  .is-cat h2 { font-size: clamp(2rem, 4.6vw, 3.2rem); line-height: 1.05; margin: .25em 0 .3em; }
+  .is-cat h2 em { color: var(--gold-text); font-style: italic; }
+  .is-cat-card { aspect-ratio: 4/5; border-radius: 16px; display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; color: #fff8ee; rotate: -3deg; position: relative;
+    background: radial-gradient(120% 90% at 50% 30%, #9a1408 0%, #870900 55%, #5a0600 100%); box-shadow: 0 24px 48px -20px rgb(61 7 5 / .55); }
+  .is-cat-card::after { content: ""; position: absolute; inset: 14px; border: 1px solid rgb(201 162 74 / .6); border-radius: 8px; }
+  .is-cat-card b { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 30px; }
+  .is-cat-card small { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #e6c78a; }
+  @media (max-width: 640px) { .is-cat-in { grid-template-columns: 1fr; gap: 24px; } .is-cat-card { width: 62%; justify-self: center; } }
   .is-shops { padding-block: 76px; background: #fffaf3; scroll-margin-top: 64px; }
   .mosaic { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 14px; }
   .tile { position: relative; margin: 0; border-radius: 16px; overflow: hidden; }

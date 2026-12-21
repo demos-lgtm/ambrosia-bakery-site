@@ -7,9 +7,9 @@ export const REVIEWS: Review[] = [
   { q: "We've been customers of Ambrosia for over 10 years. We got cakes for our wedding anniversary party and we are still shocked at how delicious they were!", name: "Alexandra T.", what: { fr: "Fête d'anniversaire de mariage", en: "Anniversary party cakes" }, tags: ["custom", "engagement", "service"], lang: "en" },
   { q: "Hands down the best cheesecake I've ever tasted! The staff is so warm and welcoming.", name: "Nesrine S.", what: { fr: "Gâteau au fromage", en: "Cheesecake" }, tags: ["cheesecake", "service", "pastries"], lang: "en" },
   { q: "Ever since a trip to Greece I've been trying all the Montreal Greek bakeries. Everything looked amazing!", name: "Jay T.", what: { fr: "Croissants, pain de seigle", en: "Croissants, rye bread" }, tags: ["pastries"], lang: "en" },
-  { q: "Our family's favourite place for Greek pastries and savoury bites.", name: "Avis Google", what: { fr: "Pâtisseries grecques", en: "Greek pastries" }, tags: ["pastries", "service"], lang: "en" },
-  { q: "Quality, price and service unbeatable!", name: "Avis Google", what: { fr: "Service", en: "Service" }, tags: ["service", "custom", "catalogue"], lang: "en" },
-  { q: "Wonderful variety of cakes, cookies, desserts, pastries, baked goods and bread.", name: "Avis Google", what: { fr: "Comptoir", en: "Counter" }, tags: ["pastries", "catalogue", "service"], lang: "en" },
+  { q: "Our family's favourite place for Greek pastries and savoury bites.", name: "", what: { fr: "Pâtisseries grecques", en: "Greek pastries" }, tags: ["pastries", "service"], lang: "en" },
+  { q: "Quality, price and service unbeatable!", name: "", what: { fr: "Service", en: "Service" }, tags: ["service", "custom", "catalogue"], lang: "en" },
+  { q: "Wonderful variety of cakes, cookies, desserts, pastries, baked goods and bread.", name: "", what: { fr: "Comptoir", en: "Counter" }, tags: ["pastries", "catalogue", "service"], lang: "en" },
 ];
 export const REVIEW_FILTERS = {
   fr: [["wedding", "Mariage"], ["custom", "Gâteaux sur mesure"], ["pastries", "Pâtisseries grecques"], ["cheesecake", "Gâteau au fromage"], ["service", "Service"]],

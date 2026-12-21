@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import PageHero from "./PageHero.astro";
+import RichHero from "./RichHero.astro";
 import Gallery from "./Gallery.astro";
 import Reviews from "./Reviews.astro";
 import Faq from "./Faq.astro";
@@ -12,7 +12,6 @@ import { getImage } from "astro:assets";
 import { ALL, photo } from "../lib/photos";
 import { SITE, ROUTES, COVERS, FLAVOURS, type Lang, orderUrl, AREAS } from "../data/site";
 import wheatCream from "../assets/brand/ambrosia-wheat-cream.svg?url";
-import weddingHero from "../assets/brand/wedding-hero.jpg";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -60,28 +59,34 @@ const schema = [
   description={L("Gâteaux de mariage et tables sucrées conçus avec le propriétaire en consultation gratuite. Depuis 1995, à Laval et Dollard-des-Ormeaux, livrés partout à Laval et Montréal.",
     "Wedding cakes and sweet tables designed with the owner in a free consultation. Since 1995, in Laval and Dollard-des-Ormeaux, delivered across Laval and Montréal.")}
   ogImage={og?.src} crumbs={[{ name: L("Gâteaux de mariage", "Wedding cakes") }]} schema={schema}>
-  <PageHero lang={lang} photo={COVERS.wedding} img={weddingHero} caption={false}
-    imgAlt={L("Gâteau de mariage blanc à étages, fleurs en pâte à sucre et feuille d\u0027or, dans la fenêtre — Ambrosia, Laval", "White tiered wedding cake with sugar-paste florals and gold leaf, in the window — Ambrosia, Laval")}
+  <RichHero lang={lang} next="blush"
     eyebrow={L("Gâteaux de mariage · Laval et DDO", "Wedding cakes · Laval and DDO")}
     h1={L("Gâteaux de mariage à Laval et Dollard-des-Ormeaux,", "Wedding cakes in Laval and Dollard-des-Ormeaux,")} h1em={L("pensés avec vous", "designed with you")}
-    intro={L("Votre gâteau de mariage commence par une conversation. Assoyez-vous avec le propriétaire dans l'une de nos boutiques, à Laval ou à Dollard-des-Ormeaux, ou au téléphone, pour une consultation gratuite de 30 à 60 minutes : design, saveurs, nombre d'invités, et une table sucrée si le cœur vous en dit.",
-      "Your wedding cake starts with a conversation. Sit down with the owner at one of our shops, in Laval or Dollard-des-Ormeaux, or by phone, for a free 30–60 minute consultation: design, flavours, guest count, and a sweet table if you'd like one.")}
-    facts={lang === "fr" ? ["Consultation gratuite", "4 semaines d'avance", "10 invités et plus"] : ["Free consultation", "4 weeks' notice", "10+ guests"]}>
+    intro={L("Votre gâteau de mariage commence par une conversation avec le propriétaire, dans l'une de nos boutiques ou au téléphone : une consultation gratuite pour le design, les saveurs, le nombre d'invités, et une table sucrée si le cœur vous en dit.",
+      "Your wedding cake starts with a conversation with the owner, at one of our shops or by phone: a free consultation on design, flavours, guest count, and a sweet table if you'd like one.")}
+    facts={lang === "fr" ? ["Consultation gratuite", "4 semaines d'avance", "10 invités et plus"] : ["Free consultation", "4 weeks' notice", "10+ guests"]}
+    photos={[
+      { k: "mariage/029", cap: L("orchidées", "orchids") },
+      { k: "mariage/002", cap: L("semi-nu", "semi-naked") },
+      { k: COVERS.wedding, cap: L("le grand jour", "the big day") },
+      { k: "mariage/043", cap: L("moderne", "modern") },
+      { k: "table-sucree/009", cap: L("table sucrée", "sweet table") },
+    ]}>
     <a class="btn" href={orderUrl(lang, "mariage")}>{L("Commander mon gâteau de mariage", "Order my wedding cake")} <img class="w" src={wheatCream} alt="" width="15" height="19"></a>
     <a class="btn outline" href="#portfolio">{L(`Voir ${photos.length} gâteaux`, `See ${photos.length} cakes`)}</a>
-  </PageHero>
+  </RichHero>
 
-  <section class="band paper">
+  <section class="band blush">
     <div class="wrap">
       <div class="sec-head"><span class="label">{L("Comment ça marche", "How it works")}</span><h2>{L("Quatre étapes,", "Four steps,")} <em>{L("un seul interlocuteur", "one person to talk to")}</em></h2></div>
-      <div class="steps3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">{steps.map(([a, b]) => <div class="step3 rv"><h3>{a}</h3><p>{b}</p></div>)}</div>
+      <ol class="journey-x">{steps.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol>
     </div>
   </section>
 
   <Gallery id="portfolio" photos={photos} lang={lang} filters={filters} heading={lang === "fr" ? ["Nos gâteaux", "de mariage"] : ["Our", "wedding cakes"]}
     intro={L("De vrais gâteaux faits dans notre cuisine. Touchez une photo pour l'agrandir.", "Real cakes from our kitchen. Tap a photo to enlarge it.")} custom />
 
-  <section class="band white">
+  <section class="band burg scal-top">
     <div class="wrap split">
       <div>
         <div class="sec-head"><span class="label">{L("Les détails", "The details")}</span><h2>{L("Ce qu'on décide", "What we decide")} <em>{L("ensemble", "together")}</em></h2></div>
@@ -93,20 +98,20 @@ const schema = [
           <li><b>{L("La livraison", "Delivery")}</b><span>{L("Livré et monté à votre salle. Frais selon la distance.", "Delivered and set up at your venue. Fee by distance.")}</span></li>
         </ul>
       </div>
-      <figure class="rv"><Photo k="mariage/028" lang={lang} sizes="(max-width: 860px) 100vw, 50vw" /></figure>
+      <figure class="pola" style="--r:3deg;max-width:440px;justify-self:center"><Photo k="mariage/028" lang={lang} sizes="(max-width: 860px) 90vw, 440px" /><figcaption>{L("perles et roses poudrées", "pearls and powder-pink roses")}</figcaption></figure>
     </div>
   </section>
 
   <Reviews lang={lang} tag="wedding" n={3} />
 
-  <section class="band">
+  <section class="band paper">
     <div class="wrap">
       <div class="sec-head"><span class="label">{L("Questions fréquentes", "Questions")}</span><h2>{L("Avant de", "Before you")} <em>{L("réserver", "book")}</em></h2></div>
       <Faq items={faq} />
     </div>
   </section>
 
-  <Cta lang={lang} kind="wedding" />
+  <Cta lang={lang} kind="wedding" rich />
   <LocalBlock lang={lang} band="paper" />
   <Related lang={lang} items={[
     { k: "sweet", photo: "table-sucree/009", line: { fr: "Minis, tours et croquembouche", en: "Minis, towers and croquembouche" } },

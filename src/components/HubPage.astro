@@ -1,6 +1,7 @@
 ---
 import { getImage } from "astro:assets";
 import Photo from "./Photo.astro";
+import RichHero from "./RichHero.astro";
 import Base from "../layouts/Base.astro";
 import Faq from "./Faq.astro";
 import { HUB, OCCASIONS } from "../data/occasions";
@@ -28,30 +29,20 @@ const schema = [
 ];
 ---
 <Base lang={lang} route="custom" title={h.title} description={h.meta} ogImage={og.src} crumbs={[{ name: lang === "fr" ? "Gâteaux de célébration" : "Celebration cakes" }]} schema={schema}>
-  <section class="ohero">
-    <div class="wrap">
-      <div>
-        <span class="label">{h.eyebrow}</span>
-        <h1>{h.h1} <em>{h.h1em}</em></h1>
-        <p class="lead">{h.intro}</p>
-        <div class="facts"><span>{lang === "fr" ? "7 jours d'avance" : "7 days' notice"}</span><span>{lang === "fr" ? "Dès 15 portions" : "From 15 servings"}</span></div>
-        <div class="ctas">
-          <a class="btn" href={orderUrl(lang, "celebration")}>{t.orderLong} <img class="w" src={wheatCream} alt="" width="15" height="19"></a>
-          <a class="btn outline" href="#occasions">{lang === "fr" ? "Voir des idées" : "See ideas"}</a>
-        </div>
-        <a class="proof" href={SITE.reviewsUrl} rel="noopener">
-          <span class="badge"><span><b>{lang === "fr" ? SITE.rating : SITE.ratingEn}</b><small>★★★★★</small></span></span>
-          <p><strong>{t.reviewsLine(lang === "fr" ? "1 714" : "1,714")}.</strong> {lang === "fr" ? "Des clients fidèles depuis plus de 10 ans." : "Customers who've been coming for 10+ years."}</p>
-        </a>
-      </div>
-      <figure>
-        <Photo k={heroP.key} lang={lang} sizes="(max-width: 860px) 100vw, 45vw" eager />
-        <figcaption>{heroP[lang]}</figcaption>
-      </figure>
-    </div>
-  </section>
+  <RichHero lang={lang} next="blush" eyebrow={h.eyebrow} h1={h.h1} h1em={h.h1em} intro={h.intro}
+    facts={lang === "fr" ? ["7 jours d'avance", "Dès 15 portions", "4 finitions, 26 saveurs"] : ["7 days' notice", "From 15 servings", "4 finishes, 26 flavours"]}
+    photos={[
+      { k: "anniversaire-enfant/018", cap: lang === "fr" ? "enfant" : "kids" },
+      { k: "anniversaire-adulte/034", cap: lang === "fr" ? "anniversaire" : "birthday" },
+      { k: heroP.key, cap: lang === "fr" ? "sur mesure" : "made to order" },
+      { k: "bapteme/018", cap: lang === "fr" ? "baptême" : "baptism" },
+      { k: "baby-shower/016", cap: "baby shower" },
+    ]}>
+    <a class="btn" href={orderUrl(lang, "celebration")}>{t.orderLong} <img class="w" src={wheatCream} alt="" width="15" height="19"></a>
+    <a class="btn outline" href="#occasions">{lang === "fr" ? "Voir des idées" : "See ideas"}</a>
+  </RichHero>
 
-  <section class="band paper" id="occasions">
+  <section class="band blush" id="occasions">
     <div class="wrap">
       <div class="sec-head"><span class="label">{lang === "fr" ? "Portfolio par occasion" : "Portfolio by occasion"}</span><h2>{h.occTitle}</h2><p>{lang === "fr" ? "Chaque gâteau est fait sur mesure. Ces pages montrent ce qu'on a créé pour d'autres familles : votre gâteau sera le vôtre, inspiré d'ici, de Pinterest, d'Instagram ou de votre imagination." : "Every cake is made to order. These pages show what we've created for other families: yours will be your own, inspired by these, by Pinterest, Instagram or your imagination."}</p></div>
       <div class="occ-grid">
@@ -76,7 +67,7 @@ const schema = [
   <section class="band">
     <div class="wrap">
       <div class="sec-head"><span class="label">{lang === "fr" ? "Comment ça marche" : "How it works"}</span><h2>{h.stepsTitle}</h2></div>
-      <div class="steps3">{h.steps.map(([a, b]) => <div class="step3 rv"><h3>{a}</h3><p>{b}</p></div>)}</div>
+      <ol class="journey-x">{h.steps.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol>
     </div>
   </section>
 
@@ -93,11 +84,11 @@ const schema = [
     </div>
   </section>
 
-  <section class="band paper" aria-label={lang === "fr" ? "Quelques gâteaux" : "A few cakes"}>
+  <section class="band burg scal-top from-white" aria-label={lang === "fr" ? "Quelques gâteaux" : "A few cakes"}>
     <div class="wrap">
-      <div class="wheat-div" style="margin-bottom:36px"><img src={wheat} alt="" width="22" height="28"></div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
-        {strip.map((p) => <Photo k={p.key} lang={lang} sizes="(max-width: 640px) 50vw, 16vw" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px" />)}
+      <div class="sec-head"><span class="label">{lang === "fr" ? "Pour vous inspirer" : "For inspiration"}</span><h2>{lang === "fr" ? <>Des gâteaux faits <em>pour d'autres familles</em></> : <>Cakes we made <em>for other families</em></>}</h2></div>
+      <div class="pola-row">
+        {strip.map((p, i) => <figure class="pola" style={`--r:${[-3, 2, -1.5, 3, -2, 1.5][i]}deg`}><Photo k={p.key} lang={lang} sizes="(max-width: 640px) 60vw, 16vw" widths={[480]} /></figure>)}
       </div>
     </div>
   </section>
@@ -109,7 +100,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="cta-band">
+  <section class="cta-band rich scal-top">
     <div class="wrap">
       <div><h2>{lang === "fr" ? <>On fête <em>quoi?</em></> : <>What are we <em>celebrating?</em></>}</h2>
         <p>{lang === "fr" ? "Notre assistant prend votre commande en clavardage ou par texto. Pour un mariage, choisissez « Gâteau de mariage » : le propriétaire vous rappelle pour une consultation gratuite." : "Our assistant takes your order by chat or text. For a wedding, choose \"Wedding cake\": the owner calls you back for a free consultation."}</p></div>

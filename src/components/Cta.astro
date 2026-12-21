@@ -1,7 +1,7 @@
 ---
 import { SITE, ROUTES, T, type Lang, orderUrl } from "../data/site";
-interface Props { lang: Lang; kind: "custom" | "wedding" | "visit"; title?: [string, string]; text?: string }
-const { lang, kind, title, text } = Astro.props;
+interface Props { lang: Lang; kind: "custom" | "wedding" | "visit"; title?: [string, string]; text?: string; rich?: boolean; from?: "cream" | "paper" | "blush" | "white" }
+const { lang, kind, title, text, rich = false, from = "paper" } = Astro.props;
 const t = T[lang];
 const D = {
   custom: { fr: [["Votre gâteau,", "en quelques messages"], "Notre assistant vous guide : l'occasion, la date, les portions, la saveur. L'équipe vous rappelle dans 1 à 2 jours ouvrables."], en: [["Your cake,", "in a few messages"], "Our assistant guides you: occasion, date, servings, flavour. The team calls you back within 1–2 business days."] },
@@ -10,7 +10,7 @@ const D = {
 }[kind][lang] as [[string, string], string];
 const [h, p] = [title ?? D[0], text ?? D[1]];
 ---
-<section class="cta-band">
+<section class={rich ? `cta-band rich scal-top from-${from}` : "cta-band"}>
   <div class="wrap">
     <div><h2>{h[0]} <em>{h[1]}</em></h2><p>{p}</p></div>
     <div class="btns">
