@@ -3,7 +3,9 @@ import "../styles/global.css";
 import "../styles/motion.css";
 import "../styles/delight.css";
 import "../styles/rich.css";
-import { SITE, SHOPS, SHOP_LIST, ROUTES, T, PAGES, shopStreet, type Lang, type Shop, orderUrl } from "../data/site";
+import { SITE, SHOPS, SHOP_LIST, ROUTES, T, PAGES, shopStreet, type Lang, type Shop, orderUrl, COVERS } from "../data/site";
+import { getImage } from "astro:assets";
+import { photo as photoOf } from "../lib/photos";
 import wordmark from "../assets/brand/ambrosia-wordmark.svg?url";
 import wordmarkWhite from "../assets/brand/ambrosia-wordmark-white.svg?url";
 import sealWhite from "../assets/brand/ambrosia-seal-white.svg?url";
@@ -50,7 +52,7 @@ const shopLd = (s: Shop) => ({
   paymentAccepted: "Cash, Debit", currenciesAccepted: "CAD", servesCuisine: ["Greek", "European"], knowsLanguage: ["fr", "en", "el"],
   address: { "@type": "PostalAddress", streetAddress: s.streetEn.replace(" Blvd.", " Boulevard"), addressLocality: s.city, addressRegion: "QC", postalCode: s.postal, addressCountry: "CA" },
   ...(s.geo ? { geo: { "@type": "GeoCoordinates", ...s.geo } } : {}),
-  hasMap: s.maps,
+  hasMap: s.maps, hasMenu: new URL(ROUTES.instore.fr, SITE.url).href,
   ...(s.hoursSpec ? { openingHoursSpecification: s.hoursSpec.map((o) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: o.days, opens: o.opens, closes: o.closes })) } : {}),
   areaServed: s.areaServed.map((name) => ({ "@type": "City", name })),
   sameAs: s.key === "laval" ? [SITE.instagram, SITE.maps] : [s.maps],
@@ -68,7 +70,7 @@ const breadcrumb = crumbs.length ? {
 const parentCrumb = [...crumbs].slice(0, -1).reverse().find((c) => c.route);
 const up = parentCrumb ? { name: parentCrumb.name, href: link(parentCrumb.route!) } : { name: t.home, href: link("home") };
 const ld = [org, ...pageShops.map(shopLd), ...(breadcrumb ? [breadcrumb] : []), ...schema];
-const GROUP: Record<string, string[]> = { custom: ["birthday","kids","baptism","babyshower","graduation","engagement","catalogue"], wedding: ["sweet"], pastries: ["cheesecake","menu","instore"], visit: ["delivery","faq","laval","ddo"] };
+const GROUP: Record<string, string[]> = { custom: ["birthday","kids","baptism","babyshower","graduation","engagement","catalogue"], wedding: ["sweet"], instore: ["pastries","signature"], visit: ["delivery","faq","laval","ddo"] };
 // Quick-action bar (phones) and header CTA: online orders are custom and wedding cakes only, so the CTA says "sur mesure";
 // everything else (all pastries and signature cakes, cheesecake and seasonal included) is in store, behind "En boutique" (instore page). Wedding pages pre-select
 // the wedding cake on the order page; everything else pre-selects celebration. The order page itself opens the chat.
@@ -76,10 +78,58 @@ const sectionOf = (head: string) => route === head || (GROUP[head] ?? []).includ
 const orderHref = orderUrl(lang, sectionOf("wedding") ? "mariage" : "celebration");
 const barMode = route === "order" ? "start" : "order";
 const isActive = (k: string) => route === k || (GROUP[k] ?? []).includes(route);
+// Desktop dropdowns ("mega menus"): the same groups as the phone menu. Each page has a one-line hint, groups have
+// short labels, and every panel ends in a photo card with the next step (research: grouped, illustrated menus
+// help people choose; a 250 ms hover delay stops panels flickering open as the mouse passes by).
+type MenuGroup = { label?: [string, string]; pages: string[] };
+type MenuDef = { groups: MenuGroup[]; cols?: number; feature: { photo?: string; title: [string, string]; text: [string, string]; cta: { href: string; label: string } } };
+const MENU: Record<string, MenuDef> = {
+  wedding: { groups: [{ pages: ["wedding", "sweet", "order"] }],
+    feature: { photo: "mariage/023", title: ["Une consultation gratuite", "A free consultation"], text: ["Avec le propriétaire, au moins 4 semaines avant.", "With the owner, at least 4 weeks ahead."],
+      cta: { href: orderUrl(lang, "mariage"), label: lang === "fr" ? "Commander mon gâteau de mariage" : "Order my wedding cake" } } },
+  custom: { groups: [{ label: ["Par occasion", "By occasion"], pages: ["custom", "birthday", "kids", "baptism", "babyshower", "graduation", "engagement"] }, { label: ["Plus rapide", "Need it sooner?"], pages: ["catalogue"] }], cols: 2,
+    feature: { photo: COVERS.custom, title: ["Votre idée, notre gâteau", "Your idea, our cake"], text: ["7 jours d'avance, en clavardage ou par texto.", "7 days ahead, by chat or text."],
+      cta: { href: orderUrl(lang, "celebration"), label: lang === "fr" ? "Commander mon gâteau" : "Order my cake" } } },
+  instore: { groups: [{ pages: ["instore", "pastries", "signature"] }],
+    feature: { photo: "patisseries-grecques/016", title: ["Chaque jour au comptoir", "Every day at the counter"], text: ["Sans commande, à Laval et à DDO.", "No ordering, in Laval and DDO."],
+      cta: { href: link("visit"), label: lang === "fr" ? "Trouver une boutique" : "Find a shop" } } },
+  visit: { groups: [{ label: ["Nos boutiques", "Our shops"], pages: ["visit", "laval", "ddo"] }, { label: ["Bon à savoir", "Good to know"], pages: ["delivery", "faq", "story"] }], cols: 2,
+    feature: { title: ["Ouvert 7 jours sur 7", "Open 7 days a week"], text: ["Lun.–sam. 8 h–20 h · dim. 8 h–19 h", "Mon–Sat 8 a.m.–8 p.m. · Sun 8 a.m.–7 p.m."],
+      cta: { href: `tel:${SITE.phoneIntl}`, label: `${lang === "fr" ? "Appeler" : "Call"} ${SITE.phone}` } } },
+};
+const HINT: Record<string, [string, string]> = {
+  wedding: ["Consultation gratuite, livrés et montés", "Free consultation, delivered and set up"],
+  sweet: ["Minis, tours et croquembouches", "Minis, towers and croquembouches"],
+  order: ["Comment commander, en clavardage ou par texto", "How ordering works, by chat or text"],
+  custom: ["Tous nos gâteaux sur mesure", "All our custom cakes"],
+  birthday: ["18, 30, 50, 90 : tous les âges", "18, 30, 50, 90: every age"],
+  kids: ["Personnages, héros, premiers anniversaires", "Characters, heroes, first birthdays"],
+  baptism: ["Pour les grandes journées", "For the big days"],
+  babyshower: ["Fille ou garçon? Lettres d'or et fleurs", "Boy or girl? Gold letters and flowers"],
+  graduation: ["Mortiers, diplômes et l'année", "Caps, diplomas and the class year"],
+  engagement: ["Fiançailles et anniversaires de mariage", "Engagements and anniversaries"],
+  catalogue: ["Déjà dessinés, prêts plus vite, en boutique", "Ready-designed, ready sooner, in store"],
+  instore: ["Le menu du comptoir, dans nos deux boutiques", "The counter menu, at both shops"],
+  pastries: ["Baklava, éclairs, cannolis et plus", "Baklava, éclairs, cannoli and more"],
+  signature: ["Gâteau au fromage, mousse, chocolat et plus", "Cheesecake, mousse, chocolate and more"],
+  visit: ["Adresses, heures et stationnement", "Addresses, hours and parking"],
+  laval: ["Chomedey, depuis 1995", "Chomedey, since 1995"],
+  ddo: ["Ouest-de-l'Île, depuis 2026", "West Island, since 2026"],
+  delivery: ["Laval, Montréal et environs", "Laval, Montréal and nearby"],
+  faq: ["Commandes, délais, allergies", "Orders, lead times, allergies"],
+  story: ["Une famille, depuis 1995", "One family, since 1995"],
+};
+const tr = (pair?: [string, string]) => (pair ? pair[lang === "fr" ? 0 : 1] : "");
+const hint = (k: string) => tr(HINT[k]);
+const menuImg: Record<string, Awaited<ReturnType<typeof getImage>> | undefined> = {};
+for (const [k, m] of Object.entries(MENU)) {
+  const ph = m.feature.photo ? photoOf(m.feature.photo) : undefined;
+  if (ph) menuImg[k] = await getImage({ src: ph.img, width: 480, format: "webp", quality: 72 });
+}
 const DRAWER: [string, string[]][] = [
   ["wedding", ["wedding","sweet","order"]],
   ["custom", ["custom","birthday","kids","baptism","babyshower","graduation","engagement","catalogue"]],
-  ["instore", ["instore","pastries","cheesecake","menu"]],
+  ["instore", ["instore","pastries","signature"]],
   ["story", ["gallery","reviews","story","delivery","visit","laval","ddo","faq"]],
 ];
 ---
@@ -121,7 +171,31 @@ const DRAWER: [string, string[]][] = [
     <div class="wrap">
       <a class="brand" href={link("home")} aria-label={`${SITE.name}, ${t.home}`}><img class="wm-dark" src={wordmark} alt="Ambrosia" width="160" height="26">{route === "home" && <img class="wm-light" src={wordmarkWhite} alt="" aria-hidden="true" width="160" height="26">}</a>
       <nav class="nav" aria-label={lang === "fr" ? "Principal" : "Main"}>
-        {t.nav.map(([k, label]) => <a href={link(k)} aria-current={isActive(k) ? "page" : undefined}>{label}</a>)}
+        <ul class="nav-list">
+          {t.nav.map(([k, label]) => MENU[k]
+            ? <li class="nav-item" data-menu>
+                <button type="button" class="nav-top" aria-expanded="false" aria-controls={`menu-${k}`} data-active={isActive(k) ? "true" : undefined}>{label}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+                <div class={`nav-panel cols-${MENU[k].cols ?? 1}`} id={`menu-${k}`} hidden>
+                  <div class="nav-card">
+                    <div class="nav-groups">
+                      {MENU[k].groups.map((g) => (
+                        <div class="nav-group">
+                          {g.label && <p class="nav-glabel">{tr(g.label)}</p>}
+                          <ul>{g.pages.map((pk) => <li><a href={link(pk)} aria-current={route === pk ? "page" : undefined}><b>{PAGES[pk][lang]}</b><span>{hint(pk)}</span></a></li>)}</ul>
+                        </div>
+                      ))}
+                    </div>
+                    <a class={`nav-feature${menuImg[k] ? "" : " no-photo"}`} href={MENU[k].feature.cta.href}>
+                      {menuImg[k]
+                        ? <img src={menuImg[k]!.src} alt="" width={menuImg[k]!.attributes.width} height={menuImg[k]!.attributes.height} loading="lazy" decoding="async">
+                        : <img class="seal" src={sealWhite} alt="" width="56" height="50">}
+                      <span class="nf-text"><b>{tr(MENU[k].feature.title)}</b><span>{tr(MENU[k].feature.text)}</span><span class="nf-cta">{MENU[k].feature.cta.label}{"\u00a0"}<span aria-hidden="true">→</span></span></span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+            : <li class="nav-item"><a class="nav-top" href={link(k)} aria-current={isActive(k) ? "page" : undefined}>{label}</a></li>)}
+        </ul>
       </nav>
       <span class="langs">
         <a href={r.fr} hreflang="fr" lang="fr" aria-current={lang === "fr" ? "true" : undefined}>FR</a>
@@ -142,7 +216,7 @@ const DRAWER: [string, string[]][] = [
   <main id="main">
     {crumbs.length > 0 && (
       <nav class="crumbs wrap" aria-label={lang === "fr" ? "Fil d'Ariane" : "Breadcrumb"}>
-        <a class="uplink" href={up.href}><span aria-hidden="true">←</span> {up.name}</a>
+        <a class="uplink" href={up.href} data-back={lang === "fr" ? "Retour" : "Back"}><span aria-hidden="true">←</span> <span class="uplabel">{up.name}</span></a>
         <ol>
           <li><a href={link("home")}>{t.home}</a></li>
           {crumbs.map((c) => <li>{c.route ? <a href={link(c.route)}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
@@ -164,7 +238,7 @@ const DRAWER: [string, string[]][] = [
         {["wedding","sweet","custom","birthday","kids","baptism","babyshower","graduation","engagement","catalogue"].map((k) => <li><a href={link(k)}>{PAGES[k][lang]}</a></li>)}
       </ul></div>
       <div><span class="label">{lang === "fr" ? "La pâtisserie" : "The bakery"}</span><ul>
-        {["instore","pastries","cheesecake","menu","gallery","reviews","story","delivery","faq"].map((k) => <li><a href={link(k)}>{PAGES[k][lang]}</a></li>)}
+        {["instore","pastries","signature","gallery","reviews","story","delivery","faq"].map((k) => <li><a href={link(k)}>{PAGES[k][lang]}</a></li>)}
       </ul></div>
       <div><span class="label">{t.footerVisit}</span><ul>
         {SHOP_LIST.map((s) => <li><a href={link(s.route)}><b>{s.label[lang]}</b></a><br><span style="color:#C9B2A8">{shopStreet(s, lang)}, {s.city}{s.phone && <><br>{s.phone}</>}</span><br><a href={s.maps} rel="noopener">{t.directions}</a></li>)}
@@ -229,6 +303,62 @@ const DRAWER: [string, string[]][] = [
       const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("io-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
       document.querySelectorAll(".reveal, .way .ph, .occ-grid .occ, .sec-head h2, .rv, .cta-band h2, .faq details, .wc-band .wc-q, .wc-hero-ph").forEach((el) => io.observe(el));
     }
+    // Phones: the "←" link above the title goes back to the page you came from (if it was on this site),
+    // otherwise up one level in the site (the breadcrumb parent).
+    const upl = document.querySelector<HTMLAnchorElement>(".crumbs .uplink");
+    try {
+      const ref = document.referrer ? new URL(document.referrer) : null;
+      if (upl && ref && ref.origin === location.origin && ref.pathname !== location.pathname && ref.pathname !== new URL(upl.href).pathname) {
+        upl.href = ref.pathname + ref.search;
+        const lab = upl.querySelector(".uplabel"); if (lab) lab.textContent = upl.dataset.back ?? "Back";
+      }
+    } catch {}
+    // Desktop dropdowns. Click or Enter/Space toggles; with a mouse, hovering opens after 250 ms (instantly when
+    // another panel is already open) and leaving closes after 300 ms. Esc, a click outside, or tabbing away closes.
+    // Keyboard focus alone never opens a panel.
+    const menus = [...document.querySelectorAll<HTMLElement>("[data-menu]")];
+    const fit = (p: HTMLElement) => { // keep a panel inside the window at any width
+      p.style.removeProperty("--nudge");
+      const r = p.firstElementChild!.getBoundingClientRect();
+      const over = r.right - (innerWidth - 16), under = 16 - r.left;
+      if (over > 0) p.style.setProperty("--nudge", `${-over}px`); else if (under > 0) p.style.setProperty("--nudge", `${under}px`);
+    };
+    const setOpen = (it: HTMLElement, open: boolean) => {
+      const b = it.querySelector<HTMLButtonElement>(".nav-top")!, p = it.querySelector<HTMLElement>(".nav-panel")!;
+      b.setAttribute("aria-expanded", String(open)); p.hidden = !open; it.classList.toggle("open", open);
+      if (open) fit(p); else delete it.dataset.preview;
+    };
+    const anyOpen = () => menus.some((m) => m.classList.contains("open"));
+    const closeOthers = (keep?: HTMLElement) => menus.forEach((m) => m !== keep && m.classList.contains("open") && setOpen(m, false));
+    const canHover = matchMedia("(hover: hover)").matches;
+    menus.forEach((it) => {
+      const b = it.querySelector<HTMLButtonElement>(".nav-top")!;
+      let openT = 0, closeT = 0;
+      b.addEventListener("click", (e) => {
+        clearTimeout(openT);
+        if (it.dataset.preview) { delete it.dataset.preview; e.preventDefault(); return; } // hover-previewed: a click pins it open
+        const open = b.getAttribute("aria-expanded") !== "true";
+        closeOthers(it); setOpen(it, open);
+      });
+      if (canHover) {
+        it.addEventListener("pointerenter", (e) => {
+          if (e.pointerType === "touch") return;
+          clearTimeout(closeT);
+          if (it.classList.contains("open")) return;
+          const go = () => { closeOthers(it); setOpen(it, true); it.dataset.preview = "1"; };
+          if (anyOpen()) go(); else openT = window.setTimeout(go, 250);
+        });
+        it.addEventListener("pointerleave", (e) => {
+          if (e.pointerType === "touch") return;
+          clearTimeout(openT);
+          closeT = window.setTimeout(() => setOpen(it, false), 300);
+        });
+      }
+      it.addEventListener("focusout", (e) => { const to = e.relatedTarget as Node | null; if (to && !it.contains(to)) setOpen(it, false); });
+      it.addEventListener("keydown", (e) => { if (e.key === "Escape" && it.classList.contains("open")) { setOpen(it, false); b.focus(); } });
+    });
+    document.addEventListener("click", (e) => { if (!(e.target as HTMLElement).closest("[data-menu]")) closeOthers(); });
+    addEventListener("resize", () => menus.forEach((m) => m.classList.contains("open") && fit(m.querySelector<HTMLElement>(".nav-panel")!)));
     // Menu drawer
     const btn = document.querySelector<HTMLButtonElement>(".menu-btn");
     const drawer = document.getElementById("drawer");

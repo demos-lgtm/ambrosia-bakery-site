@@ -7,13 +7,13 @@ import Faq from "./Faq.astro";
 import Cta from "./Cta.astro";
 import Related from "./Related.astro";
 import LocalBlock from "./LocalBlock.astro";
-import { ALL } from "../lib/photos";
+import { ALL, NOT_SWEET_TABLE } from "../lib/photos";
 import { SITE, ROUTES, type Lang, orderUrl, AREAS } from "../data/site";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const L = (fr: string, en: string) => (lang === "fr" ? fr : en);
 const cover = "table-sucree/009";
-const photos = ALL.filter((p) => p.key.startsWith("table-sucree/") || p.key === "mariage/042" || p.key === "mariage/044").sort((a, b) => (a.key === cover ? -1 : b.key === cover ? 1 : a.key.localeCompare(b.key)));
+const photos = ALL.filter((p) => (p.key.startsWith("table-sucree/") && !NOT_SWEET_TABLE.has(p.key)) || p.key === "mariage/042" || p.key === "mariage/044").sort((a, b) => (a.key === cover ? -1 : b.key === cover ? 1 : a.key.localeCompare(b.key)));
 const minis = lang === "fr" ? [
   ["Mini gâteau au fromage aux fraises", "Le favori de nos clients, en bouchée."], ["Mini kok", "Le petit chou grec à la crème et au chocolat."], ["Mini tartelettes", "Fruits, crème, chocolat."],
   ["Mini éclairs", "Classiques, glaçage brillant."], ["Mini choux à la crème", "Légers, à croquer en une bouchée."], ["Mini mousses", "Chocolat, fruits, en verrine ou en cœur."],
@@ -51,7 +51,7 @@ const schema = [
   description={L("Tables sucrées de mariage à Laval et Dollard-des-Ormeaux : mini cheesecakes, éclairs, cannolis, bougatsa, tours de macarons et de beignes, croquembouche.",
     "Wedding sweet tables in Laval and Dollard-des-Ormeaux: mini cheesecakes, éclairs, cannoli, bougatsa, macaron and donut towers, croquembouche.")}
   crumbs={[{ name: L("Gâteaux de mariage", "Wedding cakes"), route: "wedding" }, { name: L("Tables sucrées", "Sweet tables") }]} schema={schema}>
-  <RichHero lang={lang} next="blush" photos={[{ k: "table-sucree/005", cap: "macarons" }, { k: "table-sucree/010", cap: L("mini tartelettes", "mini tarts") }, { k: cover, cap: "croquembouche" }, { k: "table-sucree/004", cap: L("beignes", "donuts") }, { k: "table-sucree/031", cap: L("minis", "minis") }]} photo={cover} eyebrow={L("Tables sucrées · mariages et grandes fêtes", "Sweet tables · weddings and big parties")}
+  <RichHero lang={lang} next="blush" photos={[{ k: "table-sucree/016", cap: L("table citron", "lemon table") }, { k: "table-sucree/003", cap: "macarons" }, { k: cover, cap: "croquembouche" }, { k: "table-sucree/004", cap: L("beignes", "donuts") }, { k: "table-sucree/031", cap: L("minis", "minis") }]} photo={cover} eyebrow={L("Tables sucrées · mariages et grandes fêtes", "Sweet tables · weddings and big parties")}
     h1={L("Tables sucrées de mariage", "Wedding sweet tables")} h1em={L("à Laval et Dollard-des-Ormeaux", "in Laval and Dollard-des-Ormeaux")}
     intro={L("Une table sucrée, c'est le dessert de toute la soirée, à côté du gâteau : des minis grecques et européennes, une tour de macarons, un croquembouche. On la compose avec vous, à vos couleurs.",
       "A sweet table is the dessert for the whole evening, next to the cake: Greek and European minis, a macaron tower, a croquembouche. We put it together with you, in your colours.")}

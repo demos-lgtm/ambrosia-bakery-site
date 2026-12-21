@@ -18,7 +18,7 @@ const t = T[lang];
 const L = (fr: string, en: string) => (lang === "fr" ? fr : en);
 const PREVIEW = process.env.PREVIEW === "1";
 
-const WALL = ["mariage/023", "anniversaire-adulte/028", "bapteme/018", "mariage/013", "anniversaire-adulte/034", "baby-shower/016", "table-sucree/009",
+const WALL = ["mariage/023", "anniversaire-adulte/028", "bapteme/015", "mariage/013", "anniversaire-adulte/034", "baby-shower/016", "table-sucree/009",
   "fiancailles-anniversaire/005", "mariage/038", "anniversaire-adulte/041", "anniversaire-enfant/006", "finissants/007", "mariage/029", "anniversaire-adulte/012", "table-sucree/022"];
 const wall = await Promise.all(WALL.map(async (k) => ({ k, img: await getImage({ src: photo(k).img, width: PREVIEW ? 900 : 420, format: "webp", quality: 70 }) })));
 const cols = [0, 1, 2].map((c) => wall.filter((_, i) => i % 3 === c));
@@ -41,12 +41,12 @@ const occLines: Record<string, { fr: [string, string]; en: [string, string] }> =
 const wedSteps = lang === "fr" ? [
   ["I · Consultation", "On s'assoit", "ensemble", "30 à 60 minutes avec le propriétaire, à la pâtisserie ou au téléphone. C'est gratuit et sans engagement. Apportez vos photos, votre palette, vos idées folles.", "mariage/013"],
   ["II · Design", "Fondant, crème au beurre", "ou nu", "Les étages, les fleurs, les détails dorés. Le fondant et la crème au beurre offrent les mêmes possibilités; la crème au beurre coûte un peu moins cher.", "mariage/038"],
-  ["III · Saveurs", "Pistache, Serano", "ou tiramisu?", "Vingt-six saveurs maison, de la vanille aux classiques grecs. Ajoutez une table sucrée : mini cheesecakes, éclairs, bougatsa, croquembouche.", "mariage/023"],
+  ["III · Saveurs", "Pistache, Serano", "ou tiramisu?", "Nos saveurs maison, de la vanille aux classiques grecs. Ajoutez une table sucrée : mini cheesecakes, éclairs, bougatsa, croquembouche.", "mariage/023"],
   ["IV · Le grand jour", "Livré, monté,", "parfait", "On livre à votre salle à Laval, à Montréal et dans les environs. Les frais dépendent de la distance.", "mariage/007"],
 ] : [
   ["I · Consultation", "We sit down", "together", "30 to 60 minutes with the owner, at the bakery or by phone. Free, no obligation. Bring your photos, your palette, your wildest ideas.", "mariage/013"],
   ["II · Design", "Fondant, buttercream", "or naked", "Tiers, flowers, gold details. Fondant and buttercream offer the same design possibilities; buttercream costs a little less.", "mariage/038"],
-  ["III · Flavours", "Pistachio, Serano", "or tiramisu?", "Twenty-six house flavours, from vanilla to Greek classics. Add a sweet table: mini cheesecakes, éclairs, bougatsa, croquembouche.", "mariage/023"],
+  ["III · Flavours", "Pistachio, Serano", "or tiramisu?", "Our house flavours, from vanilla to Greek classics. Add a sweet table: mini cheesecakes, éclairs, bougatsa, croquembouche.", "mariage/023"],
   ["IV · The big day", "Delivered, set up,", "perfect", "We deliver to your venue in Laval, Montréal and nearby. Fees depend on distance.", "mariage/007"],
 ];
 const wedImgs = PREVIEW ? null : null;
@@ -64,7 +64,7 @@ const IG: { f: string; reel: boolean; href: string }[] = [
   { f: "ig-09", reel: true,  href: "https://www.instagram.com/ambrosiabakeryinc/reel/DeHVkGbxJcr/" },
   { f: "ig-10", reel: false, href: "https://www.instagram.com/ambrosiabakeryinc/p/Dd30ns8pcHl/" },
 ];
-const pastries = ["Baklava", "Galaktoboureko", "Bougatsa", "Kataïfi", "Karidopita", "Loukoumades", "Spanakopita", "Tiropita", "Tsoureki", lang === "fr" ? "Gâteau au fromage" : "Cheesecake", "Croissants", lang === "fr" ? "Pain frais" : "Fresh bread"];
+const pastries = ["Baklava", "Galaktoboureko", "Bougatsa", "Kataïfi", "Karidopita", "Loukoumades", "Spanakopita", "Tsoureki", lang === "fr" ? "Éclairs" : "Éclairs", "Cannolis", "Macarons", lang === "fr" ? "Gâteau au fromage" : "Cheesecake", "Croissants", lang === "fr" ? "Pain frais" : "Fresh bread"];
 
 const schema = [{ "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, alternateName: SITE.altName, url: `${SITE.url}/`, inLanguage: ["fr-CA", "en-CA"] }];
 const title = L("Gâteaux et pâtisserie grecque, Laval et Dollard-des-Ormeaux | Ambrosia", "Custom Cakes & Greek Bakery, Laval and Dollard-des-Ormeaux | Ambrosia");
@@ -168,7 +168,7 @@ const desc = L("Pâtisserie grecque familiale depuis 1995, avec deux boutiques :
           <div class="ph"><Photo k={COVERS.custom} lang={lang} sizes="(max-width: 900px) 100vw, 33vw" widths={[480, 800]} /></div>
           <div class="body"><span class="label">{L("Gâteaux de célébration sur mesure", "Custom celebration cakes")}</span><h3>{L("Votre idée, notre gâteau", "Your idea, our cake")}</h3>
             <p>{L("Anniversaire, baptême, finissants, baby shower. Notre assistant vous guide, en clavardage ou par texto.", "Birthday, baptism, graduation, baby shower. Our assistant guides you, by chat or text.")}</p>
-            <dl><dt>{L("Délai", "Notice")}</dt><dd>{L("7 jours et plus", "7+ days")}</dd><dt>{L("Choix", "Choice")}</dt><dd>{L("4 finitions, 26 saveurs", "4 finishes, 26 flavours")}</dd></dl>
+            <dl><dt>{L("Délai", "Notice")}</dt><dd>{L("7 jours et plus", "7+ days")}</dd><dt>{L("Choix", "Choice")}</dt><dd>{L("4 finitions, plein de saveurs", "4 finishes, lots of flavours")}</dd></dl>
             <div class="way-ctas"><a class="btn" href={orderUrl(lang, "celebration")}>{t.orderLong}</a>
               <a class="btn outline" href={ROUTES.custom[lang]}>{L("Voir les gâteaux de célébration", "See celebration cakes")}</a></div></div>
         </article>
@@ -186,7 +186,7 @@ const desc = L("Pâtisserie grecque familiale depuis 1995, avec deux boutiques :
           <div class="body"><span class="label">{L("Gâteaux signature · en boutique", "Signature cakes · in store")}</span><h3>{L("Prêts aujourd'hui", "Ready today")}</h3>
             <p>{L("Gâteau au fromage, gâteaux mousse, au chocolat, à la vanille, gâteaux de saison et bien d'autres : choisissez-en un dans la vitrine et repartez avec.", "Cheesecake, mousse, chocolate and vanilla cakes, seasonal cakes and many more: pick one from the display case and take it home.")}</p>
             <dl><dt>{L("Délai", "Notice")}</dt><dd>{L("Aucun, sans commande", "None, no ordering")}</dd><dt>{L("Où", "Where")}</dt><dd>{L("Laval et DDO", "Laval and DDO")}</dd></dl>
-            <div class="way-ctas"><a class="btn outline" href={`${ROUTES.instore[lang]}#signature`}>{L("Voir les gâteaux signature", "See signature cakes")}</a></div></div>
+            <div class="way-ctas"><a class="btn outline" href={ROUTES.signature[lang]}>{L("Voir les gâteaux signature", "See signature cakes")}</a></div></div>
         </article>
       </div>
     </div>
@@ -232,10 +232,10 @@ const desc = L("Pâtisserie grecque familiale depuis 1995, avec deux boutiques :
     <div class="wrap split">
       <figure class="pola" style="--r:-3deg;max-width:440px;justify-self:center"><Photo k="patisseries-grecques/015" lang={lang} sizes="(max-width: 860px) 90vw, 440px" /><figcaption>galaktoboureko</figcaption></figure>
       <div>
-        <div class="sec-head" style="margin-bottom:0"><span class="label">{L("Chaque jour au comptoir", "Every day at the counter")}</span><h2>{L("Pâtisseries grecques,", "Greek pastries,")} <em>{L("tous les matins", "every morning")}</em></h2>
+        <div class="sec-head" style="margin-bottom:0"><span class="label">{L("Chaque jour au comptoir", "Every day at the counter")}</span><h2>{L("Pâtisseries grecques et européennes,", "Greek and European pastries,")} <em>{L("tous les matins", "every morning")}</em></h2>
           <p>{L("Pas besoin de commander : passez, choisissez, repartez avec une boîte. Notre gâteau au fromage est le plus cité dans nos avis.", "No need to order: drop by, pick, leave with a box. Our cheesecake is the most mentioned thing in our reviews.")}</p></div>
         <ul class="pills">{pastries.map((p) => <li>{p}</li>)}</ul>
-        <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href={ROUTES.pastries[lang]}>{L("Voir les pâtisseries", "See the pastries")}</a><a class="btn outline" href={ROUTES.cheesecake[lang]}>{L("Notre gâteau au fromage", "Our cheesecake")}</a></div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href={ROUTES.pastries[lang]}>{L("Voir les pâtisseries", "See the pastries")}</a><a class="btn outline" href={ROUTES.signature[lang]}>{L("Nos gâteaux signature", "Our signature cakes")}</a></div>
       </div>
     </div>
   </section>
@@ -263,7 +263,7 @@ const desc = L("Pâtisserie grecque familiale depuis 1995, avec deux boutiques :
       <div class="stats">
         <div class="stat"><b>1995</b><span>{L("Ouverture, coin Samson et 100e Avenue", "Opened at Samson and 100th Avenue")}</span></div>
         <div class="stat"><b>{L("1 714", "1,714")}</b><span>{L("Avis Google, note de 4,5", "Google reviews, rated 4.5")}</span></div>
-        <div class="stat"><b>26</b><span>{L("Saveurs de gâteau maison", "House cake flavours")}</span></div>
+        <div class="stat"><b>7</b><span>{L("Jours sur 7, dans nos deux boutiques", "Days a week, at both shops")}</span></div>
         <div class="stat"><b>2</b><span>{L("Boutiques : Laval et Dollard-des-Ormeaux", "Shops: Laval and Dollard-des-Ormeaux")}</span></div>
       </div>
       <div><a class="btn" style="background:var(--cream);color:var(--burgundy);border-color:var(--cream)" href={ROUTES.story[lang]}>{L("Notre histoire", "Our story")}</a></div>

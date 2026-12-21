@@ -6,8 +6,9 @@ import Faq from "./Faq.astro";
 import Cta from "./Cta.astro";
 import Related from "./Related.astro";
 import LocalBlock from "./LocalBlock.astro";
+import ShopPhotos from "./ShopPhotos.astro";
 import Photo from "./Photo.astro";
-import { ALL, type Photo as P } from "../lib/photos";
+import { ALL, NOT_SWEET_TABLE, type Photo as P } from "../lib/photos";
 import { REVIEWS, REVIEW_FILTERS } from "../data/reviews";
 import { SITE, SHOPS, ROUTES, PAGES, LOCAL, pickupPlaces, type Lang, orderUrl } from "../data/site";
 const ddo = SHOPS.ddo;
@@ -22,14 +23,16 @@ const OCC: [string, string, string, string][] = [
   ["fiancailles", "fiancailles-anniversaire/", "Fiançailles", "Engagement"], ["tablesucree", "table-sucree/", "Tables sucrées", "Sweet tables"],
   ["patisseries", "patisseries-grecques/", "Pâtisseries", "Pastries"], ["vitrine", "fruits-fromage/", "Vitrine", "Display case"],
 ];
-const order = ["mariage/023", "anniversaire-adulte/034", "bapteme/018", "thematiques/112", "baby-shower/016", "table-sucree/009", "finissants/007", "fiancailles-anniversaire/005"];
-const galleryPhotos: P[] = page === "gallery" ? ALL.map((p) => ({ ...p, tags: OCC.filter(([, pre]) => p.key.startsWith(pre)).map(([t]) => t) }))
+const order = ["mariage/023", "anniversaire-adulte/034", "bapteme/015", "thematiques/112", "baby-shower/016", "table-sucree/009", "finissants/007", "fiancailles-anniversaire/005"];
+const galleryPhotos: P[] = page === "gallery" ? ALL.map((p) => ({ ...p, tags: NOT_SWEET_TABLE.has(p.key) ? [] : OCC.filter(([, pre]) => p.key.startsWith(pre)).map(([t]) => t) }))
   .sort((a, b) => { const ia = order.indexOf(a.key), ib = order.indexOf(b.key); if (ia >= 0 || ib >= 0) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); return 0; }) : [];
 // interleave folders after the featured ones so the first screen shows variety
 if (page === "gallery") {
   const head = galleryPhotos.splice(0, order.length);
   const buckets = OCC.map(([t]) => galleryPhotos.filter((p) => p.tags[0] === t));
-  const mixed: P[] = []; for (let i = 0; mixed.length < galleryPhotos.length; i++) buckets.forEach((b) => b[i] && mixed.push(b[i]));
+  const mixed: P[] = []; const most = Math.max(0, ...buckets.map((b) => b.length));
+  for (let i = 0; i < most; i++) buckets.forEach((b) => b[i] && mixed.push(b[i]));
+  mixed.push(...galleryPhotos.filter((p) => !p.tags.length)); // untagged photos: shown under "All" only
   galleryPhotos.splice(0, galleryPhotos.length, ...head, ...mixed);
 }
 
@@ -43,8 +46,8 @@ const faqGroups = lang === "fr" ? [
   ["Le gâteau", [
     { q: "Combien de portions me faut-il?", a: "Une portion par invité. Minimum 15 portions, par tranches de 5. Un gâteau à 2 ou 3 étages demande au moins 30 portions." },
     { q: "Quelles finitions offrez-vous?", a: "Fondant, crème au beurre, semi-nu et nu. Le fondant et la crème au beurre offrent les mêmes possibilités de design; la crème au beurre coûte un peu moins cher." },
-    { q: "Quelles saveurs?", a: "26 saveurs maison, dont vanille, double chocolat, red velvet, tiramisu, pistache, Serano et Biscoff. Certaines peuvent varier en prix." },
-    { q: "Puis-je fournir mes propres décorations?", a: "Les décorations sont fournies par Ambrosia. Si vous tenez à un élément, mentionnez-le et l'équipe en discutera avec vous." },
+    { q: "Quelles saveurs?", a: "Un grand choix de saveurs maison : vanille, double chocolat, red velvet, tiramisu, pistache, Serano, Biscoff et bien d'autres. Demandez la liste complète dans le clavardage. Certaines peuvent varier en prix." },
+    { q: "Puis-je fournir mes propres décorations?", a: "Oui. Ambrosia fournit les décorations, mais on fera tout pour que votre gâteau soit exactement comme vous l'imaginez. Vous avez une figurine, un topper ou un élément à intégrer? Mentionnez-le dans le clavardage ou lors de l'appel de suivi, et on s'en occupe." },
     { q: "Combien de caractères pour l'inscription?", a: "Jusqu'à 120 caractères, accents compris. Pas d'émojis : on les écrit en mots." },
   ]],
   ["Allergies", [
@@ -69,8 +72,8 @@ const faqGroups = lang === "fr" ? [
   ["The cake", [
     { q: "How many servings do I need?", a: "One serving per guest. Minimum 15 servings, in steps of 5. A 2- or 3-tier cake needs at least 30 servings." },
     { q: "Which finishes do you offer?", a: "Fondant, buttercream, semi-naked and naked. Fondant and buttercream offer the same design possibilities; buttercream costs a little less." },
-    { q: "Which flavours?", a: "26 house flavours, including vanilla, double chocolate, red velvet, tiramisu, pistachio, Serano and Biscoff. Some may vary in price." },
-    { q: "Can I bring my own decorations?", a: "Decorations are supplied by Ambrosia. If something matters to you, mention it and the team will discuss it with you." },
+    { q: "Which flavours?", a: "A wide choice of house flavours: vanilla, double chocolate, red velvet, tiramisu, pistachio, Serano, Biscoff and many more. Ask for the full list in the chat. Some may vary in price." },
+    { q: "Can I bring my own decorations?", a: "Yes. Ambrosia supplies the decorations, but we'll do whatever it takes for your cake to be exactly what you pictured. Have a figurine, topper or keepsake you want on it? Mention it in the chat or on your follow-up call and we'll take care of it." },
     { q: "How long can the inscription be?", a: "Up to 120 characters, accents included. No emoji: we write them out in words." },
   ]],
   ["Allergies", [
@@ -144,7 +147,7 @@ const schema = page === "faq" ? [{ "@context": "https://schema.org", "@type": "F
     </div></section>
     <Related lang={lang} items={[
       { k: "wedding", photo: "mariage/023", line: { fr: "Les mariages dont nos clients parlent", en: "The weddings customers talk about" } },
-      { k: "cheesecake", photo: "fruits-fromage/001", line: { fr: "Le gâteau au fromage qu'on nous réclame", en: "The cheesecake people ask for" } },
+      { k: "signature", photo: "fruits-fromage/013", line: { fr: "Gâteau au fromage et autres favoris, prêts aujourd'hui", en: "Cheesecake and other favourites, ready today" } },
       { k: "pastries", photo: "patisseries-grecques/001", line: { fr: "Baklava, galaktoboureko et plus", en: "Baklava, galaktoboureko and more" } },
     ]} />
     <Cta lang={lang} kind="custom" />
@@ -174,7 +177,7 @@ const schema = page === "faq" ? [{ "@context": "https://schema.org", "@type": "F
         <div class="stats">
           <div class="stat"><b>1995</b><span>{L("Ouverture à Chomedey", "Opened in Chomedey")}</span></div>
           <div class="stat"><b>{L("1 714", "1,714")}</b><span>{L("Avis Google, note de 4,5", "Google reviews, rated 4.5")}</span></div>
-          <div class="stat"><b>26</b><span>{L("Saveurs de gâteau", "Cake flavours")}</span></div>
+          <div class="stat"><b>7</b><span>{L("Jours sur 7, dans nos deux boutiques", "Days a week, at both shops")}</span></div>
           <div class="stat"><b>2</b><span>{L("Boutiques : Laval et Dollard-des-Ormeaux", "Shops: Laval and Dollard-des-Ormeaux")}</span></div>
         </div>
       </div>
@@ -193,12 +196,9 @@ const schema = page === "faq" ? [{ "@context": "https://schema.org", "@type": "F
       <h1 style="font-size:clamp(36px,1.2rem + 3vw,60px);color:var(--burgundy);margin:10px 0 14px">{L("Nos deux", "Our two")} <em>{L("boutiques", "shops")}</em></h1>
       <p class="lead">{L("À Laval, au 4657, boulevard Samson (Place 100, stationnement gratuit), ouvert tous les jours depuis 1995. Et depuis 2026 dans l'Ouest-de-l'Île, au 3706, boulevard Saint-Jean à Dollard-des-Ormeaux, aux mêmes heures.", "In Laval at 4657 Samson Boulevard (Place 100, free parking), open every day since 1995. And since 2026 in the West Island, at 3706 Saint-Jean Boulevard in Dollard-des-Ormeaux, with the same hours.")}</p>
     </div></section>
+    <ShopPhotos lang={lang} />
     <LocalBlock lang={lang} title={lang === "fr" ? ["Tout pour", "nous trouver"] : ["Everything to", "find us"]} />
-    <section class="band paper"><div class="wrap cards3">
-      <div class="card"><span class="label">{L("Gâteau sur mesure", "Custom cake")}</span><h3>{L("En ligne, 7 jours d'avance", "Online, 7 days ahead")}</h3><p>{L("Notre assistant prend votre commande en clavardage ou par texto.", "Our assistant takes your order by chat or text.")}</p><a class="btn small" href={orderUrl(lang, "celebration")}>{L("Commander un gâteau de célébration", "Order a celebration cake")}</a></div>
-      <div class="card"><span class="label">{L("Chomedey · depuis 1995", "Chomedey · since 1995")}</span><h3>Laval</h3><p>{L("Notre boutique d'origine, au 4657, boul. Samson, dans Place 100.", "Our original shop, at 4657 Samson Blvd., in Place 100.")}</p><a class="btn small outline" href={ROUTES.laval[lang]}>{L("Voir la boutique", "See the shop")}</a></div>
-      <div class="card"><span class="label">{L("Ouest-de-l'Île · depuis 2026", "West Island · since 2026")}</span><h3>Dollard-des-Ormeaux</h3><p>{L("Notre deuxième boutique, au 3706, boul. Saint-Jean.", "Our second shop, at 3706 Saint-Jean Blvd.")}</p><a class="btn small outline" href={ROUTES.ddo[lang]}>{L("Voir la boutique", "See the shop")}</a></div>
-    </div></section>
+    <Cta lang={lang} kind="custom" />
   </>}
 
   {page === "delivery" && <>
@@ -237,7 +237,7 @@ const schema = page === "faq" ? [{ "@context": "https://schema.org", "@type": "F
     <Related lang={lang} items={[
       { k: "order", photo: "mariage/028", line: { fr: "Comment faire votre demande", en: "How to request your cake" } },
       { k: "delivery", photo: "mariage/023", line: { fr: "Laval, Montréal et Rive-Nord", en: "Laval, Montreal and North Shore" } },
-      { k: "menu", photo: "patisseries-grecques/001", line: { fr: "Gâteaux, pâtisseries et prix en magasin", en: "Cakes, pastries and in-store items" } },
+      { k: "instore", photo: "patisseries-grecques/001", line: { fr: "Tout ce qui est au comptoir", en: "Everything at the counter" } },
     ]} />
     <Cta lang={lang} kind="custom" />
   </>}

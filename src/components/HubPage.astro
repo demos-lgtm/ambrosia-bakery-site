@@ -30,12 +30,12 @@ const schema = [
 ---
 <Base lang={lang} route="custom" title={h.title} description={h.meta} ogImage={og.src} crumbs={[{ name: lang === "fr" ? "Gâteaux de célébration" : "Celebration cakes" }]} schema={schema}>
   <RichHero lang={lang} next="blush" eyebrow={h.eyebrow} h1={h.h1} h1em={h.h1em} intro={h.intro}
-    facts={lang === "fr" ? ["7 jours d'avance", "Dès 15 portions", "4 finitions, 26 saveurs"] : ["7 days' notice", "From 15 servings", "4 finishes, 26 flavours"]}
+    facts={lang === "fr" ? ["7 jours d'avance", "Dès 15 portions", "4 finitions, plein de saveurs"] : ["7 days' notice", "From 15 servings", "4 finishes, lots of flavours"]}
     photos={[
       { k: "anniversaire-enfant/018", cap: lang === "fr" ? "enfant" : "kids" },
       { k: "anniversaire-adulte/034", cap: lang === "fr" ? "anniversaire" : "birthday" },
       { k: heroP.key, cap: lang === "fr" ? "sur mesure" : "made to order" },
-      { k: "bapteme/018", cap: lang === "fr" ? "baptême" : "baptism" },
+      { k: "bapteme/015", cap: lang === "fr" ? "baptême" : "baptism" },
       { k: "baby-shower/016", cap: "baby shower" },
     ]}>
     <a class="btn" href={orderUrl(lang, "celebration")}>{t.orderLong} <img class="w" src={wheatCream} alt="" width="15" height="19"></a>

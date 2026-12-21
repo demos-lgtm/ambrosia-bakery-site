@@ -14,44 +14,51 @@ const { lang } = Astro.props;
 const L = (fr: string, en: string) => (lang === "fr" ? fr : en);
 const cover = "patisseries-grecques/016";
 const photos = ALL.filter((p) => p.key.startsWith("patisseries-grecques/")).sort((a, b) => (a.key === cover ? -1 : b.key === cover ? 1 : a.key.localeCompare(b.key)));
-const items = lang === "fr" ? [
+const greek = lang === "fr" ? [
   ["Baklava", "Pâte filo, noix et sirop au miel. Le classique, en carrés ou en spirale."], ["Galaktoboureko", "Crème à la semoule dorée dans le filo, arrosée de sirop."],
   ["Bougatsa", "Crème onctueuse en filo croustillant, sucre glace et cannelle."], ["Kataïfi", "Pâte en fils roulée autour des noix, sirop parfumé."],
   ["Karidopita", "Gâteau moelleux aux noix et aux épices, imbibé de sirop."], ["Loukoumades", "Petits beignets dorés au miel et à la cannelle."],
   ["Tsoureki", "Brioche tressée, la tradition de Pâques."], ["Spanakopita", "Épinards et feta dans le filo. Pour le côté salé."],
-  ["Tiropita", "Fromage feta en feuilleté doré."], ["Profiteroles", "Choux, crème et sauce au chocolat."],
-  ["Tiramisu", "Café, mascarpone et cacao."], ["Macarons", "De toutes les couleurs, au comptoir."],
-  ["Croissants", "Feuilletés du matin."], ["Pain artisanal", "Frais tous les jours."],
+  ["Tiropita", "Fromage feta en feuilleté doré."],
 ] : [
   ["Baklava", "Phyllo, walnuts and honey syrup. The classic, in squares or spirals."], ["Galaktoboureko", "Golden semolina custard in phyllo, soaked in syrup."],
   ["Bougatsa", "Creamy custard in crisp phyllo, icing sugar and cinnamon."], ["Kataifi", "Shredded pastry rolled around walnuts, fragrant syrup."],
   ["Karidopita", "Moist walnut and spice cake, soaked in syrup."], ["Loukoumades", "Little golden doughnuts with honey and cinnamon."],
   ["Tsoureki", "Braided brioche, the Easter tradition."], ["Spanakopita", "Spinach and feta in phyllo. For the savoury side."],
-  ["Tiropita", "Feta in golden flaky pastry."], ["Profiteroles", "Cream puffs with chocolate sauce."],
-  ["Tiramisu", "Coffee, mascarpone and cocoa."], ["Macarons", "Every colour, at the counter."],
+  ["Tiropita", "Feta in golden flaky pastry."],
+];
+const european = lang === "fr" ? [
+  ["Cornets et cannolis", "Pâte croustillante, garnie de crème."], ["Éclairs", "Choux garnis, glaçage brillant."],
+  ["Profiteroles", "Choux, crème et sauce au chocolat."], ["Tiramisu", "Café, mascarpone et cacao."],
+  ["Macarons", "De toutes les couleurs, au comptoir."], ["Mini tartelettes", "Aux petits fruits, pour une bouchée."],
+  ["Croissants", "Feuilletés du matin."], ["Pain artisanal", "Frais tous les jours."],
+] : [
+  ["Cream horns and cannoli", "Crisp pastry, filled with cream."], ["Éclairs", "Filled choux, glossy icing."],
+  ["Profiteroles", "Cream puffs with chocolate sauce."], ["Tiramisu", "Coffee, mascarpone and cocoa."],
+  ["Macarons", "Every colour, at the counter."], ["Mini tarts", "Topped with berries, one perfect bite."],
   ["Croissants", "Flaky, every morning."], ["Artisan bread", "Fresh every day."],
 ];
 const faq = lang === "fr" ? [
   { q: "Peut-on commander des pâtisseries en ligne?", a: "Non : les pâtisseries sont faites chaque jour et vendues au comptoir. Passez nous voir à Laval (4657, boul. Samson) ou à Dollard-des-Ormeaux (3706, boul. Saint-Jean). Pour une grande quantité, appelez-nous à l'avance." },
   { q: "Quelles sont vos heures?", a: "Dans nos deux boutiques, à Laval et à Dollard-des-Ormeaux : du lundi au samedi de 8 h à 20 h, et le dimanche de 8 h à 19 h." },
-  { q: "Y a-t-il des noix?", a: "Beaucoup de pâtisseries grecques contiennent des noix, et notre cuisine est partagée. En cas d'allergie, demandez-nous au comptoir ou appelez-nous." },
+  { q: "Y a-t-il des noix?", a: "Beaucoup de nos pâtisseries contiennent des noix, et notre cuisine est partagée. En cas d'allergie, demandez-nous au comptoir ou appelez-nous." },
   { q: "Faites-vous des plateaux pour les fêtes?", a: "Pour un événement, la table sucrée est faite pour ça. Sinon, appelez-nous pour une grosse commande au comptoir." },
 ] : [
   { q: "Can I order pastries online?", a: "No: pastries are made every day and sold at the counter. Come see us in Laval (4657 Samson Blvd.) or Dollard-des-Ormeaux (3706 Saint-Jean Blvd.). For a large quantity, call us ahead." },
   { q: "What are your hours?", a: "At both shops, Laval and Dollard-des-Ormeaux: Monday to Saturday 8 a.m. to 8 p.m., Sunday 8 a.m. to 7 p.m." },
-  { q: "Do they contain nuts?", a: "Many Greek pastries contain nuts, and our kitchen is shared. With an allergy, ask us at the counter or call us." },
+  { q: "Do they contain nuts?", a: "Many of our pastries contain nuts, and our kitchen is shared. With an allergy, ask us at the counter or call us." },
   { q: "Do you make party platters?", a: "For an event, that's what the sweet table is for. Otherwise, call us for a large counter order." },
 ];
 const schema = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }];
 ---
-<Base lang={lang} route="pastries" title={L("Pâtisseries grecques et baklava, Laval et DDO | Ambrosia", "Greek Pastries & Baklava in Laval and DDO | Ambrosia")}
-  description={L("Baklava, galaktoboureko, bougatsa, kataïfi, spanakopita et tsoureki faits chaque jour depuis 1995. Au comptoir à Laval et à Dollard-des-Ormeaux, sans commande.",
-    "Baklava, galaktoboureko, bougatsa, kataifi, spanakopita and tsoureki made daily since 1995. At the counter in Laval and Dollard-des-Ormeaux, no ordering needed.")}
-  crumbs={[{ name: L("Pâtisseries grecques", "Greek pastries") }]} schema={schema}>
+<Base lang={lang} route="pastries" title={L("Pâtisseries grecques et européennes, Laval et DDO | Ambrosia", "Greek & European Pastries in Laval and DDO | Ambrosia")}
+  description={L("Baklava, galaktoboureko, bougatsa et spanakopita, mais aussi éclairs, cannolis, macarons et croissants, faits chaque jour depuis 1995. Au comptoir à Laval et à Dollard-des-Ormeaux, sans commande.",
+    "Baklava, galaktoboureko, bougatsa and spanakopita, plus éclairs, cannoli, macarons and croissants, made daily since 1995. At the counter in Laval and Dollard-des-Ormeaux, no ordering needed.")}
+  crumbs={[{ name: L("En boutique", "In store"), route: "instore" }, { name: L("Pâtisseries grecques et européennes", "Greek & European pastries") }]} schema={schema}>
   <RichHero lang={lang} next="blush" photos={[{ k: "patisseries-grecques/015", cap: "galaktoboureko" }, { k: "patisseries-grecques/011", cap: L("kataïfi", "kataifi") }, { k: cover, cap: "baklava" }, { k: "patisseries-grecques/005", cap: L("pistache", "pistachio") }, { k: "patisseries-grecques/002", cap: "tsoureki" }]} photo={cover} eyebrow={L("Chaque jour au comptoir", "Every day at the counter")}
-    h1={L("Pâtisseries grecques à Laval et Dollard-des-Ormeaux,", "Greek pastries in Laval and Dollard-des-Ormeaux,")} h1em={L("faites ce matin", "made this morning")}
-    intro={L("Baklava, galaktoboureko, bougatsa, spanakopita : les recettes de la famille, faites chaque jour depuis 1995. Pas besoin de commander : passez à Laval ou à Dollard-des-Ormeaux, choisissez, repartez avec une boîte.",
-      "Baklava, galaktoboureko, bougatsa, spanakopita: family recipes, made every day since 1995. No need to order: drop by in Laval or Dollard-des-Ormeaux, pick, leave with a box.")}
+    h1={L("Pâtisseries grecques et européennes à Laval et Dollard-des-Ormeaux,", "Greek and European pastries in Laval and Dollard-des-Ormeaux,")} h1em={L("faites ce matin", "made this morning")}
+    intro={L("Baklava, galaktoboureko et spanakopita selon les recettes de la famille, et les classiques européens : éclairs, cannolis, macarons, croissants. Faits chaque jour depuis 1995. Pas besoin de commander : passez à Laval ou à Dollard-des-Ormeaux, choisissez, repartez avec une boîte.",
+      "Baklava, galaktoboureko and spanakopita from the family recipes, plus the European classics: éclairs, cannoli, macarons, croissants. Made every day since 1995. No need to order: drop by in Laval or Dollard-des-Ormeaux, pick, leave with a box.")}
     facts={lang === "fr" ? ["Ouvert 7 jours", "Sans commande", "Depuis 1995"] : ["Open 7 days", "No ordering", "Since 1995"]}>
     <a class="btn" href={ROUTES.visit[lang]}>{L("Trouver une boutique", "Find a shop")}</a>
     <a class="btn outline" href={ROUTES.instore[lang]}>{L("Ce qu'on a en boutique", "What's in store")}</a>
@@ -59,7 +66,10 @@ const schema = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEnti
   <section class="band blush">
     <div class="wrap">
       <div class="sec-head"><span class="label">{L("Au comptoir", "At the counter")}</span><h2>{L("Ce qu'on fait", "What we make")} <em>{L("chaque jour", "every day")}</em></h2><p>{L("Selon la journée et la saison, le choix peut varier. Appelez-nous si vous cherchez quelque chose de précis.", "Depending on the day and season, the selection varies. Call us if you're looking for something specific.")}</p></div>
-      <ul class="list2">{items.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul>
+      <h3 class="list-h">{L("Les classiques grecs", "Greek classics")}</h3>
+      <ul class="list2">{greek.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul>
+      <h3 class="list-h">{L("Les favoris européens", "European favourites")}</h3>
+      <ul class="list2">{european.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul>
     </div>
   </section>
   <Gallery id="photos" band="white" photos={photos} lang={lang} filters={lang === "fr" ? [{ tag: "syrup", label: "Au sirop" }, { tag: "savoury", label: "Salé" }, { tag: "bread", label: "Pains et brioches" }, { tag: "sweet", label: "Autres douceurs" }] : [{ tag: "syrup", label: "Syrup pastries" }, { tag: "savoury", label: "Savoury" }, { tag: "bread", label: "Breads" }, { tag: "sweet", label: "Other sweets" }]}
@@ -69,8 +79,12 @@ const schema = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEnti
   <Cta lang={lang} kind="visit" rich from="cream" />
   <LocalBlock lang={lang} band="paper" />
   <Related lang={lang} items={[
-    { k: "cheesecake", photo: "fruits-fromage/013", line: { fr: "Le plus cité dans nos avis", en: "The most mentioned in our reviews" } },
+    { k: "signature", photo: "fruits-fromage/013", line: { fr: "Gâteau au fromage, mousse, chocolat : prêts aujourd'hui", en: "Cheesecake, mousse, chocolate: ready today" } },
     { k: "sweet", photo: "table-sucree/022", line: { fr: "Nos minis pour les grandes fêtes", en: "Our minis for big parties" } },
-    { k: "menu", photo: "fruits-fromage/012", line: { fr: "Tout ce qu'on fait, sur une page", en: "Everything we make, on one page" } },
+    { k: "instore", photo: "fruits-fromage/004", line: { fr: "Tout le comptoir, en un coup d'œil", en: "The whole counter at a glance" } },
   ]} />
 </Base>
+<style>
+  .list-h { font-size: clamp(22px, 1rem + .8vw, 28px); color: var(--burgundy); font-style: italic; margin: 28px 0 12px; }
+  .list-h:first-of-type { margin-top: 8px; }
+</style>

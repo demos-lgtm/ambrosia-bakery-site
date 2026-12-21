@@ -6,7 +6,8 @@ import type { ImageMetadata } from "astro";
 import Base from "../layouts/Base.astro";
 import LocalBlock from "./LocalBlock.astro";
 import { photo } from "../lib/photos";
-import { ROUTES, orderUrl, type Lang } from "../data/site";
+import { ROUTES, PAGES, orderUrl, type Lang } from "../data/site";
+import { getImage } from "astro:assets";
 import wheat from "../assets/brand/ambrosia-wheat-cream.svg?url";
 import { SECTIONS, SHOP_PHOTOS, HERO, SHOW_PLACEHOLDERS, type Item } from "../data/instore";
 interface Props { lang: Lang }
@@ -19,9 +20,15 @@ const imgOf = (it: { file?: string; photo?: string }) => own(it.file) ?? (it.pho
 const visible = (list: Item[]) => list.filter((it) => SHOW_PLACEHOLDERS || imgOf(it));
 const heroImg = imgOf(HERO);
 const shopItems = visible(SHOP_PHOTOS);
+// Each section on this page links to its full page; the two "paths" cards lead there from the top.
+const MORE: Record<string, string> = { grecques: "pastries", europeennes: "pastries", signature: "signature", saison: "signature" };
+const paths = await Promise.all([
+  { k: "pastries", photo: "patisseries-grecques/016", line: ["Baklava, galaktoboureko, éclairs, cannolis", "Baklava, galaktoboureko, éclairs, cannoli"] },
+  { k: "signature", photo: "fruits-fromage/013", line: ["Gâteau au fromage, mousse, chocolat, fruits", "Cheesecake, mousse, chocolate, fruit"] },
+].map(async (c) => ({ ...c, img: await getImage({ src: photo(c.photo)!.img, width: 720, format: "webp", quality: 72 }) })));
 ---
 <Base lang={lang} route="instore"
-  title={L("En boutique : pâtisseries grecques et gâteaux, Laval et DDO | Ambrosia", "In Store: Greek Pastries and Cakes in Laval and DDO | Ambrosia")}
+  title={L("En boutique : notre menu de pâtisseries et gâteaux, Laval et DDO | Ambrosia", "In Store: Our Menu of Pastries & Cakes in Laval and DDO | Ambrosia")}
   description={L("Baklava, galaktoboureko, pâtisseries européennes, gâteaux au fromage, gâteaux mousse et au chocolat : tout ce qui vous attend chaque jour dans nos boutiques de Laval et Dollard-des-Ormeaux, sans commander.",
     "Baklava, galaktoboureko, European pastries, cheesecakes, mousse and chocolate cakes: everything waiting for you every day at our Laval and Dollard-des-Ormeaux shops, no ordering needed.")}>
 
@@ -47,6 +54,14 @@ const shopItems = visible(SHOP_PHOTOS);
     <li><b>{L("2 boutiques", "2 shops")}</b><span>Laval · Dollard-des-Ormeaux</span></li>
   </ul>
 
+  <section class="is-paths wrap" aria-label={L("Explorer le comptoir", "Explore the counter")}>
+    {paths.map((c) => (
+      <a class="is-path" href={ROUTES[c.k][lang]}>
+        <img src={c.img.src} alt="" width={c.img.attributes.width} height={c.img.attributes.height} loading="lazy" decoding="async">
+        <span class="txt"><b>{PAGES[c.k][lang]}</b><span>{lang === "fr" ? c.line[0] : c.line[1]}</span><span class="go">{L("Voir tout", "See all")} <span aria-hidden="true">→</span></span></span>
+      </a>
+    ))}
+  </section>
   {SECTIONS.map((s) => {
     const items = visible(s.items);
     return items.length > 0 && (
@@ -55,6 +70,7 @@ const shopItems = visible(SHOP_PHOTOS);
           <p class="label">{L(s.label.fr, s.label.en)}</p>
           <h2>{lang === "fr" ? s.title[0] : s.title[2]} <em>{lang === "fr" ? s.title[1] : s.title[3]}</em></h2>
           <p class="sub">{L(s.sub.fr, s.sub.en)}</p>
+          {MORE[s.id] && <a class="is-more" href={ROUTES[MORE[s.id]][lang]}>{L(`Tout voir : ${PAGES[MORE[s.id]].fr}`, `See all: ${PAGES[MORE[s.id]].en}`)} <span aria-hidden="true">→</span></a>}
         </div>
         <ul class="strip" role="list">
           {items.map((it, i) => {
@@ -124,6 +140,20 @@ const shopItems = visible(SHOP_PHOTOS);
 </Base>
 
 <style>
+  .is-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 36px 8px; }
+  @media (max-width: 640px) { .is-paths { grid-template-columns: 1fr; gap: 12px; margin-block: 24px 0; } }
+  .is-path { position: relative; display: grid; align-content: end; min-height: 220px; border-radius: 14px; overflow: hidden; color: #fffaf3; text-decoration: none; isolation: isolate; box-shadow: 0 18px 40px -26px rgb(60 10 0 / .5); }
+  @media (max-width: 640px) { .is-path { min-height: 170px; } }
+  .is-path img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: scale .6s cubic-bezier(.2,.7,.2,1); }
+  .is-path::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(40 4 0 / 0) 25%, rgb(40 4 0 / .82) 100%); }
+  .is-path:hover img { scale: 1.04; }
+  .is-path:focus-visible { outline: 2px solid #870900; outline-offset: 3px; }
+  .is-path .txt { display: grid; gap: 4px; padding: 20px 22px; }
+  .is-path b { font-family: var(--font-display, serif); font-weight: 400; font-size: clamp(1.5rem, 1rem + 1.4vw, 2rem); line-height: 1.1; }
+  .is-path .txt > span:not(.go) { font-size: .92rem; opacity: .9; }
+  .is-path .go { margin-top: 6px; font-size: .74rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #F2DAA2; }
+  .is-more { display: inline-block; margin-top: 4px; font-weight: 500; color: inherit; text-underline-offset: 4px; }
+
   .is-hero { position: relative; min-height: min(86svh, 760px); display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; color: #fff8ee; overflow: hidden; background: #3d0705; }
   .is-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .is-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(61 7 5 / .2) 0%, rgb(61 7 5 / .45) 35%, rgb(40 5 3 / .9) 62%, rgb(40 5 3 / .97) 100%); }

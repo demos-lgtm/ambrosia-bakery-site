@@ -52,13 +52,13 @@ export const HUB = {
       ["Semi-nu", "Une fine couche de crème qui laisse voir les étages. Minimaliste et champêtre."],
       ["Nu", "Sans glaçage extérieur, étages et garniture bien visibles."],
     ],
-    flavourTitle: "26 saveurs maison", flavourNote: "Certaines saveurs peuvent varier en prix; le prix final est confirmé lors de l'appel de suivi.",
+    flavourTitle: "Nos saveurs maison", flavourNote: "Certaines saveurs peuvent varier en prix; le prix final est confirmé lors de l'appel de suivi.",
     occTitle: "Des idées pour chaque occasion",
     catalogue: "Pressé ou petit budget? Notre catalogue de gâteaux thématiques déjà dessinés vous attend en boutique.",
     faq: [
       { q: "Combien de temps d'avance dois-je commander?", a: "Au moins 7 jours pour un gâteau sur mesure, et 4 semaines pour un gâteau de mariage. Pour un délai plus court, appelez-nous au 450 686-2950 : on regarde ce qui est possible." },
       servFr, payFr, allergyFr,
-      { q: "Puis-je fournir mes propres décorations?", a: "Les décorations sont fournies par Ambrosia. Si vous tenez à un élément précis, mentionnez-le dans votre demande et l'équipe en discutera avec vous lors de l'appel." },
+      { q: "Puis-je fournir mes propres décorations?", a: "Oui. Ambrosia fournit les décorations, mais on fera tout pour que votre gâteau soit exactement comme vous l'imaginez. Vous avez une figurine, un topper ou un élément à intégrer? Mentionnez-le dans le clavardage ou lors de l'appel de suivi, et on s'en occupe." },
     ],
   },
   en: {
@@ -78,13 +78,13 @@ export const HUB = {
       ["Semi-naked", "A thin coat of frosting with the layers peeking through. Minimal and rustic."],
       ["Naked", "No outer frosting, layers and filling fully on show."],
     ],
-    flavourTitle: "26 house flavours", flavourNote: "Some flavours may vary in price; the final price is confirmed on your follow-up call.",
+    flavourTitle: "Our house flavours", flavourNote: "Some flavours may vary in price; the final price is confirmed on your follow-up call.",
     occTitle: "Ideas for every occasion",
     catalogue: "In a hurry or on a budget? Our catalogue of ready-designed themed cakes is waiting in store.",
     faq: [
       { q: "How far ahead should I order?", a: "At least 7 days for a custom cake, and 4 weeks for a wedding cake. For less notice, call us at 450 686-2950 and we'll see what's possible." },
       servEn, payEn, allergyEn,
-      { q: "Can I bring my own decorations?", a: "Decorations are supplied by Ambrosia. If something specific matters to you, mention it in your request and the team will discuss it with you on the call." },
+      { q: "Can I bring my own decorations?", a: "Yes. Ambrosia supplies the decorations, but we'll do whatever it takes for your cake to be exactly what you pictured. Have a figurine, topper or keepsake you want on it? Mention it in the chat or on your follow-up call and we'll take care of it." },
     ],
   },
 };
@@ -200,8 +200,8 @@ export const OCCASIONS: Occasion[] = [
     },
   },
   {
-    key: "baptism", folders: ["bapteme"], cover: "bapteme/018",
-    featured: ["bapteme/019", "bapteme/010", "bapteme/015", "bapteme/029", "bapteme/016", "bapteme/012", "bapteme/025", "bapteme/026", "bapteme/011", "bapteme/023", "bapteme/017", "bapteme/022", "bapteme/014", "bapteme/005", "bapteme/002", "bapteme/003", "bapteme/028", "bapteme/004", "bapteme/027", "bapteme/007"],
+    key: "baptism", folders: ["bapteme"], cover: "bapteme/015",
+    featured: ["bapteme/015", "bapteme/019", "bapteme/010", "bapteme/029", "bapteme/016", "bapteme/012", "bapteme/025", "bapteme/026", "bapteme/011", "bapteme/023", "bapteme/017", "bapteme/022", "bapteme/014", "bapteme/005", "bapteme/002", "bapteme/003", "bapteme/028", "bapteme/004", "bapteme/027", "bapteme/007"],
     related: ["babyshower", "birthday", "engagement"],
     fr: {
       title: "Gâteaux de baptême et communion à Laval et DDO | Ambrosia",

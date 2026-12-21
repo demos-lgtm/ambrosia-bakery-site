@@ -44,7 +44,7 @@ const imgs = process.env.PREVIEW === "1" ? [] : await Promise.all(photos.slice(0
   crumbs={[{ name: lang === "fr" ? "Gâteaux de célébration" : "Celebration cakes", route: "custom" }, { name: c.crumb }]} schema={schema}>
 
   <RichHero lang={lang} next="blush" eyebrow={c.eyebrow} h1={c.h1} h1em={c.h1em} intro={c.intro}
-    facts={lang === "fr" ? ["7 jours d'avance", "Dès 15 portions", "4 finitions, 26 saveurs"] : ["7 days' notice", "From 15 servings", "4 finishes, 26 flavours"]}
+    facts={lang === "fr" ? ["7 jours d'avance", "Dès 15 portions", "4 finitions, plein de saveurs"] : ["7 days' notice", "From 15 servings", "4 finishes, lots of flavours"]}
     photos={heroKeys.length >= 5
       ? [heroKeys[1], heroKeys[2], heroKeys[0], heroKeys[3], heroKeys[4]].map((x) => ({ k: x, cap: x === cover.key ? c.cardTitle.toLowerCase() : "" }))
       : [heroKeys[1] ?? heroKeys[0], heroKeys[0], heroKeys[2] ?? heroKeys[0]].map((x) => ({ k: x, cap: x === cover.key ? c.cardTitle.toLowerCase() : "" }))}>

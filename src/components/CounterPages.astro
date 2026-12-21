@@ -1,5 +1,5 @@
 ---
-// Cheesecake, in-store catalogue and menu pages: walk-in products, no online ordering.
+// Signature cakes and in-store catalogue pages: walk-in products, no online ordering.
 import Base from "../layouts/Base.astro";
 import RichHero from "./RichHero.astro";
 import Gallery from "./Gallery.astro";
@@ -10,10 +10,9 @@ import Related from "./Related.astro";
 import LocalBlock from "./LocalBlock.astro";
 import Photo from "./Photo.astro";
 import { ALL } from "../lib/photos";
-import { SITE, ROUTES, PAGES, FLAVOURS, type Lang } from "../data/site";
-import { OCCASIONS } from "../data/occasions";
+import { SITE, ROUTES, PAGES, type Lang } from "../data/site";
 import wheat from "../assets/brand/ambrosia-wheat.svg?url";
-interface Props { lang: Lang; page: "cheesecake" | "catalogue" | "menu" }
+interface Props { lang: Lang; page: "signature" | "catalogue" }
 const { lang, page } = Astro.props;
 const L = (fr: string, en: string) => (lang === "fr" ? fr : en);
 const counter = ALL.filter((p) => p.key.startsWith("fruits-fromage/"));
@@ -22,12 +21,16 @@ const visitFaq = lang === "fr"
   ? { q: "Quelles sont vos heures?", a: "Du lundi au samedi de 8 h à 20 h, et le dimanche de 8 h à 19 h. Paiement comptant ou débit." }
   : { q: "What are your hours?", a: "Monday to Saturday 8 a.m. to 8 p.m., Sunday 8 a.m. to 7 p.m. Cash or debit." };
 const faqs = {
-  cheesecake: lang === "fr" ? [
-    { q: "Faut-il commander le gâteau au fromage?", a: "Non, il est au comptoir tous les jours. Pour en réserver plusieurs ou un gros format, appelez-nous la veille au 450 686-2950." },
-    { q: "Quelles saveurs avez-vous?", a: "Ça change selon les jours et la saison. Appelez-nous si vous en cherchez une en particulier." }, visitFaq,
+  signature: lang === "fr" ? [
+    { q: "Faut-il commander les gâteaux signature?", a: "Non : ils sont dans la vitrine tous les jours, à Laval et à Dollard-des-Ormeaux. On choisit et on repart. Pour en réserver plusieurs ou un format précis, appelez-nous la veille au 450 686-2950." },
+    { q: "Qu'est-ce qu'il y a dans la vitrine aujourd'hui?", a: "Le gâteau au fromage est là presque tous les jours. Les gâteaux mousse, au chocolat, aux fruits et les tartes changent selon les jours et la saison. Appelez-nous si vous en cherchez un en particulier." },
+    { q: "Quelle différence avec le catalogue et le sur mesure?", a: "Les gâteaux signature sont déjà faits : vous repartez avec aujourd'hui. Le catalogue propose des gâteaux thématiques déjà dessinés, à commander en boutique. Le sur mesure est conçu pour votre fête, 7 jours d'avance." },
+    visitFaq,
   ] : [
-    { q: "Do I need to order cheesecake ahead?", a: "No, it's at the counter every day. To reserve several or a large one, call us the day before at 450 686-2950." },
-    { q: "Which flavours do you have?", a: "It changes with the day and the season. Call us if you're after a specific one." }, visitFaq,
+    { q: "Do I need to order signature cakes?", a: "No: they're in the display case every day, in Laval and Dollard-des-Ormeaux. Pick one and take it home. To reserve several or a specific size, call us the day before at 450 686-2950." },
+    { q: "What's in the display case today?", a: "Cheesecake is there almost every day. Mousse, chocolate and fruit cakes and tarts change with the day and the season. Call us if you're after a specific one." },
+    { q: "How is this different from the catalogue and custom cakes?", a: "Signature cakes are already made: you take one home today. The catalogue has ready-designed themed cakes you order in store. A custom cake is designed for your party, with 7 days' notice." },
+    visitFaq,
   ],
   catalogue: lang === "fr" ? [
     { q: "Peut-on commander un gâteau du catalogue en ligne?", a: "Non : le catalogue se consulte en boutique. Passez nous voir, choisissez votre modèle, et l'équipe vous dit quand il sera prêt. Vous pouvez aussi appeler pour vérifier la disponibilité." },
@@ -38,32 +41,49 @@ const faqs = {
     { q: "How is it different from a custom cake?", a: "The catalogue has ready-designed cakes, more affordable and ready sooner. A custom cake is designed for you, with 7 days' notice." },
     visitFaq,
   ],
-  menu: [] as { q: string; a: string }[],
 };
 const meta = {
-  cheesecake: { title: L("Gâteau au fromage à Laval et DDO | Ambrosia", "Cheesecake in Laval and DDO | Pâtisserie Ambrosia"),
-    desc: L("Le gâteau au fromage dont nos clients parlent le plus dans leurs avis Google. Au comptoir tous les jours, à Laval et à Dollard-des-Ormeaux.", "The cheesecake our customers mention most in their Google reviews. At the counter every day, in Laval and Dollard-des-Ormeaux.") },
+  signature: { title: L("Gâteaux signature et gâteau au fromage, Laval et DDO | Ambrosia", "Signature Cakes & Cheesecake in Laval and DDO | Ambrosia"),
+    desc: L("Gâteau au fromage, gâteaux mousse, au chocolat, aux fruits et de saison : prêts tous les jours dans la vitrine, sans commande, à Laval et à Dollard-des-Ormeaux.", "Cheesecake, mousse, chocolate, fruit and seasonal cakes: ready every day in the display case, no ordering, in Laval and Dollard-des-Ormeaux.") },
   catalogue: { title: L("Gâteaux du catalogue en boutique, Laval et DDO | Ambrosia", "Ready-Made Cakes, In-Store Catalogue, Laval and DDO | Ambrosia"),
     desc: L("Gâteaux déjà dessinés, plus abordables et prêts plus vite : choisissez dans notre catalogue en boutique, à Laval et à Dollard-des-Ormeaux.", "Ready-designed cakes, more affordable and ready sooner: choose from our in-store catalogue in Laval and Dollard-des-Ormeaux.") },
-  menu: { title: L("Menu de la Pâtisserie Ambrosia, Laval et DDO", "Pâtisserie Ambrosia Menu, Laval and DDO"),
-    desc: L("Tout ce qu'on fait : gâteaux de mariage, gâteaux sur mesure, catalogue, pâtisseries grecques, gâteau au fromage et tables sucrées. À Laval et Dollard-des-Ormeaux.", "Everything we make: wedding cakes, custom cakes, catalogue cakes, Greek pastries, cheesecake and sweet tables. In Laval and Dollard-des-Ormeaux.") },
 }[page];
 const schema = faqs[page].length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs[page].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : [];
-const pastries = ["Baklava", "Galaktoboureko", "Bougatsa", "Kataïfi", "Karidopita", "Loukoumades", "Tsoureki", "Spanakopita", "Tiropita", "Profiteroles", "Tiramisu", "Macarons", "Croissants", L("Pain artisanal", "Artisan bread")];
+const kinds = lang === "fr" ? [
+  ["Gâteau au fromage", "Le plus cité dans nos avis Google. Crémeux, nature ou aux fraises."], ["Gâteaux mousse", "Légers, en couches, aux fruits ou au chocolat."],
+  ["Gâteaux au chocolat", "Pour les vrais amateurs, du moelleux au très riche."], ["Vanille et fruits frais", "Crème fouettée, fraises, petits fruits."],
+  ["Tartes aux fruits", "Crème pâtissière et fruits frais du jour."], ["Classiques européens", "Opéra, charlotte et autres grands classiques."],
+  ["Gâteaux de saison", "Selon les fêtes : Noël, Pâques, Saint-Valentin."],
+] : [
+  ["Cheesecake", "The most mentioned in our Google reviews. Creamy, plain or with strawberries."], ["Mousse cakes", "Light and layered, fruit or chocolate."],
+  ["Chocolate cakes", "For real chocolate lovers, from soft to very rich."], ["Vanilla and fresh fruit", "Whipped cream, strawberries, berries."],
+  ["Fruit tarts", "Pastry cream and the day's fresh fruit."], ["European classics", "Opéra, charlotte and other great classics."],
+  ["Seasonal cakes", "Depending on the holiday: Christmas, Easter, Valentine's Day."],
+];
 ---
-<Base lang={lang} route={page} title={meta.title} description={meta.desc} crumbs={[{ name: PAGES[page][lang] }]} schema={schema}>
-  {page === "cheesecake" && <>
-    <RichHero lang={lang} next="paper" photos={[{ k: "fruits-fromage/015", cap: L("Opéra", "Opéra") }, { k: "fruits-fromage/004", cap: L("tartes aux fruits", "fruit tarts") }, { k: "fruits-fromage/013", cap: L("gâteau au fromage", "cheesecake") }, { k: "fruits-fromage/014", cap: L("charlotte", "charlotte") }, { k: "fruits-fromage/001", cap: L("fraises et crème", "strawberries & cream") }]} photo="fruits-fromage/013" eyebrow={L("Le favori de nos avis", "The favourite in our reviews")}
-      h1={L("Gâteau au fromage à Laval et Dollard-des-Ormeaux,", "Cheesecake in Laval and Dollard-des-Ormeaux,")} h1em={L("celui dont on parle", "the one people talk about")}
-      intro={L("« Le meilleur gâteau au fromage que j'aie goûté » : c'est la phrase qui revient le plus souvent dans nos avis Google. Il est au comptoir tous les jours, à côté de nos tartes aux fruits frais et de nos gâteaux maison.",
-        "\"The best cheesecake I've ever tasted\": it's the line that comes back most often in our Google reviews. It's at the counter every day, next to our fresh fruit tarts and house cakes.")}
-      facts={lang === "fr" ? ["Au comptoir tous les jours", "Sans commande", "Comptant ou débit"] : ["At the counter daily", "No ordering", "Cash or debit"]}>
+<Base lang={lang} route={page} title={meta.title} description={meta.desc} crumbs={[page === "catalogue" ? { name: PAGES.custom[lang], route: "custom" } : { name: PAGES.instore[lang], route: "instore" }, { name: PAGES[page][lang] }]} schema={schema}>
+  {page === "signature" && <>
+    <RichHero lang={lang} next="blush" photos={[{ k: "fruits-fromage/015", cap: L("Opéra", "Opéra") }, { k: "fruits-fromage/004", cap: L("tartes aux fruits", "fruit tarts") }, { k: "fruits-fromage/013", cap: L("gâteau au fromage", "cheesecake") }, { k: "fruits-fromage/014", cap: L("charlotte", "charlotte") }, { k: "fruits-fromage/011", cap: L("chocolat", "chocolate") }]} photo="fruits-fromage/013" eyebrow={L("Dans la vitrine · sans commande", "In the display case · no ordering")}
+      h1={L("Gâteaux signature à Laval et à DDO,", "Signature cakes in Laval and DDO,")} h1em={L("prêts aujourd'hui", "ready today")}
+      intro={L("Du gâteau au fromage dont nos clients parlent le plus aux gâteaux mousse, au chocolat, aux fruits et de saison : nos gâteaux signature sont dans la vitrine tous les jours. Pas de commande, pas d'attente : passez, choisissez, repartez avec.",
+        "From the cheesecake our customers talk about most to mousse, chocolate, fruit and seasonal cakes: our signature cakes are in the display case every day. No ordering, no waiting: drop by, pick one, take it home.")}
+      facts={lang === "fr" ? ["Tous les jours", "Sans commande", "Laval et DDO"] : ["Every day", "No ordering", "Laval and DDO"]}>
       <a class="btn" href={ROUTES.visit[lang]}>{L("Trouver une boutique", "Find a shop")}</a>
       <a class="btn outline" href={`tel:${SITE.phoneIntl}`}>{L("Appeler", "Call")} {SITE.phone}</a>
     </RichHero>
+    <section class="band blush">
+      <div class="wrap">
+        <div class="sec-head"><span class="label">{L("Dans la vitrine", "In the display case")}</span><h2>{L("Ce que vous", "What you'll")} <em>{L("y trouverez", "find")}</em></h2><p>{L("Le choix change selon le jour et la saison. Appelez-nous si vous cherchez un gâteau en particulier.", "The selection changes with the day and the season. Call us if you're looking for a specific cake.")}</p></div>
+        <ul class="list2">{kinds.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul>
+      </div>
+    </section>
+    <Gallery id="vitrine" band="white" photos={counter} lang={lang} filters={counterFilters} heading={lang === "fr" ? ["Quelques", "gâteaux signature"] : ["A few", "signature cakes"]} />
     <Reviews lang={lang} tag="cheesecake" n={3} />
-    <Gallery id="vitrine" band="white" photos={counter} lang={lang} filters={counterFilters} heading={lang === "fr" ? ["Dans", "la vitrine"] : ["In the", "display case"]}
-      intro={L("Le choix change chaque jour. Pour un gâteau dessiné pour votre fête, voyez nos gâteaux sur mesure.", "The selection changes daily. For a cake designed for your party, see our custom cakes.")} />
+    <section class="band paper"><div class="wrap cards3">
+      <div class="card"><span class="label">{L("Pour une fête", "For a party")}</span><h3>{L("Un gâteau pensé pour vous", "A cake designed for you")}</h3><p>{L("Votre thème, votre photo d'inspiration. 7 jours d'avance, commande en ligne.", "Your theme, your inspiration photo. 7 days ahead, ordered online.")}</p><a class="btn small outline" href={ROUTES.custom[lang]}>{L("Gâteaux sur mesure", "Custom cakes")}</a></div>
+      <div class="card"><span class="label">{L("Rapide et abordable", "Quick and affordable")}</span><h3>{L("Le catalogue thématique", "The themed catalogue")}</h3><p>{L("Des gâteaux thématiques déjà dessinés, à choisir en boutique.", "Ready-designed themed cakes, picked in store.")}</p><a class="btn small outline" href={ROUTES.catalogue[lang]}>{L("Voir le catalogue", "See the catalogue")}</a></div>
+      <div class="card"><span class="label">{L("Au comptoir", "At the counter")}</span><h3>{L("Pâtisseries grecques et européennes", "Greek and European pastries")}</h3><p>{L("Baklava, galaktoboureko, éclairs, cannolis : à côté des gâteaux.", "Baklava, galaktoboureko, éclairs, cannoli: right next to the cakes.")}</p><a class="btn small outline" href={ROUTES.pastries[lang]}>{L("Voir les pâtisseries", "See the pastries")}</a></div>
+    </div></section>
   </>}
 
   {page === "catalogue" && <>
@@ -77,7 +97,7 @@ const pastries = ["Baklava", "Galaktoboureko", "Bougatsa", "Kataïfi", "Karidopi
         <div class="ctas"><a class="btn" href={ROUTES.visit[lang]}>{L("Nos deux boutiques", "Our two shops")}</a><a class="btn outline" href={`tel:${SITE.phoneIntl}`}>{L("Appeler", "Call")} {SITE.phone}</a></div>
       </div>
       <figure class="rv cat-fig" style="margin:0;position:relative">
-        <div class="cat-ph cat-hero"><div><img src={wheat} alt="" width="40" height="52" style="width:44px;height:auto"><b>{L("Le catalogue", "The catalogue")}</b><small>{L("Gâteaux thématiques · photos à venir", "Themed cakes · photos coming soon")}</small></div></div>
+        <div class="cat-ph cat-hero"><div><img src={wheat} alt="" width="40" height="52" style="width:44px;height:auto"><b>{L("Le catalogue", "The catalogue")}</b><small>{L("Gâteaux thématiques · en boutique", "Themed cakes · in store")}</small></div></div>
       </figure>
     </div></section>
     <section class="band paper"><div class="wrap">
@@ -86,39 +106,19 @@ const pastries = ["Baklava", "Galaktoboureko", "Bougatsa", "Kataïfi", "Karidopi
         <div class="card"><span class="label">{L("Catalogue", "Catalogue")}</span><h3>{L("Déjà dessiné", "Ready-designed")}</h3><p>{L("Un gâteau thématique déjà dessiné, choisi dans le catalogue en boutique. Plus abordable, prêt plus vite.", "A ready-designed themed cake, picked from the in-store catalogue. More affordable, ready sooner.")}</p><a class="btn small outline" href={SITE.maps} rel="noopener">{L("Itinéraire", "Directions")}</a></div>
         <div class="card"><span class="label">{L("Sur mesure", "Custom")}</span><h3>{L("Pensé pour vous", "Designed for you")}</h3><p>{L("Votre thème, votre photo d'inspiration, vos couleurs. 7 jours d'avance, commande en ligne.", "Your theme, your inspiration photo, your colours. 7 days' notice, ordered online.")}</p><a class="btn small outline" href={ROUTES.custom[lang]}>{L("Gâteaux sur mesure", "Custom cakes")}</a></div>
         <div class="card"><span class="label">{L("Mariage", "Wedding")}</span><h3>{L("Une consultation", "A consultation")}</h3><p>{L("Avec le propriétaire, gratuite, au moins 4 semaines avant le mariage.", "With the owner, free, at least 4 weeks before the wedding.")}</p><a class="btn small outline" href={ROUTES.wedding[lang]}>{L("Gâteaux de mariage", "Wedding cakes")}</a></div>
-        <div class="card"><span class="label">{L("Gâteaux signature", "Signature cakes")}</span><h3>{L("Déjà prêts", "Ready now")}</h3><p>{L("Gâteau au fromage, mousse, chocolat, vanille, gâteaux de saison : dans la vitrine, sans commande.", "Cheesecake, mousse, chocolate, vanilla, seasonal cakes: in the display case, no ordering.")}</p><a class="btn small outline" href={`${ROUTES.instore[lang]}#signature`}>{L("En boutique", "In store")}</a></div>
+        <div class="card"><span class="label">{L("Gâteaux signature", "Signature cakes")}</span><h3>{L("Déjà prêts", "Ready now")}</h3><p>{L("Gâteau au fromage, mousse, chocolat, vanille, gâteaux de saison : dans la vitrine, sans commande.", "Cheesecake, mousse, chocolate, vanilla, seasonal cakes: in the display case, no ordering.")}</p><a class="btn small outline" href={ROUTES.signature[lang]}>{L("En boutique", "In store")}</a></div>
       </div>
-      <p class="note-box" style="margin-top:24px">{L("Demandez à voir le catalogue complet en boutique. Plus bas : nos gâteaux signature, déjà prêts dans la vitrine, sans commande.", "Ask to see the full catalogue in store. Below: our signature cakes, ready in the display case, no ordering.")}</p>
+      <p class="note-box" style="margin-top:24px">{L("Le catalogue complet se consulte en boutique, à Laval et à Dollard-des-Ormeaux. Envie d'un gâteau aujourd'hui, sans choisir de modèle?", "The full catalogue is in store, in Laval and Dollard-des-Ormeaux. Want a cake today, without picking a design?")} <a href={ROUTES.signature[lang]}>{L("Voyez nos gâteaux signature", "See our signature cakes")} →</a></p>
     </div></section>
-    <Gallery id="vitrine" band="white" photos={counter} lang={lang} filters={counterFilters} heading={lang === "fr" ? ["Gâteaux signature,", "déjà prêts"] : ["Signature cakes,", "ready now"]} />
     <Reviews lang={lang} tag="catalogue" n={3} />
   </>}
 
-  {page === "menu" && <>
-    <section class="band" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
-      <span class="label" style="color:var(--gold-text)">{L("Pâtisserie Ambrosia · depuis 1995", "Pâtisserie Ambrosia · since 1995")}</span>
-      <h1 style="font-size:clamp(36px,1.2rem + 3vw,60px);color:var(--burgundy);margin:10px 0 14px">{L("Notre", "Our")} <em>menu</em></h1>
-      <p class="lead">{L("Tout ce qu'on fait, sur une page. En ligne : les gâteaux sur mesure et de mariage. En boutique, sans commande : toutes nos pâtisseries et tous nos gâteaux signature, du gâteau au fromage aux gâteaux de saison.", "Everything we make, on one page. Online: custom and wedding cakes. In store, no ordering: all our pastries and all our signature cakes, from cheesecake to seasonal cakes.")}</p>
-    </div></section>
-    <section class="band paper"><div class="wrap">
-      <div class="cards3">
-        <div class="card"><span class="label">{L("Sur rendez-vous", "By appointment")}</span><h3><a href={ROUTES.wedding[lang]}>{PAGES.wedding[lang]}</a></h3><p>{L("Consultation gratuite, 4 semaines d'avance, 10 invités et plus.", "Free consultation, 4 weeks' notice, 10+ guests.")}</p><p><a href={ROUTES.sweet[lang]}>{PAGES.sweet[lang]} →</a></p></div>
-        <div class="card"><span class="label">{L("En ligne · 7 jours d'avance", "Online · 7 days' notice")}</span><h3><a href={ROUTES.custom[lang]}>{PAGES.custom[lang]}</a></h3><ul class="pills" style="margin:4px 0 0">{OCCASIONS.map((o) => <li><a href={ROUTES[o.key][lang]}>{o[lang].cardTitle}</a></li>)}</ul></div>
-        <div class="card"><span class="label">{L("En boutique · sans commande", "In store · no ordering")}</span><h3>{L("Gâteaux signature", "Signature cakes")}</h3><p>{L("Prêts à emporter chaque jour : gâteau au fromage, gâteaux mousse, au chocolat, à la vanille, de saison et bien d'autres. Et le catalogue de gâteaux thématiques déjà dessinés.", "Ready to take home every day: cheesecake, mousse, chocolate, vanilla and seasonal cakes and many more. Plus the catalogue of ready-designed themed cakes.")}</p><p><a href={ROUTES.cheesecake[lang]}>{PAGES.cheesecake[lang]} →</a><br><a href={ROUTES.catalogue[lang]}>{PAGES.catalogue[lang]} →</a><br><a href={ROUTES.pastries[lang]}>{PAGES.pastries[lang]} →</a></p></div>
-      </div>
-    </div></section>
-    <section class="band"><div class="wrap split" style="align-items:start">
-      <div><div class="sec-head"><span class="label">{L("Chaque jour au comptoir", "Every day at the counter")}</span><h2><a href={ROUTES.pastries[lang]} style="text-decoration:none">{PAGES.pastries[lang]}</a> <em>{L("et plus", "and more")}</em></h2></div><ul class="pills">{pastries.map((p) => <li>{p}</li>)}</ul></div>
-      <div><div class="sec-head"><span class="label">{L("Pour les gâteaux", "For cakes")}</span><h2>{FLAVOURS.length} <em>{L("saveurs", "flavours")}</em></h2><p class="muted">{L("Fondant, crème au beurre, semi-nu ou nu.", "Fondant, buttercream, semi-naked or naked.")}</p></div><ul class="pills" lang="en">{FLAVOURS.map((f) => <li>{f}</li>)}</ul></div>
-    </div></section>
-  </>}
-
   {faqs[page].length > 0 && <section class="band"><div class="wrap"><div class="sec-head"><span class="label">{L("Questions fréquentes", "Questions")}</span><h2>{L("Bon à", "Good to")} <em>{L("savoir", "know")}</em></h2></div><Faq items={faqs[page]} /></div></section>}
-  <Cta lang={lang} kind={page === "menu" ? "custom" : "visit"} rich from="cream" />
+  <Cta lang={lang} kind="visit" rich from="cream" />
   <LocalBlock lang={lang} band="paper" />
-  {page !== "menu" && <Related lang={lang} items={[
+  {page === "catalogue" && <Related lang={lang} items={[
     { k: "pastries", photo: "patisseries-grecques/016", line: { fr: "Baklava, galaktoboureko, bougatsa", en: "Baklava, galaktoboureko, bougatsa" } },
     { k: "custom", photo: "anniversaire-adulte/034", line: { fr: "Un gâteau pensé pour vous", en: "A cake designed for you" } },
-    { k: page === "cheesecake" ? "catalogue" : "cheesecake", photo: page === "cheesecake" ? "fruits-fromage/012" : "fruits-fromage/013", line: page === "cheesecake" ? { fr: "Joli, rapide, abordable", en: "Pretty, quick, affordable" } : { fr: "Le favori de nos avis", en: "Our reviews' favourite" } },
+    { k: "signature", photo: "fruits-fromage/013", line: { fr: "Prêts aujourd'hui, sans commande", en: "Ready today, no ordering" } },
   ]} />}
 </Base>

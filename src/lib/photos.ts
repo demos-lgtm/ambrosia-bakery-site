@@ -48,3 +48,7 @@ export function photosFor(o: Occasion): Photo[] {
   const rank = (k: string) => (k === o.cover ? -1 : (o.featured ?? []).includes(k) ? (o.featured ?? []).indexOf(k) : 1e4);
   return out.sort((a, b) => rank(a.key) - rank(b.key) || a.key.localeCompare(b.key));
 }
+
+// Photos in the table-sucree folder that are counter products or other occasions, not sweet tables
+// (boxed macarons, trays of cookies, a Christmas cake, a number cake...). Kept for other pages, left off "Sweet tables".
+export const NOT_SWEET_TABLE = new Set(["002", "005", "008", "010", "012", "019", "020", "023", "024", "025", "034"].map((n) => `table-sucree/${n}`));

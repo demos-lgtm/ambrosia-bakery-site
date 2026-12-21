@@ -12,8 +12,8 @@ export const REVIEWS: Review[] = [
   { q: "Wonderful variety of cakes, cookies, desserts, pastries, baked goods and bread.", name: "", what: { fr: "Comptoir", en: "Counter" }, tags: ["pastries", "catalogue", "service"], lang: "en" },
 ];
 export const REVIEW_FILTERS = {
-  fr: [["wedding", "Mariage"], ["custom", "Gâteaux sur mesure"], ["pastries", "Pâtisseries grecques"], ["cheesecake", "Gâteau au fromage"], ["service", "Service"]],
-  en: [["wedding", "Weddings"], ["custom", "Custom cakes"], ["pastries", "Greek pastries"], ["cheesecake", "Cheesecake"], ["service", "Service"]],
+  fr: [["wedding", "Mariage"], ["custom", "Gâteaux sur mesure"], ["pastries", "Pâtisseries"], ["cheesecake", "Gâteau au fromage"], ["service", "Service"]],
+  en: [["wedding", "Weddings"], ["custom", "Custom cakes"], ["pastries", "Pastries"], ["cheesecake", "Cheesecake"], ["service", "Service"]],
 } as const;
 export const reviewsFor = (tag: string, n = 3) => {
   const hit = REVIEWS.filter((r) => r.tags.includes(tag));

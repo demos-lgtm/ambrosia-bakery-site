@@ -56,9 +56,15 @@ const counts = Object.fromEntries(filters.map((f) => [f.tag, photos.filter((p) =
     <button class="lb-btn lb-next" type="button" data-lb-next aria-label={t.next}>→</button>
   </div>
   <div class="lb-foot">
-    <p class="lb-cap" data-lb-cap></p>
+    <div class="lb-info">
+      <p class="lb-cap" data-lb-cap></p>
+      <p class="lb-ref">{lang === "fr" ? "Réf." : "Ref."} <b data-lb-ref></b> · {lang === "fr" ? "donnez ce code dans le clavardage, pas besoin d'envoyer la photo" : "give this code in the chat, no need to send the photo"}</p>
+    </div>
+    <div class="lb-actions">
+    <button class="btn ghost lb-save" type="button" data-lb-save><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>{lang === "fr" ? "Enregistrer la photo" : "Save photo"}</button>
     <button class="btn" type="button" data-chat data-lb-order>{t.likeThis}</button>
     <a class="btn" href={orderUrl(lang, "mariage")} data-lb-wed hidden>{lang === "fr" ? "Commander mon gâteau de mariage" : "Order my wedding cake"}</a>
+    </div>
   </div>
 </dialog>
 
@@ -108,18 +114,44 @@ const counts = Object.fromEntries(filters.map((f) => [f.tag, photos.filter((p) =
     const pos = lb.querySelector<HTMLElement>("[data-lb-pos]")!;
     const order = lb.querySelector<HTMLButtonElement>("[data-lb-order]")!;
     const wedLink = lb.querySelector<HTMLAnchorElement>("[data-lb-wed]")!;
+    const refEl = lb.querySelector<HTMLElement>("[data-lb-ref]")!;
+    const save = lb.querySelector<HTMLButtonElement>("[data-lb-save]")!;
     let list: HTMLButtonElement[] = []; let i = 0;
+    // "Save photo": a JPEG copy is prepared as each photo loads, so on a phone the tap opens the share sheet right away
+    // ("Save Image" puts it in Photos, ready to attach in the chat). Computers download the file.
+    let jpeg: Blob | null = null;
+    const phone = matchMedia("(pointer: coarse)").matches;
+    const prep = () => {
+      jpeg = null; const src = img.src;
+      try {
+        const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+        c.getContext("2d")!.drawImage(img, 0, 0);
+        c.toBlob((b) => { if (img.src === src) jpeg = b; }, "image/jpeg", 0.9);
+      } catch { /* e.g. opened from a folder: falls back to the original file */ }
+    };
+    save.addEventListener("click", async () => {
+      const name = `ambrosia-${list[i]?.dataset.ref || "gateau"}`;
+      if (jpeg && phone && navigator.canShare) {
+        const file = new File([jpeg], `${name}.jpg`, { type: "image/jpeg" });
+        if (navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch { /* cancelled */ } return; }
+      }
+      const a = document.createElement("a");
+      a.href = jpeg ? URL.createObjectURL(jpeg) : img.src; a.download = jpeg ? `${name}.jpg` : `${name}.webp`;
+      document.body.append(a); a.click(); a.remove();
+      if (jpeg) setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    });
     function show(k: number) {
       i = (k + list.length) % list.length;
       const t = list[i];
       img.style.opacity = "0";
-      img.onload = () => (img.style.opacity = "1");
+      img.onload = () => { img.style.opacity = "1"; prep(); };
       img.src = t.dataset.src!; img.alt = t.dataset.cap!;
       cap.innerHTML = ""; cap.append(t.dataset.cap!);
       pos.textContent = `${i + 1} / ${list.length}`;
-      order.dataset.ref = t.dataset.cap!;
+      refEl.textContent = t.dataset.ref!;
+      order.dataset.ref = `${lang === "fr" ? "Réf." : "Ref."} ${t.dataset.ref} · ${t.dataset.cap}`;
       const wed = t.dataset.wed === "1"; order.hidden = wed; wedLink.hidden = !wed;
-      if (wed) wedLink.href = wedLink.href.split("?")[0] + "?ref=" + encodeURIComponent(t.dataset.cap!);
+      if (wed) wedLink.href = wedLink.href.split("?")[0] + "?type=mariage&ref=" + encodeURIComponent(t.dataset.ref!);
       const n = list[(i + 1) % list.length]; if (n) { const pre = new Image(); pre.src = n.dataset.src!; }
     }
     tiles.forEach((t) => t.addEventListener("click", () => {
@@ -127,6 +159,10 @@ const counts = Object.fromEntries(filters.map((f) => [f.tag, photos.filter((p) =
       show(list.indexOf(t));
       lb.showModal();
     }));
+    // Team lookup: a customer's code opens the photo directly, e.g. /galerie/?ref=TH-205
+    const wantRef = new URL(location.href).searchParams.get("ref");
+    const hit = wantRef && tiles.find((x) => x.dataset.ref?.toLowerCase() === wantRef.toLowerCase());
+    if (hit) { list = tiles.filter((x) => !x.hidden); if (!list.includes(hit)) list = tiles; show(list.indexOf(hit)); lb.showModal(); }
     lb.querySelector("[data-lb-prev]")!.addEventListener("click", () => show(i - 1));
     lb.querySelector("[data-lb-next]")!.addEventListener("click", () => show(i + 1));
     lb.querySelector("[data-lb-close]")!.addEventListener("click", () => lb.close());

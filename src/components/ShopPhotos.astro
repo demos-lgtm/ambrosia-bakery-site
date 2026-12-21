@@ -1,0 +1,55 @@
+---
+// One photo card per shop, side by side, each linking to its shop page.
+// Photos: src/assets/shops/laval.* and ddo.* (see README there). No photo yet = a brand card, never an empty box.
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { SHOP_LIST, ROUTES, shopStreet, type Lang } from "../data/site";
+import sealWhite from "../assets/brand/ambrosia-seal-white.svg?url";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = (fr: string, en: string) => (lang === "fr" ? fr : en);
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/shops/*.{jpg,jpeg,png,webp}", { eager: true });
+const imgFor = (key: string) => Object.entries(files).find(([p]) => /\/([^/]+)\.\w+$/.exec(p)?.[1] === key)?.[1].default;
+const since = (y: number) => (y > 2025 ? L(`Nouveau · depuis ${y}`, `New · since ${y}`) : L(`Depuis ${y}`, `Since ${y}`));
+---
+<section class="band shop-pics-band" aria-label={L("Nos boutiques en photos", "Our shops in photos")}>
+  <div class="wrap shop-pics">
+    {SHOP_LIST.map((s) => {
+      const img = imgFor(s.key);
+      return (
+        <a class="shop-pic" href={ROUTES[s.route][lang]}>
+          <div class="frame">
+            {img
+              ? <Picture src={img} alt={L(`La boutique Ambrosia à ${s.label.fr}`, `The Ambrosia shop in ${s.label.en}`)} formats={["webp"]} fallbackFormat="webp" widths={[560, 900]} sizes="(max-width: 760px) 100vw, 50vw" quality={74} loading="eager" />
+              : <div class="brand-card" aria-hidden="true"><img src={sealWhite} alt="" width="86" height="76"><span>{s.label[lang]}</span></div>}
+          </div>
+          <div class="cap">
+            <span class="label">{since(s.opened)}</span>
+            <h2>{s.label[lang]}</h2>
+            <p>{shopStreet(s, lang)}, {s.city}</p>
+            <span class="more">{L("Voir la boutique", "See the shop")} <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      );
+    })}
+  </div>
+</section>
+<style>
+  .shop-pics-band { padding-top: clamp(16px, 3vw, 32px); padding-bottom: clamp(8px, 2vw, 16px); }
+  .shop-pics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); }
+  @media (max-width: 760px) { .shop-pics { grid-template-columns: 1fr; } }
+  .shop-pic { display: grid; gap: 16px; color: inherit; text-decoration: none; }
+  .shop-pic .frame { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 2px; background: var(--burgundy); box-shadow: 0 18px 40px -24px rgba(60, 10, 0, .45); }
+  .shop-pic .frame :is(img, picture) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .shop-pic:hover .frame img, .shop-pic:focus-visible .frame img { transform: scale(1.03); }
+  .shop-pic .frame:has(.brand-card) { aspect-ratio: 2 / 1; }
+  .brand-card img { width: 64px; height: auto; }
+  .brand-card { height: 100%; display: grid; place-content: center; justify-items: center; gap: 14px; color: var(--cream);
+    background: radial-gradient(120% 90% at 30% 20%, #9b1a10 0%, var(--burgundy) 55%, #5a0600 100%); }
+  .brand-card img { opacity: .9; }
+  .brand-card span { font-family: var(--font-display); font-style: italic; font-size: clamp(24px, 1rem + 1.4vw, 34px); color: var(--gold-light, #E9D29A); }
+  .shop-pic .cap { display: grid; gap: 4px; }
+  .shop-pic .cap h2 { font-size: clamp(26px, 1rem + 1.4vw, 36px); color: var(--burgundy); }
+  .shop-pic .cap p { margin: 0; color: var(--ink-soft); }
+  .shop-pic .more { margin-top: 6px; color: var(--burgundy); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+</style>

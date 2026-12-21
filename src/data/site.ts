@@ -94,9 +94,8 @@ export const ROUTES: Record<string, { fr: string; en: string }> = {
   engagement: { fr: "/gateaux-fiancailles-anniversaire-mariage/", en: "/en/engagement-anniversary-cakes/" },
   catalogue: { fr: "/gateaux-catalogue/", en: "/en/ready-made-cakes/" },
   sweet: { fr: "/table-sucree-mariage/", en: "/en/sweet-tables/" },
-  cheesecake: { fr: "/gateau-au-fromage/", en: "/en/cheesecake/" },
+  signature: { fr: "/gateaux-signature/", en: "/en/signature-cakes/" },
   delivery: { fr: "/livraison-laval-montreal/", en: "/en/cake-delivery-laval-montreal/" },
-  menu: { fr: "/menu/", en: "/en/menu/" },
   pastries: { fr: "/patisseries-grecques/", en: "/en/greek-pastries/" },
   gallery: { fr: "/galerie/", en: "/en/gallery/" },
   reviews: { fr: "/avis/", en: "/en/reviews/" },
@@ -123,7 +122,7 @@ export const FLAVOURS = [
 
 export const T = {
   fr: {
-    nav: [["wedding", "Mariage"], ["custom", "Célébrations"], ["pastries", "Pâtisseries"], ["gallery", "Galerie"], ["reviews", "Avis"], ["visit", "Visite"]],
+    nav: [["wedding", "Mariage"], ["custom", "Célébrations"], ["instore", "En boutique"], ["gallery", "Galerie"], ["reviews", "Avis"], ["visit", "Visite"]],
     order: "Gâteau de célébration", orderLong: "Commander mon gâteau", wed: "Gâteau de mariage", wedLong: "Commander mon gâteau de mariage", call: "Appeler", directions: "Itinéraire", menu: "Menu", close: "Fermer",
     home: "Accueil", skip: "Aller au contenu",
     reviewsLine: (n: string) => `${n} avis Google`,
@@ -137,7 +136,7 @@ export const T = {
     privacy: "Confidentialité", langName: "Français",
   },
   en: {
-    nav: [["wedding", "Weddings"], ["custom", "Celebrations"], ["pastries", "Pastries"], ["gallery", "Gallery"], ["reviews", "Reviews"], ["visit", "Visit"]],
+    nav: [["wedding", "Weddings"], ["custom", "Celebrations"], ["instore", "In store"], ["gallery", "Gallery"], ["reviews", "Reviews"], ["visit", "Visit"]],
     order: "Celebration cake", orderLong: "Order my cake", wed: "Wedding cake", wedLong: "Order my wedding cake", call: "Call", directions: "Directions", menu: "Menu", close: "Close",
     home: "Home", skip: "Skip to content",
     reviewsLine: (n: string) => `${n} Google reviews`,
@@ -170,9 +169,8 @@ export const PAGES: Record<string, { fr: string; en: string }> = {
   graduation: { fr: "Finissants", en: "Graduation" },
   engagement: { fr: "Fiançailles", en: "Engagement" },
   catalogue: { fr: "Catalogue en boutique", en: "In-store catalogue" },
-  pastries: { fr: "Pâtisseries grecques", en: "Greek pastries" },
-  cheesecake: { fr: "Gâteau au fromage", en: "Cheesecake" },
-  menu: { fr: "Menu", en: "Menu" },
+  pastries: { fr: "Pâtisseries grecques et européennes", en: "Greek & European pastries" },
+  signature: { fr: "Gâteaux signature", en: "Signature cakes" },
   gallery: { fr: "Galerie", en: "Gallery" },
   reviews: { fr: "Avis", en: "Reviews" },
   story: { fr: "Notre histoire", en: "Our story" },

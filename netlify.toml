@@ -20,3 +20,21 @@
   to = "/index.html"
   status = 404
   force = true
+
+# Pages merged in Dec 2026: Cheesecake became Signature cakes; the Menu page now lives on In store.
+[[redirects]]
+  from = "/gateau-au-fromage/*"
+  to = "/gateaux-signature/"
+  status = 301
+[[redirects]]
+  from = "/en/cheesecake/*"
+  to = "/en/signature-cakes/"
+  status = 301
+[[redirects]]
+  from = "/menu/*"
+  to = "/en-boutique/"
+  status = 301
+[[redirects]]
+  from = "/en/menu/*"
+  to = "/en/in-store/"
+  status = 301
